@@ -48,6 +48,18 @@ button{font:inherit;background:#fff;color:#244a78;border:1px solid #b8c9e2;borde
 @media(max-width:640px){.layout{display:block}aside{border-bottom:1px solid #d1dfef}.work-nav-title{margin:0 10px 8px}}
 .work-nav-button{text-decoration:none}
 [hidden]{display:none!important}
+.report{margin-top:12px;background:#fff;border:1px solid #cbd9eb;border-radius:8px}
+.report-head{padding:16px 19px;border-bottom:1px solid #d1dfef;font-size:inherit;font-weight:normal;border-radius:8px 8px 0 0}
+.report-head h2{margin:6px 0;font-size:19px}
+.report-meta,.report-footer{font-size:12px;color:#47617f}
+.latest{margin-right:8px;color:#214f87;font-weight:700}
+.report-sections{padding:4px 18px}
+.report-sections details+details{border-top:1px solid #dce6f1}
+.report-sections summary{padding:11px 0;cursor:pointer;font-weight:700}
+.report-sections .status{float:right;color:#315e50;font-size:11px}
+.report-sections .content{padding:0 0 11px 15px;color:#36516f}
+.report-footer{padding:12px 18px;border-top:1px solid #d1dfef;text-align:right}
+
 </style>
 </head>
 <body>
@@ -87,7 +99,46 @@ button{font:inherit;background:#fff;color:#244a78;border:1px solid #b8c9e2;borde
  </section>
  <section id="previewNotice" aria-labelledby="previewNoticeTitle" hidden>
   <h1 id="previewNoticeTitle" tabindex="-1">공지사항</h1>
-  <p>v59.3.5에서 공지사항·요미몬 관리자·재고관리의 아이콘을 전체일정과 같은 스타일로 맞췄습니다.</p>
+        <article class="report" aria-labelledby="patch-title">
+        <header class="report-head">
+          <div class="report-meta"><span class="latest">최신 패치노트</span><span>12월 4주차 · v59.3.5</span></div>
+          <h2 id="patch-title">26/12/22 패치노트 / (일정 관리·정산 개선)</h2>
+          <p>일정 작성 중 로그인 유지, 행사 등록과 공동구매 취소, 인플루언서 주소, 반품 정산, 업무 바로가기를 개선했습니다.</p>
+        </header>
+        <div class="report-sections">
+          <details open>
+            <summary>행사 자동 설정과 공동구매 취소 구분 <span class="status">일정</span></summary>
+            <div class="content">
+              <p>업무 유형에서 <strong>행사</strong>를 선택하면 담당자 / 구분이 <strong>사이트 행사</strong>로, 일정 색상은 지정한 민트색으로 바뀝니다. 취소된 공구는 달력에 ‘취소’ 배지를 붙이고 별도 목록에 표시합니다. 오픈 예정 건수와 매출에는 넣지 않습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>일정 상세에서 인플루언서 주소 열기 <span class="status">일정</span></summary>
+            <div class="content">
+              <p>일정 상세의 닉네임 바로 아래에 Instagram 주소를 표시합니다. 링크를 누르면 해당 Instagram 주소가 새 탭에서 열립니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>‘반품관련’ 주문을 정산에서 차감 <span class="status">정산</span></summary>
+            <div class="content">
+              <p>처리현황이 ‘반품관련’인 행의 수량과 금액을 정산에서 차감합니다. 전달용 엑셀의 원래 상태 표기는 유지하고, 합계는 <strong>취소건</strong>에 반영합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>일정 작성 중 로그인 유지 <span class="status">로그인</span></summary>
+            <div class="content">
+              <p>일정을 작성하거나 저장하면 마지막 작업부터 로그인 시간이 12시간으로 연장됩니다. 만료된 경우 같은 화면에서 다시 로그인한 뒤, 입력 내용을 확인하고 등록 또는 변경 저장을 누르세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>요미몬 관리자·재고관리 바로가기 <span class="status">업무 메뉴</span></summary>
+            <div class="content">
+              <p>왼쪽 메뉴에서 공지사항 아래의 <strong>요미몬 관리자</strong>와 업무관리 아래의 <strong>재고관리</strong>를 바로 열 수 있습니다. 두 페이지는 새 탭으로 열립니다.</p>
+            </div>
+          </details>
+        </div>
+        <footer class="report-footer"><time datetime="2026-12-22">26/12/22</time> 담당자: B</footer>
+      </article>
  </section>
  </main>
 </div>
