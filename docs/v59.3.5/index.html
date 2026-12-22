@@ -60,6 +60,14 @@ button{font:inherit;background:#fff;color:#244a78;border:1px solid #b8c9e2;borde
 .report-sections .content{padding:0 0 11px 15px;color:#36516f}
 .report-footer{padding:12px 18px;border-top:1px solid #d1dfef;text-align:right}
 
+#previewNotice .notice-archive{margin-top:26px}
+#previewNotice .notice-archive h2{font-size:16px;margin:0 0 9px}
+#previewNotice details.notice-archive-entry{border:1px solid #cfdbeb;border-radius:7px;background:#fff;overflow:hidden}
+#previewNotice .notice-archive-entry + .notice-archive-entry{margin-top:6px}
+#previewNotice .notice-archive-entry > summary{min-height:38px;padding:7px 14px;font-size:13px;line-height:1.45}
+#previewNotice .notice-archive-entry > summary:focus-visible{outline:2px solid var(--blue,#1c4fa2);outline-offset:-3px}
+#previewNotice .notice-archive-entry[open] > summary{background:#f5f8fd;border-bottom:1px solid var(--line)}
+#previewNotice .notice-archive-entry .report{border:0;border-radius:0;box-shadow:none;margin:0}
 </style>
 </head>
 <body>
@@ -139,6 +147,9 @@ button{font:inherit;background:#fff;color:#244a78;border:1px solid #b8c9e2;borde
         </div>
         <footer class="report-footer"><time datetime="2026-12-22">26/12/22</time> 담당자: B</footer>
       </article>
+      <section class="notice-archive" aria-labelledby="noticeArchiveTitle" hidden>
+        <h2 id="noticeArchiveTitle">이전 패치노트</h2>
+      </section>
  </section>
  </main>
 </div>
