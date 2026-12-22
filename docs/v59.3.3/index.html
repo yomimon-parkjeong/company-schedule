@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v59.3.3 · 로그인 유지와 재고관리 미리보기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#223954;font:14px/1.6 "Malgun Gothic",system-ui,sans-serif}
+h1,h2,p{margin:0}header{padding:14px 24px;background:#fff;border-bottom:1px solid #d1dfef;font-size:19px;font-weight:bold}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 61px)}
+aside{background:#fff;border-right:1px solid #d1dfef;padding:18px 16px}
+aside p,aside a{display:block;padding:9px 12px}aside .label{font-size:12px;color:#506681;font-weight:700}
+aside a{border-top:1px solid #d1dfef;margin-top:12px;color:#214f87;text-decoration:none;font-weight:700}
+aside a span{float:right}
+main{padding:26px 20px;max-width:760px;margin:auto;width:100%;align-self:start}
+main>p{color:#526782;margin:8px 0 15px}
+form,dialog{background:#fff;border:1px solid #cbd9eb;border-radius:9px;padding:18px 21px}
+dialog{width:min(450px,calc(100% - 24px));color:inherit}
+dialog::backdrop{background:#162d4a66}
+h1,h2{font-size:20px}h2{margin:0 0 8px}
+label{display:block;margin:13px 0}
+input,textarea{display:block;width:100%;margin:4px 0 0;padding:8px;border:1px solid #bfcee2;border-radius:5px;font:inherit;color:inherit}
+button{font:inherit;background:#fff;color:#244a78;border:1px solid #b8c9e2;border-radius:5px;padding:8px 13px;cursor:pointer}
+.primary{background:#245cb9;border-color:#245cb9;color:#fff}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:15px}
+#status{min-height:1.6em;margin-top:14px;color:#265b4b}
+@media(max-width:640px){.layout{display:block}aside{border-bottom:1px solid #d1dfef}aside p{display:none}aside a{margin:0;border:0}}
+</style>
+</head>
+<body>
+<header>사내 일정 관리 · v59.3.3 미리보기</header>
+<div class="layout">
+ <aside aria-label="업무 메뉴">
+  <p>공지사항</p><p class="label">업무 관리</p><p>전체일정</p><p>주차 일정</p><p>공구정산</p>
+  <a href="https://www.yomimon.net/inventory/" target="_blank" rel="noopener noreferrer">재고관리 <span aria-hidden="true">↗</span></a>
+ </aside>
+ <main>
+  <h1>일정 작성 중 로그인 유지</h1>
+  <p>가상 일정의 내용을 수정한 뒤 ‘로그인 만료 재현’을 눌러보세요. 실제 비밀번호 입력 없이 작성 내용을 이어가는 흐름을 확인할 수 있습니다.</p>
+  <form id="demoSchedule">
+   <h2>일정 등록</h2>
+   <label>일정명<input name="title" value="A 샘플 일정" required></label>
+   <label>특이사항<textarea name="notes" rows="3">예시 메모</textarea></label>
+   <div class="actions"><button type="button" id="expire">로그인 만료 재현</button><button type="submit" class="primary">등록 확인</button></div>
+  </form>
+  <p id="status" role="status"></p>
+  <p><a href="../">기존 일정표 미리보기</a></p>
+ </main>
+</div>
+<dialog id="login" aria-labelledby="login-title">
+ <h2 id="login-title">로그인 후 작성을 이어가세요</h2>
+ <p>로그인 시간이 만료되었습니다. 현재 화면의 입력은 그대로 유지됩니다.</p>
+ <form method="dialog" class="actions">
+  <button value="cancel">작성 화면으로</button><button value="login" class="primary">다시 로그인 체험</button>
+ </form>
+</dialog>
+<script>
+const draft=document.getElementById('demoSchedule');
+const login=document.getElementById('login');
+const status=document.getElementById('status');
+let signedIn=true;
+document.getElementById('expire').onclick=()=>{
+ signedIn=false;
+ login.returnValue='';
+ login.showModal();
+};
+login.addEventListener('close',()=>{
+ if(login.returnValue==='login'){
+  signedIn=true;
+  status.textContent='다시 로그인했습니다. 작성 내용을 확인한 뒤 등록을 눌러보세요.';
+ }
+});
+draft.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!signedIn){login.returnValue='';login.showModal();return;}
+ status.textContent='가상 일정의 등록 흐름을 확인했습니다.';
+});
+</script>
+</body>
+</html>
