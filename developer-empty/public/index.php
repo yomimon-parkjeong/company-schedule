@@ -1,13 +1,14 @@
 <?php
-// CSV import UI prototype. No initial calendar records or server persistence.
+// GitHub test preview with records held in browser memory.
 header('Content-Type: text/html; charset=UTF-8');
 ?>
 <!doctype html>
 <html lang="ko">
 <head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>사내 일정 관리 · v59</title>
+<title>사내 일정 관리 · v59.3.5 GitHub 테스트</title>
 <style>
 :root{--line:#c7d1dd;--muted:#526175;--ink:#243044;--blue:#245fc5;--bg:#f5f7fa;--a:#3fa9f5;--b:#b980d0;--c:#ff9e18}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Malgun Gothic',Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8eb8ff;outline-offset:2px}button{border:1px solid #d5dce5;background:white;border-radius:5px;padding:7px 12px;color:var(--ink)}button:hover{background:#f0f4fa}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.primary:hover{background:#194fae}header{height:64px;background:#fff;border-bottom:1px solid var(--line);padding:0 28px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:19px;font-weight:700;display:flex;align-items:center;gap:11px}.mark{width:27px;height:27px;background:var(--blue);color:#fff;border-radius:5px;text-align:center;line-height:27px;font-size:16px}.topmeta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}.badge{border:1px solid #dbe1ea;border-radius:4px;padding:2px 7px;background:#f6f8fb}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 64px)}aside{background:#fff;border-right:1px solid var(--line);padding:25px 18px}.nav-title{font-size:12px;color:var(--muted);margin:0 10px 12px}.nav-item{background:#edf3ff;color:var(--blue);padding:10px 12px;border-radius:5px;font-weight:700}.filter-group{margin-top:29px}.filter-heading{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px}.check{display:flex;align-items:center;gap:9px;padding:8px 3px;cursor:pointer}.check input{accent-color:var(--blue);width:15px;height:15px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.owner-count{margin-left:auto;font-size:12px;color:var(--muted)}.side-note{font-size:12px;line-height:1.8;color:var(--muted);border-top:1px solid var(--line);padding-top:17px;margin-top:28px}main{padding:25px 28px;min-width:0}.page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}h1{font-size:23px;margin:0 0 3px;letter-spacing:-.8px}.subtitle{font-size:13px;color:var(--muted);margin:0}.summary{display:flex;gap:12px;margin:16px 0 20px}.summary-item{background:#fff;border:1px solid var(--line);padding:11px 17px;border-radius:6px;min-width:145px;display:flex;justify-content:space-between;gap:24px;align-items:center;color:var(--muted);font-size:12px}.summary-item strong{color:var(--ink);font-size:20px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;flex-wrap:wrap}.month-control{display:flex;align-items:center;gap:7px}.month{font-size:20px;font-weight:700;margin-right:12px;min-width:100px}.arrow{padding:5px 11px;font-size:19px}.tools{display:flex;gap:8px;flex-wrap:wrap}input[type=search],select,input[type=text],input[type=date]{border:1px solid #d5dce5;border-radius:5px;background:#fff;padding:7px 10px;color:var(--ink)}input[type=search]{width:210px}.view-switch{display:flex}.view-switch button{border-radius:0}.view-switch button:first-child{border-radius:5px 0 0 5px}.view-switch button:last-child{border-radius:0 5px 5px 0;border-left:0}.view-switch .active{background:#eaf1fe;color:var(--blue);font-weight:700}.calendar{border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--line);background:#f9fafc}.weekdays div{text-align:center;padding:10px;color:#34465e;font-size:13px;font-weight:600}.weekdays div:first-child{color:#c55656}.weekdays div:last-child{color:#5676a2}.week{position:relative;min-height:128px;border-bottom:1px solid var(--line);padding:34px 0 12px}.week:last-child{border-bottom:0}.day-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);pointer-events:none}.day{border-right:1px solid var(--line);padding:7px 9px}.day:last-child{border-right:0}.day.outside{background:#f3f5f8;color:#637083}.day-number{font-size:13px;font-weight:600;display:inline-flex;width:23px;height:23px;align-items:center;justify-content:center}.day.sunday .day-number{color:#be5555}.day.saturday .day-number{color:#5278ab}.day.today .day-number{background:var(--blue);color:#fff;border-radius:50%}.events{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:46px;row-gap:4px;padding:0 4px;pointer-events:none}.event{pointer-events:auto;display:block;text-align:left;padding:5px 8px;margin:0 2px;border:0;border-left:3px solid var(--owner);background:var(--owner);color:#fff;border-radius:3px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px}.event:hover{filter:brightness(.90)}.event.cancelled{color:#fff;background:#536071;border-color:#536071}.event.done{opacity:1}.event .who{font-weight:800;margin-right:5px}.calendar-bottom{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);padding:12px 2px}.legend{display:flex;gap:15px}.legend span{display:flex;gap:5px;align-items:center}.list-wrap{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px;text-align:left}th{background:#f9fafc;color:var(--muted);font-size:12px;font-weight:500}th,td{padding:13px 16px;border-bottom:1px solid var(--line)}td button{padding:0;border:0;color:var(--blue);background:none}.empty{padding:35px;text-align:center;color:var(--muted)}[hidden]{display:none!important}dialog{border:0;border-radius:9px;padding:0;width:min(480px,calc(100vw - 30px));box-shadow:0 20px 80px #17283b33;color:var(--ink)}dialog::backdrop{background:#17283b66}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:19px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:17px;margin:0}.dialog-body{padding:20px 22px}.details{display:grid;grid-template-columns:88px 1fr;gap:13px;font-size:13px}.details dt{color:var(--muted)}.details dd{margin:0}.dialog-foot{border-top:1px solid var(--line);padding:14px 22px;display:flex;justify-content:flex-end;gap:8px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.full{grid-column:1/-1}.form-note{font-size:12px;color:var(--muted);margin:15px 0 0}.error{color:#be4141;font-size:12px;margin:10px 0 0}footer{font-size:11px;color:#8893a2;margin-top:12px}
@@ -88,7 +89,7 @@ input[type=number]{border:1px solid #d5dce5;border-radius:5px;padding:7px 10px;w
 .work-nav-button:hover{background:#f0f4fa}.work-nav-button[aria-current=page]{background:#eaf1fe;border-color:#c1d2ec;color:#194fae;font-weight:700}
 .work-nav-parent{font-weight:700;font-size:14px}.work-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;line-height:1;color:var(--nav-icon-ink)}
 .work-nav-icon svg{display:block;width:28px;height:28px}
-.work-nav-icon-all{--nav-icon-ink:#245fc5;--nav-icon-fill:#e8f0ff}
+.work-nav-icon-all,.work-nav-icon-shortcut{--nav-icon-ink:#245fc5;--nav-icon-fill:#e8f0ff}
 .work-nav-icon-week{--nav-icon-ink:#087a69;--nav-icon-fill:#e0f5ef}
 .work-nav-icon-month{--nav-icon-ink:#7550b4;--nav-icon-fill:#f0e8ff}
 .work-nav-icon-settlement{--nav-icon-ink:#a25a07;--nav-icon-fill:#fff1d7}
@@ -388,15 +389,17 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 .sales-record-table caption{text-align:left;font-size:13px;font-weight:700;color:#234c81;padding:11px 12px;background:#f7faff}
 .sales-record-table th,.sales-record-table td{padding:11px 10px;font-size:12px;border-bottom:1px solid #dde4ef;vertical-align:top;overflow-wrap:anywhere}
 .sales-record-table th{font-weight:600;background:#edf2f8;text-align:left}
-.sales-record-table th:first-child{width:20%}.sales-record-table th:nth-child(2){width:24%}
-.sales-record-table th:nth-child(3){width:10%}.sales-record-table th:nth-child(4){width:15%}.sales-record-table th:nth-child(5){width:14%}.sales-record-table th:nth-child(6){width:17%}
+.sales-record-table th:first-child{width:19%}.sales-record-table th:nth-child(2){width:21%}
+.sales-record-table th:nth-child(3){width:9%}.sales-record-table th:nth-child(4){width:13%}.sales-record-table th:nth-child(5){width:12%}.sales-record-table th:nth-child(6){width:12%}.sales-record-table th:nth-child(7){width:14%}
 .sales-record-table th:nth-child(n+3),.sales-record-table td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
 .sales-record-table small{display:block;font-size:11px;color:#68788e;line-height:1.7;margin-top:4px}
 .sales-record-table tr.is-current{background:#f3f7ff}
 .sales-record-empty{padding:24px;text-align:center;color:#63738a;font-size:13px;border:1px dashed #c5d1e2;border-radius:6px}
 @media(max-width:700px){#salesRecordDialog{width:calc(100vw - 20px);max-height:92vh}.sales-record-body{padding:14px}.sales-record-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-record-metric:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid #d4deec}.sales-record-metric strong{font-size:18px}#salesRecordDialog .dialog-foot button{width:100%}}
 
-/* v59 settlement-summary preview */
+.shared-store-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;background:#edf7f2;border:1px solid #b9dbcd;border-radius:6px;font-size:12px;color:#1d5a48}.shared-store-bar>span{flex:1;min-width:180px}.shared-store-bar button{font-size:12px;padding:5px 9px}.shared-store-bar.has-error{background:#fff4ed;border-color:#f1bb9e;color:#9b341a}#sharedStoreBlocker{position:fixed;inset:64px 0 0 220px;z-index:90;background:#f5f7faed;display:flex;align-items:center;justify-content:center;padding:24px}#sharedStoreBlocker[hidden]{display:none}#sharedStoreBlocker>div{max-width:540px;text-align:center;padding:30px;background:white;border:1px solid #c8d6e6;border-radius:10px}#sharedStoreLoadError{color:#a73524;white-space:pre-line}.shared-is-saving button:disabled{cursor:wait;opacity:.6}@media(max-width:700px){#sharedStoreBlocker{left:0;top:64px}}
+
+/* v59.2 settlement-summary preview */
 .sales-settlement-summary{margin:16px 0 12px;padding:15px 16px;border:1px solid #d3dfed;border-radius:6px;background:#f8fbff}
 .settlement-summary-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .settlement-summary-head h3{font-size:13px;color:#24486f;margin:0}
@@ -426,18 +429,128 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 .sku-campaign-table th:nth-child(7){width:19%}
 @media(max-width:700px){.sales-settlement-summary{padding:12px}.settlement-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.settlement-summary-metric:nth-child(2){border-right:0}.settlement-summary-metric:last-child{grid-column:1/-1;border-top:1px solid #d3dfed;padding-top:8px}.settlement-summary-metric strong{font-size:18px}}
 
+#settlementCorrectionDialog{width:min(900px,calc(100vw - 32px));max-height:92vh;padding:0;overflow:hidden}
+#settlementCorrectionDialog[open]{display:flex;flex-direction:column}
+#settlementCorrectionDialog::backdrop{background:#17283b80}
+#settlementCorrectionDialog .dialog-head,#settlementCorrectionDialog .dialog-foot{flex-shrink:0;background:#fff}
+#settlementCorrectionDialog h2{font-size:19px;margin:0}#settlementCorrectionDialog h3{font-size:14px;color:#26496f;margin:18px 0 9px}
+#settlementUpdateDialog{width:min(850px,calc(100vw - 24px));max-height:90vh;padding:0;overflow:hidden;border:1px solid #c9d6e8;border-radius:9px}#settlementUpdateDialog[open]{display:flex;flex-direction:column}#settlementUpdateDialog .dialog-head,#settlementUpdateDialog .dialog-foot{flex-shrink:0;background:#fff}#settlementUpdateDialog .correction-body{max-height:68vh}#settlementUpdateSchedule{max-width:100%;width:100%;margin-top:8px}.settlement-update-notice{background:#fff9ed;border:1px solid #efcc88;padding:12px;border-radius:6px;line-height:1.65}#correctionClose{font-size:22px;line-height:1;padding:4px 10px}
+#correctionSave:disabled{opacity:.5;cursor:not-allowed}
+.correction-body{padding:18px 22px;overflow:auto;min-height:0;overscroll-behavior:contain}
+.correction-muted{font-size:12px;color:#596c84;line-height:1.7;margin:6px 0}
+.correction-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.correction-form label{display:flex;flex-direction:column;gap:5px;font-size:12px}.correction-form input,.correction-form select{width:100%;min-width:0;box-sizing:border-box}
+.correction-file,.correction-reason{grid-column:1/-1}.correction-file small{color:#596c84;font-size:11px;overflow-wrap:anywhere}
+.correction-table-wrap{max-width:100%;overflow:auto;border:1px solid #cfdaea;border-radius:5px}.correction-table{width:100%;min-width:500px;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.correction-table th,.correction-table td{padding:9px 11px;border-bottom:1px solid #e0e7f0;text-align:right;overflow-wrap:anywhere}.correction-table th:first-child,.correction-table td:first-child{text-align:left;width:36%}.correction-table th{background:#edf2f8;color:#405c7c}.correction-table td:last-child{background:#f2f6ff;color:#174b99;font-weight:700}.correction-table tbody tr:last-child td{border-bottom:0}
+#correctionMismatch{margin:16px 0;padding:12px 15px;border:1px solid #efce88;background:#fffbf1;border-radius:6px}#correctionMismatch p{font-size:12px;line-height:1.7}#correctionMismatch label{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.6;margin-top:9px}
+.correction-check{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:12px;line-height:1.65}.correction-check input,#correctionMismatch input{flex-shrink:0;margin-top:3px}
+.sales-record-table th:nth-child(1){width:17%}.sales-record-table th:nth-child(2){width:23%}.sales-record-table th:nth-child(3){width:9%}.sales-record-table th:nth-child(4){width:13%}.sales-record-table th:nth-child(5){width:13%}.sales-record-table th:nth-child(6){width:15%}.sales-record-table th:nth-child(7){width:10%}.sales-record-table td:last-child{text-align:center}.sales-record-table td:last-child button{font-size:11px;white-space:nowrap;padding:5px 8px}
+#settlementCorrectionDialog [hidden]{display:none!important}
+@media(max-width:700px){#settlementCorrectionDialog{width:calc(100vw - 20px);max-height:94vh}.correction-body{padding:14px}.correction-form{grid-template-columns:1fr 1fr}.correction-form #correctionBusinessField{grid-column:1/-1}}
+
+.instagram-detail{margin-top:9px;padding:8px 12px;border:1px solid #c9daf2;border-radius:6px;background:#f0f6ff;font-size:12px}
+.instagram-detail span{display:block}
+.instagram-detail[hidden],.instagram-detail [hidden]{display:none}
+.instagram-detail a{display:inline-block;color:#164f9c;font-weight:700;overflow-wrap:anywhere;text-underline-offset:3px}
+
+.schedule-cancellation{padding:8px 12px;border:1px solid #d9e1eb;border-radius:5px;background:#f9fbfd}
+.schedule-cancellation .cancel-field{display:flex;align-items:center;gap:7px;font-weight:600}
+.schedule-cancellation .field-hint{display:block;margin-top:4px}
+.schedule-canceled-badge{display:inline-flex;align-items:center;flex-shrink:0;padding:1px 6px;border-radius:4px;background:#fce4e3;color:#8b232a;font-size:11px;font-weight:700;line-height:1.4;margin-right:6px}
+.event.is-canceled-groupbuy{background:#f1f3f6;color:#465469;border-color:#aeb9c8}
+.event.is-canceled-groupbuy .event-title{min-width:0}
+.canceled-openings h2{margin:0;padding:12px 17px;background:#f4f6f9;color:#344960;font-size:14px}
+.canceled-openings .is-canceled-groupbuy{background:#fafbfc}
+
+#noticeWorkspace .page{max-width:1080px;margin:auto}
+#noticeWorkspace .page-title{font-size:25px;line-height:1.3;letter-spacing:-.045em;margin-bottom:6px}
+#noticeWorkspace .page-description{font-size:13px;color:var(--muted);margin-bottom:18px}
+#noticeWorkspace .report{background:#fff;border:1px solid #cfdbeb;border-radius:9px;box-shadow:0 2px 5px #1d41670a;overflow:hidden}
+#noticeWorkspace .report-head{padding:21px 24px 17px;border-bottom:1px solid var(--line)}
+#noticeWorkspace .report-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12px}
+#noticeWorkspace .latest{font-weight:800;color:#214a92;background:#eaf1ff;border-radius:4px;padding:1px 7px}
+#noticeWorkspace .report-head h2{font-size:22px;line-height:1.45;letter-spacing:-.045em;margin:7px 0}
+#noticeWorkspace .report-head p{font-size:13px;color:#536680}
+#noticeWorkspace .report-sections{padding:8px 24px 12px}
+#noticeWorkspace details{border-bottom:1px solid #e0e8f1}
+#noticeWorkspace details:last-child{border-bottom:0}
+#noticeWorkspace summary{display:flex;align-items:center;gap:9px;min-height:46px;cursor:pointer;list-style:none;font-weight:800}
+#noticeWorkspace summary::-webkit-details-marker{display:none}
+#noticeWorkspace summary::before{content:"";width:0;height:0;flex:none;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid #4f6788;transform-origin:40% 50%}
+#noticeWorkspace details[open] > summary::before{transform:rotate(90deg)}
+#noticeWorkspace summary:hover{color:var(--blue)}
+#noticeWorkspace .status{margin-left:auto;padding:2px 8px;background:#edf4f1;color:#315e50;font-size:11px;border-radius:4px;white-space:nowrap;font-weight:700}
+#noticeWorkspace .content{margin:0 0 15px 15px;font-size:13px;color:#36516f}
+#noticeWorkspace .content p{margin-bottom:10px}
+#noticeWorkspace .attachments{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);align-items:start;gap:14px;margin-top:10px}
+#noticeWorkspace .attachments.single{grid-template-columns:minmax(0,1fr);max-width:690px}
+#noticeWorkspace .attachment{min-width:0;background:#f8fafd;border:1px solid #d8e3f0;border-radius:6px;overflow:hidden}
+#noticeWorkspace .attachment img{display:block;width:100%;height:245px;object-fit:contain;background:#fff}
+#noticeWorkspace .attachments.single img{height:auto;max-height:420px;object-fit:contain}
+#noticeWorkspace .attachment a{display:block}
+#noticeWorkspace figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-top:1px solid #d8e3f0;font-size:11px;color:#405975}
+#noticeWorkspace figcaption a{flex:none;text-underline-offset:3px}
+#noticeWorkspace .notice-archive{margin-top:26px}
+#noticeWorkspace .notice-archive h2{font-size:16px;margin:0 0 9px}
+#noticeWorkspace details.notice-archive-entry{border:1px solid #cfdbeb;border-radius:7px;background:#fff;overflow:hidden}
+#noticeWorkspace .notice-archive-entry + .notice-archive-entry{margin-top:6px}
+#noticeWorkspace .notice-archive-entry > summary{min-height:38px;padding:7px 14px;font-size:13px;line-height:1.45}
+#noticeWorkspace .notice-archive-entry > summary:focus-visible{outline:2px solid var(--blue,#1c4fa2);outline-offset:-3px}
+#noticeWorkspace .notice-archive-entry[open] > summary{background:#f5f8fd;border-bottom:1px solid var(--line)}
+#noticeWorkspace .notice-archive-entry .report{border:0;border-radius:0;box-shadow:none;margin:0}
+#noticeWorkspace .report-footer{border-top:1px solid var(--line);padding:13px 24px;text-align:right;background:#fafcff;font-size:12px;font-weight:700;color:#435d79}
+.notice-navigation{margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid #d7e1ed}
+#noticeWorkspace{--line:#d7e1ed;--blue:#1c4fa2;--muted:#536680;color:#192e4b}
+#noticeWorkspace[hidden],#sharedStoreBar[hidden],#scheduleSearchForm[hidden]{display:none}
+#noticeWorkspace h1,#noticeWorkspace h2,#noticeWorkspace h3,#noticeWorkspace p,#noticeWorkspace figure{margin:0}
+#noticeWorkspace .page-title{margin-bottom:6px}
+#noticeWorkspace .page-description{margin-bottom:18px}
+#noticeWorkspace .report-head{display:block;position:static;height:auto;min-height:0;box-shadow:none;background:#fff;color:inherit}
+#noticeWorkspace .report-head h2{margin:7px 0}
+#noticeWorkspace .content p{margin-bottom:10px}
+#noticeWorkspace a{color:var(--blue)}
+@media(max-width:790px){
+ #noticeWorkspace .report-sections,#noticeWorkspace .report-head,#noticeWorkspace .report-footer{padding-left:15px;padding-right:15px}
+ #noticeWorkspace .attachments{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ #noticeWorkspace .report-head h2{font-size:18px}
+ #noticeWorkspace .content{margin-left:0}
+ #noticeWorkspace .status{font-size:10px}
+}
+
+.inventory-navigation{margin:-10px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.work-nav-button.inventory-link,.work-nav-button.admin-link{color:#244a7a;text-decoration:none;font-weight:700}
+.work-nav-button.admin-link{margin-top:4px}
+.inventory-link-arrow{margin-left:auto;color:#526b85}
+#calendarReauthDialog{width:min(440px,calc(100% - 24px));padding:0;border:1px solid #c5d2e4;border-radius:10px;background:#fff;color:#223954}
+#calendarReauthDialog::backdrop{background:#162d4a66}
+#calendarReauthDialog h2{font-size:18px;margin:0}
+#calendarReauthDialog .dialog-body{padding:16px 20px}
+#calendarReauthHint{margin:0 0 14px;color:#4d637e}
+#calendarReauthPassword{display:block;width:100%;margin-top:4px}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">▦</span>사내 일정 관리</div><div class="topmeta"><span class="badge">마케팅팀</span><span>공통 업무 캘린더</span><span class="app-version" aria-label="현재 버전 v59">v59</span></div></header>
+<header><div class="brand"><span class="mark" aria-hidden="true">▦</span>사내 일정 관리</div><div class="topmeta"><span class="badge">마케팅팀</span><span>공통 업무 캘린더</span><span class="app-version" aria-label="v59.3.5 GitHub 테스트">v59.3.5 · 테스트</span></div></header>
 <div class="layout">
-<aside aria-label="업무 관리와 일정 정보" class="schedule-sidebar"><nav class="work-navigation" aria-label="업무 관리">
+<aside aria-label="업무 관리와 일정 정보" class="schedule-sidebar"><nav class="notice-navigation" aria-label="공지사항 및 관리자 바로가기"><button id="navNotice" type="button" class="work-nav-button" data-work-view="notices" aria-controls="noticeWorkspace"><span class="work-nav-icon work-nav-icon-shortcut" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><path class="nav-icon-surface" d="M8 4.5h8.3L21.5 10v11.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z"/><path class="nav-icon-stroke" d="M16 5v5h5M9.5 13h8.5m-8.5 3.4H18m-8.5 3.4H15"/></svg></span>공지사항</button>
+ <a class="work-nav-button admin-link" href="https://www.yomimon.net/program/Admin/" target="_blank" rel="noopener noreferrer" aria-label="요미몬 관리자 (새 탭)">
+  <span class="work-nav-icon work-nav-icon-shortcut" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><path class="nav-icon-surface" d="M14 4.5c2.5 1.7 4.9 2.5 8 3.1v5.7c0 4.9-3.3 8.7-8 10.2-4.7-1.5-8-5.3-8-10.2V7.6c3.1-.6 5.5-1.4 8-3.1Z"/><path class="nav-icon-stroke" d="m10.5 13.8 2.5 2.5 4.6-4.8"/></svg></span>요미몬 관리자<span class="inventory-link-arrow" aria-hidden="true">↗</span>
+ </a>
+</nav><nav class="work-navigation" aria-label="업무 관리">
  <p class="work-nav-title">업무 관리</p>
  <button id="navAll" type="button" class="work-nav-button work-nav-parent" data-work-view="all" title="전체일정: 모든 담당자의 일정을 확인합니다." aria-current="page"><span class="work-nav-icon work-nav-icon-all" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="21" height="19" rx="3" class="nav-icon-surface"/><path d="M4 10h20" class="nav-icon-stroke"/><circle cx="7.5" cy="7.5" r="1" class="nav-icon-solid"/><circle cx="11" cy="7.5" r="1" class="nav-icon-solid"/><rect x="7" y="13.5" width="5" height="6.5" rx="1.3" class="nav-icon-solid"/><path d="M15.5 14.5h5M15.5 19h5" class="nav-icon-stroke"/></svg></span><span class="work-nav-label">전체일정</span></button>
  <div class="work-nav-children">
   <button id="navWeek" type="button" class="work-nav-button" data-work-view="week" title="주차 일정: 한 주의 일정과 공동구매 오픈 일정을 확인합니다."><span class="work-nav-icon work-nav-icon-week" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="20" height="18.5" rx="3" class="nav-icon-surface"/><path d="M4.5 10.5h19M9 3.5v4M19 3.5v4" class="nav-icon-stroke"/><path d="M10.5 14h7l-5 7" class="nav-icon-number"/></svg></span><span class="work-nav-label">주차 일정</span></button>
   <button id="navSettlement" type="button" class="work-nav-button" data-work-view="settlement" title="공구정산: 공동구매 정산을 별도로 관리하는 공간입니다."><span class="work-nav-icon work-nav-icon-settlement" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><rect x="6" y="3.5" width="16" height="21" rx="3" class="nav-icon-surface"/><rect x="9" y="7" width="10" height="4" rx="1" class="nav-icon-display"/><path d="M9.5 15h3M11 13.5v3M16 15h3M9.5 20h3M16 19h3M16 21h3" class="nav-icon-stroke"/></svg></span><span class="work-nav-label">공구정산</span></button>
  </div>
+</nav>
+<nav class="inventory-navigation" aria-label="외부 업무 도구">
+ <a class="work-nav-button inventory-link" href="https://www.yomimon.net/inventory/" target="_blank" rel="noopener noreferrer" aria-label="재고관리 (새 탭)">
+  <span class="work-nav-icon work-nav-icon-shortcut" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><rect class="nav-icon-surface" x="5.5" y="9" width="17" height="13.5" rx="2"/><rect class="nav-icon-surface" x="4.4" y="5.5" width="19.2" height="4.8" rx="1.5"/><path class="nav-icon-stroke" d="M11 14h6"/></svg></span>재고관리<span class="inventory-link-arrow" aria-hidden="true">↗</span>
+ </a>
 </nav>
 <form id="scheduleSearchForm" class="schedule-search-form" role="search" aria-label="전체 기간 일정 검색">
  <label for="search">일정 검색</label>
@@ -446,13 +559,62 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 </form>
 <div id="scheduleSideContent"><div class="side-tabs" role="tablist" aria-label="일정 정보와 필터"><button id="selectedTab" role="tab" aria-controls="selectedPanel" aria-selected="false" disabled>선택 일정</button><button id="filterTab" role="tab" aria-controls="filterPanel" aria-selected="true">필터</button><button id="closeSelection" aria-label="선택 일정 닫기" hidden>×</button></div><section id="selectedPanel" class="selected-panel" role="tabpanel" aria-labelledby="selectedTab" hidden><div class="selected-heading"><h2>선택한 일정</h2><button class="edit-small" id="editSelected">편집</button></div><p id="selectedHandle" class="selected-handle"></p><h3 id="selectedProduct" class="selected-product"></h3><div class="selected-owner"><i id="selectedOwnerDot" class="dot"></i><span id="selectedOwner"></span></div><dl class="details" id="selectedDetails"></dl><section class="selected-sales"><h3>매출</h3><dl><dt>판매건수</dt><dd id="selectedSalesCount"></dd><dt>매출액</dt><dd id="selectedSalesAmount"></dd></dl><p id="selectedSalesNote"></p></section><div class="selected-color"><i id="selectedColorDot" class="dot"></i><span id="selectedColor"></span></div></section><div id="filterPanel" role="tabpanel" aria-labelledby="filterTab">
 <div class="filter-group"><div class="catalog-heading"><div class="filter-heading">담당자</div><button id="manageOwners" type="button">편집</button></div><div id="ownerFilters">
-<label class="check"><input class="owner-filter" type="checkbox" value="A" checked><span class="dot" style="background:var(--a)"></span>김태수<span class="owner-count" id="countA"></span></label>
-<label class="check"><input class="owner-filter" type="checkbox" value="B" checked><span class="dot" style="background:var(--b)"></span>박정<span class="owner-count" id="countB"></span></label>
-<label class="check"><input class="owner-filter" type="checkbox" value="C" checked><span class="dot" style="background:var(--c)"></span>손안나<span class="owner-count" id="countC"></span></label><label class="check"><input class="owner-filter" type="checkbox" value="S" checked><span class="dot" style="background:#00b392"></span>사이트 행사<span class="owner-count" id="countS"></span></label><label class="check"><input class="owner-filter" type="checkbox" value="U" checked><span class="dot" style="background:#7ba0c4"></span>담당자 미지정<span class="owner-count" id="countU"></span></label></div></div>
+<label class="check"><input class="owner-filter" type="checkbox" value="A" checked><span class="dot" style="background:var(--a)"></span>A<span class="owner-count" id="countA"></span></label>
+<label class="check"><input class="owner-filter" type="checkbox" value="B" checked><span class="dot" style="background:var(--b)"></span>B<span class="owner-count" id="countB"></span></label>
+<label class="check"><input class="owner-filter" type="checkbox" value="C" checked><span class="dot" style="background:var(--c)"></span>C<span class="owner-count" id="countC"></span></label><label class="check"><input class="owner-filter" type="checkbox" value="S" checked><span class="dot" style="background:#00b392"></span>사이트 행사<span class="owner-count" id="countS"></span></label><label class="check"><input class="owner-filter" type="checkbox" value="U" checked><span class="dot" style="background:#7ba0c4"></span>담당자 미지정<span class="owner-count" id="countU"></span></label></div></div>
 <div class="filter-group"><div class="catalog-heading"><div class="filter-heading">업무 유형</div><button id="manageTypes" type="button">편집</button></div><div id="typeFilters"><label class="check"><input class="type-filter" type="checkbox" value="공동구매" checked>공동구매</label><label class="check"><input class="type-filter" type="checkbox" value="행사" checked>행사</label><label class="check"><input class="type-filter" type="checkbox" value="발송" checked>상품 발송</label><label class="check"><input class="type-filter" type="checkbox" value="페이백" checked>페이백</label><label class="check"><input class="type-filter" type="checkbox" value="기타" checked>기타 / 연락</label></div></div>
 <div class="side-note">색상과 담당자 표시로 공동구매 일정과 사이트 행사를 구분합니다.</div>
 </div></div></aside>
-<main><p class="preview-storage-note">v59 미리보기 · 입력은 이 페이지에서만 유지됩니다. 회사 일정과 연결되지 않습니다.</p><section id="scheduleSearchWorkspace" aria-labelledby="scheduleSearchTitle" hidden>
+<main><section id="sharedStoreBar" class="shared-store-bar"><span id="sharedStoreStatus" role="status" aria-live="polite">테스트 일정 불러오는 중…</span><button type="button" id="sharedStoreRefresh">새로 불러오기</button><button type="button" id="sharedStoreBackup">테스트 데이터 백업</button></section><section id="noticeWorkspace" aria-labelledby="noticeTitle" hidden>
+    <div class="page">
+      <h1 class="page-title" id="noticeTitle" tabindex="-1">공지사항</h1>
+      <p class="page-description">패치노트의 각 항목을 펼쳐 변경 내용과 화면을 확인할 수 있습니다.</p>
+      <article class="report" aria-labelledby="patch-title">
+        <header class="report-head">
+          <div class="report-meta"><span class="latest">최신 패치노트</span><span>12월 4주차 · v59.3.5</span></div>
+          <h2 id="patch-title">26/12/22 패치노트 / (일정 관리·정산 개선)</h2>
+          <p>일정 작성 중 로그인 유지, 행사 등록과 공동구매 취소, 인플루언서 주소, 반품 정산, 업무 바로가기를 개선했습니다.</p>
+        </header>
+        <div class="report-sections">
+          <details open>
+            <summary>행사 자동 설정과 공동구매 취소 구분 <span class="status">일정</span></summary>
+            <div class="content">
+              <p>업무 유형에서 <strong>행사</strong>를 선택하면 담당자 / 구분이 <strong>사이트 행사</strong>로, 일정 색상은 지정한 민트색으로 바뀝니다. 취소된 공구는 달력에 ‘취소’ 배지를 붙이고 별도 목록에 표시합니다. 오픈 예정 건수와 매출에는 넣지 않습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>일정 상세에서 인플루언서 주소 열기 <span class="status">일정</span></summary>
+            <div class="content">
+              <p>일정 상세의 닉네임 바로 아래에 Instagram 주소를 표시합니다. 링크를 누르면 해당 Instagram 주소가 새 탭에서 열립니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>‘반품관련’ 주문을 정산에서 차감 <span class="status">정산</span></summary>
+            <div class="content">
+              <p>처리현황이 ‘반품관련’인 행의 수량과 금액을 정산에서 차감합니다. 전달용 엑셀의 원래 상태 표기는 유지하고, 합계는 <strong>취소건</strong>에 반영합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>일정 작성 중 로그인 유지 <span class="status">로그인</span></summary>
+            <div class="content">
+              <p>일정을 작성하거나 저장하면 마지막 작업부터 로그인 시간이 12시간으로 연장됩니다. 만료된 경우 같은 화면에서 다시 로그인한 뒤, 입력 내용을 확인하고 등록 또는 변경 저장을 누르세요. <a href="v59.3.5/">로그인 유지 미리보기</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>요미몬 관리자·재고관리 바로가기 <span class="status">업무 메뉴</span></summary>
+            <div class="content">
+              <p>왼쪽 메뉴에서 공지사항 아래의 <strong>요미몬 관리자</strong>와 업무관리 아래의 <strong>재고관리</strong>를 바로 열 수 있습니다. 두 페이지는 새 탭으로 열립니다.</p>
+            </div>
+          </details>
+        </div>
+        <footer class="report-footer"><time datetime="2026-12-22">26/12/22</time> 담당자: B</footer>
+      </article>
+      <section class="notice-archive" aria-labelledby="noticeArchiveTitle" hidden>
+        <h2 id="noticeArchiveTitle">이전 패치노트</h2>
+      </section>
+    </div>
+</section>
+<section id="scheduleSearchWorkspace" aria-labelledby="scheduleSearchTitle" hidden>
  <div class="page-head"><div><h1 id="scheduleSearchTitle" tabindex="-1">전체 기간 일정 검색</h1><p class="subtitle">일정명 · 닉네임 · 상품 · 담당자 · 거래처의 일부로 찾습니다.</p></div><button id="backFromSearch" type="button">일정표로 돌아가기</button></div>
  <div class="search-results-head"><h2 id="scheduleSearchSummary" role="status" aria-live="polite"></h2><button id="clearScheduleSearch" type="button">검색 지우기</button></div>
  <p id="scheduleSearchMeta" class="search-results-meta"></p>
@@ -462,7 +624,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 </section><section id="scheduleWorkspace" aria-labelledby="schedulePageTitle"><div class="page-head"><div><h1 id="schedulePageTitle" tabindex="-1">업무 스케줄</h1><p class="subtitle" id="schedulePageSubtitle">담당자별 공동구매 일정과 주차·월별 매출을 관리합니다.</p></div><div class="schedule-header-actions"><button id="manageCatalog" type="button">담당자 · 업무유형 관리</button><button id="openScheduleCsv" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3h1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v6h5M8 14h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>일정 원본 CSV</span></button></div></div>
 <section id="developerCsvEmptyState" class="developer-csv-empty" aria-label="CSV 반영 전 안내"><strong>일정 데이터가 없습니다.</strong><p>상단의 일정 원본 CSV에서 파일을 선택하고 일정표에 반영해주세요.</p></section>
 <section class="groupbuy-summary" aria-label="월별 공동구매 집계">
-<div class="monthly-panel"><div class="stats-heading"><h2 id="statsMonth">10월 공동구매</h2><span>월 전체</span></div><div class="monthly-total"><strong id="groupbuyTotal">0</strong><span>건</span></div><div class="owner-totals"><div><span class="owner-label"><i class="dot" style="background:var(--a)"></i>김태수</span><strong id="groupbuyA">0건</strong></div><div><span class="owner-label"><i class="dot" style="background:var(--b)"></i>박정</span><strong id="groupbuyB">0건</strong></div><div><span class="owner-label"><i class="dot" style="background:var(--c)"></i>손안나</span><strong id="groupbuyC">0건</strong></div><div id="ownerTotalS"><span class="owner-label"><i class="dot" style="background:#00b392"></i>사이트 행사</span><strong id="groupbuyS">0건</strong></div><div id="ownerTotalU"><span class="owner-label"><i class="dot" style="background:#7ba0c4"></i>담당자 미지정</span><strong id="groupbuyU">0건</strong></div></div></div>
+<div class="monthly-panel"><div class="stats-heading"><h2 id="statsMonth">10월 공동구매</h2><span>월 전체</span></div><div class="monthly-total"><strong id="groupbuyTotal">0</strong><span>건</span></div><div class="owner-totals"><div><span class="owner-label"><i class="dot" style="background:var(--a)"></i>A</span><strong id="groupbuyA">0건</strong></div><div><span class="owner-label"><i class="dot" style="background:var(--b)"></i>B</span><strong id="groupbuyB">0건</strong></div><div><span class="owner-label"><i class="dot" style="background:var(--c)"></i>C</span><strong id="groupbuyC">0건</strong></div><div id="ownerTotalS"><span class="owner-label"><i class="dot" style="background:#00b392"></i>사이트 행사</span><strong id="groupbuyS">0건</strong></div><div id="ownerTotalU"><span class="owner-label"><i class="dot" style="background:#7ba0c4"></i>담당자 미지정</span><strong id="groupbuyU">0건</strong></div></div></div>
 <details id="weeklyGroupbuyPanel" class="weekly-panel groupbuy-disclosure"><summary id="weeklyGroupbuyToggle" class="groupbuy-disclosure-toggle" aria-controls="weeklyGroupbuyContent" aria-expanded="false"><span class="groupbuy-disclosure-title"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>주차별 담당자 공구 건수</span><span class="groupbuy-disclosure-status"><span class="groupbuy-when-closed">접힘 · 펼치기</span><span class="groupbuy-when-open">펼침 · 접기</span></span></summary><div id="weeklyGroupbuyContent" class="groupbuy-disclosure-content"><p class="groupbuy-table-period">일요일~토요일 · 공구 시작일 기준</p><div class="weekly-scroll"><table class="weekly-table"><caption class="sr-only">선택한 달의 시작일 기준 담당자별 공동구매 건수</caption><thead id="weeklyHead"></thead><tbody id="weeklyBody"></tbody></table></div><section id="groupbuyWeekDetail" class="groupbuy-week-detail" hidden aria-labelledby="groupbuyWeekTitle">
  <div class="groupbuy-detail-head"><div><h3 id="groupbuyWeekTitle"></h3><p id="groupbuyWeekPeriod"></p></div><div class="groupbuy-detail-actions"><button id="closeGroupbuyWeek" type="button">접기</button><button id="copyGroupbuyWeek" class="groupbuy-copy-button" type="button" aria-label="주차별 합계 일정 복사" hidden>복사</button></div></div>
  <ul id="groupbuyWeekItems" class="groupbuy-detail-items"></ul>
@@ -479,9 +641,9 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 <section class="week-focus-head" id="weekFocusHeader" aria-label="선택 주" hidden><div><h2><span id="weekFocusTitle"></span> <small>일요일~토요일</small></h2><p id="weekFocusRange" class="week-focus-date"></p><p id="weekFocusCount" role="status"></p></div><div class="week-focus-controls"><button type="button" id="previousWeek">‹ 이전 주</button><button type="button" id="nextWeek">다음 주 ›</button></div></section>
 <div class="calendar-meta"><span class="holiday-key" title="2025~2030년 공휴일 반영. 2028~2030년은 현행 규정 기준이며 선거일은 예정으로 표시합니다."><i class="dot" aria-hidden="true"></i>대한민국 공휴일 · 대체공휴일</span><button class="primary" id="add">+ 일정 등록</button></div>
 <div class="calendar-scroll" id="calendarView"><div class="calendar"><div class="weekdays"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div id="weeks"></div></div></div>
-<div class="list-wrap weekly-list-view" id="listView" hidden><div class="list-intro"><div><h2 id="listTitle">공동구매 오픈 일정</h2><p>시작일 기준 · 주차는 일요일~토요일 · 취소 제외 · 현재 검색·필터 결과</p></div><span class="list-count" id="listCount" role="status"></span></div><div class="weekly-openings" id="rows"></div><details class="other-list" id="otherSchedules"><summary id="otherSummary">그 외 일정</summary><ul class="opening-items" id="otherRows"></ul></details></div>
-<div class="calendar-bottom"><div class="legend"><span><i class="dot" style="background:var(--a)"></i>김태수</span><span><i class="dot" style="background:var(--b)"></i>박정</span><span><i class="dot" style="background:var(--c)"></i>손안나</span></div><span id="result" role="status"></span></div>
-<footer>일정을 클릭하면 팝업에서 상세 내용과 매출을 확인하고 바로 편집할 수 있습니다. 마지막으로 본 월과 담당자·업무유형 설정은 같은 PC·브라우저에서 기억합니다. 추가·편집한 일정과 매출은 새로고침하면 초기화됩니다. 필요한 입력값은 엑셀로 내보내세요.</footer>
+<div class="list-wrap weekly-list-view" id="listView" hidden><div class="list-intro"><div><h2 id="listTitle">공동구매 오픈 일정</h2><p>시작일 기준 · 주차는 일요일~토요일 · 취소 제외 · 현재 검색·필터 결과</p></div><span class="list-count" id="listCount" role="status"></span></div><div class="weekly-openings" id="rows"></div><section class="other-list canceled-openings" id="canceledOpenings" aria-labelledby="canceledOpeningsTitle" hidden><h2 id="canceledOpeningsTitle">취소된 공동구매</h2><ul class="opening-items" id="canceledOpeningRows"></ul></section><details class="other-list" id="otherSchedules"><summary id="otherSummary">그 외 일정</summary><ul class="opening-items" id="otherRows"></ul></details></div>
+<div class="calendar-bottom"><div class="legend"><span><i class="dot" style="background:var(--a)"></i>A</span><span><i class="dot" style="background:var(--b)"></i>B</span><span><i class="dot" style="background:var(--c)"></i>C</span></div><span id="result" role="status"></span></div>
+<footer>일정을 클릭하면 팝업에서 상세 내용과 매출을 확인하고 바로 편집할 수 있습니다. 등록·수정한 일정과 매출, 담당자·업무유형 설정은 테스트 저장됩니다. 새로고침하면 서버의 최신 일정을 불러옵니다. 마지막으로 본 월은 같은 PC·브라우저에서 기억합니다.</footer>
 </section><section id="settlementWorkspace" class="settlement-workspace" aria-labelledby="settlementTitle" hidden>
  <div class="page-head"><div><h1 id="settlementTitle">공구정산</h1><p class="subtitle">주문 엑셀을 불러와 수수료와 지급액을 계산합니다.</p></div><button id="backToSchedule" type="button">일정표로 돌아가기</button></div>
  <div class="settlement-setup">
@@ -517,8 +679,8 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
   </section>
   <div class="settlement-calendar-link">
    <button id="settleCalendarApply" type="button" class="primary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18M8 16l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="settleCalendarApplyLabel">일정표 매출 반영하기</span></button>
-   <button id="settleCalendarView" type="button" hidden>반영 일정 보기</button>
-   <p id="settleCalendarStatus" class="settlement-help" role="status" aria-live="polite">판매건수와 주문금액을 선택한 일정에 반영합니다.</p>
+   <button id="settleCalendarView" type="button" hidden>반영 일정 보기</button><button id="settleCorrectionForCurrent" type="button" hidden>정산건 갱신</button>
+   <p class="settlement-help" id="settlementUpdateWarning"><strong>정산건 갱신</strong> · 이 기능은 오류, 오입력 또는 재정산으로 기존 정산 내역을 수정할 때 사용합니다. 정상적으로 등록된 정산건을 변경하지 않도록 주의해 주세요.</p><p id="settleCalendarStatus" class="settlement-help" role="status" aria-live="polite">판매건수와 주문금액을 선택한 일정에 반영합니다.</p>
   </div>
 
   <div class="settlement-kpis"><div><span title="제외 대상 주문을 뺀 유효 주문번호 기준">판매건수</span><strong id="settleOrders"></strong></div><div><span>판매 수량</span><strong id="settleQuantity"></strong></div><div><span>정산 기준 매출</span><strong id="settleBasis"></strong></div><div class="settlement-payment"><span>최종 지급액</span><strong id="settlePayment"></strong></div></div>
@@ -530,7 +692,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
     <tr><th scope="row">공구수수료 <span id="settleRateBadge" class="settlement-rate-badge"></span></th><td>—</td><td id="settleCommission"></td></tr>
     <tr id="settleTaxTotalRow"><th scope="row">소득세·지방소득세</th><td>—</td><td id="settleTaxTotal"></td></tr>
     <tr class="settlement-final-row"><th scope="row">최종 지급액</th><td>—</td><td id="settleFinal"></td></tr>
-   </tbody></table><p class="settlement-help">취소(취소관련 포함)·입금대기·반품완료·환불완료는 제외합니다. 교환완료는 매출에 포함합니다.</p></div>
+   </tbody></table><p class="settlement-help">취소(취소관련 포함)·입금대기·반품관련·반품완료·환불완료는 제외합니다. 교환완료는 매출에 포함합니다.</p></div>
    <section id="settleTaxPanel" class="settlement-tax-panel" aria-label="소득세 계산"><h3>소득세 계산 <span id="settleTaxState"></span></h3><dl><dt>소득세 3%</dt><dd id="settleIncomeTax"></dd><dt>지방소득세 0.3%</dt><dd id="settleLocalTax"></dd></dl><p id="settleTaxNote"></p></section>
   </div>
   <div class="settlement-export"><div><strong id="settleSheetName"></strong><p id="settleOutputNote" class="settlement-help"></p></div><button id="settleDownload" type="button" class="primary">전달용 엑셀 다운로드</button></div>
@@ -570,28 +732,78 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
   <div class="sales-record-scopes" role="group" aria-label="매출 기록 조회 범위"><button id="salesRecordAll" type="button" aria-pressed="true">인플루언서 누적</button><button id="salesRecordCurrent" type="button" aria-pressed="false">이 일정</button></div>
   <div id="salesRecordSummary" class="sales-record-summary"></div>
   <p id="salesRecordCoverage" class="sales-record-coverage" role="status" aria-live="polite"></p>
-  <div class="sales-record-table-wrap"><table class="sales-record-table"><caption id="salesRecordCaption">정산 기간별 내역</caption><thead><tr><th scope="col">정산 구분 / 기간</th><th scope="col">공구 / 상품</th><th scope="col">판매건수</th><th scope="col">주문금액</th><th scope="col">수수료(세전)</th><th scope="col">최종 정산액</th></tr></thead><tbody id="salesRecordRows"></tbody></table></div>
+  <div class="sales-record-table-wrap"><table class="sales-record-table"><caption id="salesRecordCaption">정산 기간별 내역</caption><thead><tr><th scope="col">정산 구분 / 기간</th><th scope="col">공구 / 상품</th><th scope="col">판매건수</th><th scope="col">주문금액</th><th scope="col">수수료(세전)</th><th scope="col">최종 정산액</th><th scope="col">관리</th></tr></thead><tbody id="salesRecordRows"></tbody></table></div>
   <p id="salesRecordEmpty" class="sales-record-empty" hidden>연결된 정산 기록이 없습니다.</p>
   <p class="sales-record-description">주문금액은 취소·반품 차감 전 금액입니다. 정산 내역을 등록한 건의 최종 정산액을 표시합니다.</p>
  </div>
  <div class="dialog-foot"><button id="returnSalesRecords" type="button" class="primary">일정 상세 편집으로 돌아가기</button></div>
 </dialog>
 
-<dialog id="detailDialog" aria-labelledby="scheduleEditHeading" aria-describedby="popupEditorHint"><div class="dialog-head"><div class="popup-editor-heading"><h2 id="scheduleEditHeading">일정 상세 · 편집</h2><p class="popup-editor-hint" id="popupEditorHint">내용을 바로 수정한 뒤 아래의 변경 저장을 눌러주세요.</p></div><button class="close-detail" aria-label="상세 창 닫기">×</button></div><div class="dialog-body"><h3 id="detailTitle" style="margin:0 0 20px;font-size:18px"></h3><dl class="details" id="details" hidden></dl><div class="form-grid"><label class="full">일정명<input id="editTitle" type="text" required maxlength="200" placeholder="인플루언서 ex. 닉네임(이름)"><small class="field-hint">상품을 입력하면 닉네임(이름) - 상품으로 표시됩니다.</small></label><label>상품<input id="editProduct" type="text" maxlength="120" list="scheduleProductNames"></label><label>업무 유형<select id="editType"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><label>시작일<input id="editStart" type="date" required></label><label>종료일<input id="editEnd" type="date" required></label><label class="full notes-field">특이사항<textarea id="editNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideEdit"></textarea><small class="field-hint" id="notesGuideEdit">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="editNotesOnCalendar">일정 바에 특이사항 표시</label><fieldset class="sales-fields"><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" id="editSalesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" id="editSalesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset><section class="sales-record-entry"><button id="openSalesRecords" type="button" aria-haspopup="dialog" aria-controls="salesRecordDialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>상세 매출 기록</button></section><label class="full cancel-field"><input id="editCanceled" type="checkbox">취소 일정</label></div><p class="edit-note">변경은 현재 화면에 반영되며 엑셀로 내보낼 수 있습니다.</p><p class="error" id="editError" role="alert"></p><label class="detail-owner-label">담당자 / 구분<select id="detailOwner"><option value="A">김태수</option><option value="B">박정</option><option value="C">손안나</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><fieldset class="color-settings"><legend>일정 색상</legend><div class="color-control"><label for="detailColor">직접 선택</label><input type="color" id="detailColor" value="#1859b8"><output id="detailColorValue" for="detailColor">#1859B8</output><span class="color-kind" id="detailColorKind">사용자 지정</span><button type="button" id="resetDetailColor">담당자 기본색</button></div><div class="color-presets" id="detailPalette" aria-label="일정 색상 팔레트"></div><div class="color-preview" id="detailColorPreview"><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></fieldset><section class="delete-schedule-section"><button id="deleteSchedule" class="delete-schedule-button" type="button" aria-haspopup="dialog" aria-controls="deleteScheduleDialog">일정 삭제</button></section></div><div class="dialog-foot"><button class="close-detail">닫기</button><button class="primary" id="saveDetailColor">변경 저장</button></div></dialog>
+<dialog id="settlementUpdateDialog" aria-labelledby="settlementUpdateTitle">
+ <div class="dialog-head"><h2 id="settlementUpdateTitle">정산건 갱신</h2><button id="settlementUpdateClose" type="button" aria-label="닫기">×</button></div>
+ <div class="correction-body">
+  <p class="settlement-update-notice"><strong>정산건 갱신 안내</strong><br>이 기능은 오류, 오입력 또는 재정산으로 기존 정산 내역을 수정할 때 사용합니다. 정상적으로 등록된 정산건을 변경하지 않도록 주의해 주세요.</p>
+  <p class="correction-muted">현재 공구정산에서 불러온 자료가 갱신 후 내용입니다. 이전 자료가 다르면 이전 정산 엑셀을 별도로 선택하세요. 자료는 브라우저에서만 확인합니다.</p>
+  <label>갱신할 현재 일정 <select id="settlementUpdateSchedule"><option value="">일정을 선택해주세요</option></select></label>
+  <p><label>이전 정산 엑셀 (현재 자료와 다를 때 선택) <input id="settlementUpdatePrevious" type="file" accept=".xlsx"></label></p>
+  <p id="settlementUpdatePreviousName" class="correction-muted">이전 자료: 현재 공구정산 자료 사용</p>
+  <button type="button" id="settlementUpdateLookup">이전 정산 확인</button>
+  <p id="settlementUpdateError" class="error" role="alert"></p>
+  <section id="settlementUpdatePreview" hidden><h3>이전 정산과 갱신 내용</h3><p id="settlementUpdateTarget" class="correction-muted"></p><p class="correction-muted">이전 값은 최초 연결 기록일 수 있으며 삭제된 일정의 마지막 상태와 다를 수 있습니다. 이전 일정명과 지급 완료 여부는 복구할 수 없습니다.</p>
+   <div class="correction-table-wrap"><table class="correction-table"><thead><tr><th>항목</th><th>이전 연결 기록</th><th>갱신 후</th></tr></thead><tbody id="settlementUpdateRows"></tbody></table></div>
+   <p id="settlementUpdateTotals" class="correction-muted"></p><p class="correction-muted">다른 연결 정산은 유지합니다. 이전 지급 완료 여부는 별도로 확인해주세요. 다른 파일의 일부 중복 주문은 자동 판별하지 못합니다.</p>
+   <label class="correction-check"><input type="checkbox" id="settlementUpdateConfirm">동일 공구와 정산 기간, 변경 전후 금액 및 지급 여부 확인 필요를 확인했습니다.</label>
+  </section>
+ </div><div class="dialog-foot"><button type="button" id="settlementUpdateCancel">취소</button><button type="button" id="settlementUpdateSave" class="primary" disabled>정산건 갱신</button></div>
+</dialog>
+
+<dialog id="settlementCorrectionDialog" aria-labelledby="correctionTitle" aria-describedby="correctionIntro">
+ <div class="dialog-head"><div><h2 id="correctionTitle">정산건 갱신</h2><p id="correctionTarget" class="correction-muted"></p></div><button type="button" id="correctionClose" aria-label="정산 이력 수정 닫기">×</button></div>
+ <div class="correction-body">
+  <p id="correctionIntro" class="correction-muted">선택한 정산 하나를 수정합니다. 기존 값과 수정 후 합계를 확인한 뒤 적용해주세요.</p>
+  <div class="correction-form"><label class="correction-file">정산 엑셀 <input type="file" id="correctionFile" accept=".xlsx"><small id="correctionFileName">엑셀 파일을 선택해주세요.</small></label>
+   <label>정산 대상<select id="correctionRecipient"><option value="">선택해주세요</option><option value="business">사업자</option><option value="individual">일반 개인</option></select></label>
+   <label>수수료율<select id="correctionRate"><option value="">선택해주세요</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select></label>
+   <label id="correctionBusinessField" hidden>사업자명<input type="text" id="correctionBusiness" maxlength="100" placeholder="정산받는 사업자명"></label>
+   <label class="correction-reason">수정 사유 <span class="correction-muted">선택</span><input type="text" id="correctionReason" maxlength="180" placeholder="예: 주문 금액 정정"></label>
+  </div>
+  <p id="correctionError" class="error" role="alert"></p>
+  <section id="correctionPreview" hidden>
+   <h3>선택한 정산 변경 전후</h3><div class="correction-table-wrap"><table class="correction-table"><thead><tr><th>항목</th><th>기존</th><th>수정 후</th></tr></thead><tbody id="correctionRows"></tbody></table></div>
+   <p id="correctionPaidNote" class="correction-muted" hidden>기존 지급 완료 상태와 실제 지급액은 변경하지 않습니다. 지급 예정액과 실제 지급액을 확인해주세요.</p>
+   <fieldset id="correctionMismatch" hidden><legend>일정 합계 확인 필요</legend><p id="correctionMismatchText"></p>
+    <label id="correctionPreserveLabel"><input type="radio" name="correctionTotalsMode" value="preserve">기존 일정 합계를 유지하고 정산 정보만 보완</label>
+    <label id="correctionReconcileLabel"><input type="radio" name="correctionTotalsMode" value="reconcile">일정 합계를 연결된 정산 이력 합계로 변경</label>
+    <p class="correction-muted">연결 이력 합계로 변경하면 이력에 없는 수동 입력분은 합계에 포함되지 않습니다.</p>
+   </fieldset>
+   <h3>일정·매출 화면에 반영될 합계</h3><div class="correction-table-wrap"><table class="correction-table"><thead><tr><th>항목</th><th>현재</th><th>적용 후</th></tr></thead><tbody id="correctionTotalsRows"></tbody></table></div>
+   <section id="correctionMonthBlock" hidden><h3 id="correctionMonthTitle">월 매출에 반영될 합계</h3><p id="correctionMonthNote" class="correction-muted"></p><div class="correction-table-wrap"><table class="correction-table"><thead><tr><th>항목</th><th>현재</th><th>적용 후</th></tr></thead><tbody id="correctionMonthRows"></tbody></table></div></section>
+   <p class="correction-muted">월·주차·SKU 화면은 기존 집계 기준에 따라 수정된 일정과 정산 이력을 사용합니다. 지급 예정액은 실제 지급 완료액이 아닙니다.</p>
+   <label id="correctionDifferentLabel" class="correction-check" hidden><input type="checkbox" id="correctionDifferentCheck">다른 자료로 수정하며, 서로 다른 파일에 일부 주문이 겹칠 수 있음을 확인했습니다.</label>
+   <label class="correction-check"><input type="checkbox" id="correctionConfirmCheck">정산과 일정 합계의 변경 전후를 확인했습니다.</label>
+  </section>
+ </div><div class="dialog-foot"><button type="button" id="correctionCancel">취소</button><button type="button" id="correctionSave" class="primary" disabled>확인 후 수정 적용</button></div>
+</dialog>
+
+<dialog id="detailDialog" aria-labelledby="scheduleEditHeading" aria-describedby="popupEditorHint"><div class="dialog-head"><div class="popup-editor-heading"><h2 id="scheduleEditHeading">일정 상세 · 편집</h2><p class="popup-editor-hint" id="popupEditorHint">내용을 바로 수정한 뒤 아래의 변경 저장을 눌러주세요.</p></div><button class="close-detail" aria-label="상세 창 닫기">×</button></div><div class="dialog-body"><h3 id="detailTitle" style="margin:0 0 20px;font-size:18px"></h3><dl class="details" id="details" hidden></dl><div class="form-grid"><div class="full"><label for="editTitle">일정명</label><input id="editTitle" type="text" required maxlength="200" placeholder="인플루언서 ex. 닉네임(이름)"><small class="field-hint">상품을 입력하면 닉네임(이름) - 상품으로 표시됩니다.</small><div class="instagram-detail" id="instagramDetail" hidden>
+  <span>인플루언서 주소</span>
+  <a id="instagramDetailLink" target="_blank" rel="noopener noreferrer" hidden></a>
+  <span id="instagramDetailMissing" hidden>Instagram 계정명을 확인해 주세요.</span>
+</div></div><label>상품<input id="editProduct" type="text" maxlength="120" list="scheduleProductNames"></label><label>업무 유형<select id="editType"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><div class="full schedule-cancellation"><label class="cancel-field"><input id="editCanceled" type="checkbox" aria-describedby="editCancellationHelp">취소 일정으로 표시</label><small class="field-hint" id="editCancellationHelp">취소된 공동구매는 오픈 일정·공동구매 건수·매출 집계에서 제외됩니다.</small></div><label>시작일<input id="editStart" type="date" required></label><label>종료일<input id="editEnd" type="date" required></label><label class="full notes-field">특이사항<textarea id="editNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideEdit"></textarea><small class="field-hint" id="notesGuideEdit">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="editNotesOnCalendar">일정 바에 특이사항 표시</label><fieldset class="sales-fields"><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" id="editSalesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" id="editSalesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset><section class="sales-record-entry"><button id="openSalesRecords" type="button" aria-haspopup="dialog" aria-controls="salesRecordDialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>상세 매출 기록</button></section></div><p class="edit-note">변경사항은 테스트 저장되며 엑셀로 내보낼 수 있습니다.</p><p class="error" id="editError" role="alert"></p><label class="detail-owner-label">담당자 / 구분<select id="detailOwner"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><fieldset class="color-settings"><legend>일정 색상</legend><div class="color-control"><label for="detailColor">직접 선택</label><input type="color" id="detailColor" value="#1859b8"><output id="detailColorValue" for="detailColor">#1859B8</output><span class="color-kind" id="detailColorKind">사용자 지정</span><button type="button" id="resetDetailColor">담당자 기본색</button></div><div class="color-presets" id="detailPalette" aria-label="일정 색상 팔레트"></div><div class="color-preview" id="detailColorPreview"><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></fieldset><section class="delete-schedule-section"><button id="deleteSchedule" class="delete-schedule-button" type="button" aria-haspopup="dialog" aria-controls="deleteScheduleDialog">일정 삭제</button></section></div><div class="dialog-foot"><button class="close-detail">닫기</button><button class="primary" id="saveDetailColor">변경 저장</button></div></dialog>
 
 <dialog id="deleteScheduleDialog" role="alertdialog" aria-labelledby="deleteScheduleHeading" aria-describedby="deleteScheduleWarning">
  <div class="dialog-head"><h2 id="deleteScheduleHeading">일정 삭제</h2></div>
  <div class="dialog-body"><p id="deleteScheduleName"></p><p id="deleteSchedulePeriod"></p><p class="delete-warning-text" id="deleteScheduleWarning">이 일정을 삭제하면 다시 복원 못합니다.</p><p class="error" id="deleteScheduleError" role="alert"></p></div>
  <div class="dialog-foot"><button id="cancelScheduleDelete" type="button" autofocus>취소</button><button id="confirmScheduleDelete" class="delete-confirm-button" type="button">삭제</button></div>
 </dialog>
-<dialog id="addDialog" aria-labelledby="scheduleAddHeading"><form id="addForm"><div class="dialog-head"><h2 id="scheduleAddHeading">일정 등록</h2><button type="button" class="close-add" aria-label="등록 창 닫기">×</button></div><div class="dialog-body"><div class="form-grid"><label class="full">일정명<input type="text" name="title" maxlength="80" required placeholder="인플루언서 ex. 닉네임(이름)" aria-describedby="titleGuide"><small class="field-hint" id="titleGuide">상품을 입력하면 닉네임(이름) - 상품 형식으로 등록됩니다.</small></label><label>담당자<select name="owner"><option value="A">김태수</option><option value="B">박정</option><option value="C">손안나</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><label>업무 유형<select name="type"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><label>시작일<input type="date" name="start" required></label><label>종료일<input type="date" name="end" required></label><label>상품<input type="text" name="product" maxlength="60" placeholder="예: 멀티보드" list="scheduleProductNames"></label><label>거래처<input type="text" name="partner" maxlength="60" placeholder="거래처명"></label><label class="full notes-field">특이사항<textarea name="specialNotes" id="addNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideAdd"></textarea><small class="field-hint" id="notesGuideAdd">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="addNotesOnCalendar" name="showNotesOnCalendar">일정 바에 특이사항 표시</label><fieldset class="sales-fields"><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" name="salesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" name="salesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset><label class="full cancel-field"><input type="checkbox" name="cancelled">취소 일정</label><div class="full color-add-section"><span class="color-field-label">일정 색상</span><div class="color-presets" id="addPalette" aria-label="새 일정 색상 팔레트"></div><div class="color-control"><label for="addColor">직접 선택</label><input type="color" id="addColor" name="color" value="#1859b8"><output id="addColorValue" for="addColor">#1859B8</output><span class="color-kind" id="addColorKind">사용자 지정</span></div></div><div class="color-preview full" id="addColorPreview" aria-live="polite"><span class="generated-title-label">등록될 일정명</span><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></div><p class="form-note">선택한 색상에 맞춰 글자색이 자동 조정됩니다. 시안의 변경 내용은 현재 화면에만 반영됩니다.</p><p class="error" id="formError" role="alert"></p></div><div class="dialog-foot"><button type="button" class="close-add">취소</button><button class="primary" type="submit">등록</button></div></form></dialog>
+<dialog id="addDialog" aria-labelledby="scheduleAddHeading"><form id="addForm"><div class="dialog-head"><h2 id="scheduleAddHeading">일정 등록</h2><button type="button" class="close-add" aria-label="등록 창 닫기">×</button></div><div class="dialog-body"><div class="form-grid"><label class="full">일정명<input type="text" name="title" maxlength="80" required placeholder="인플루언서 ex. 닉네임(이름)" aria-describedby="titleGuide"><small class="field-hint" id="titleGuide">상품을 입력하면 닉네임(이름) - 상품 형식으로 등록됩니다.</small></label><label>담당자 / 구분<select name="owner"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><label>업무 유형<select name="type"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><div class="full schedule-cancellation"><label class="cancel-field"><input name="cancelled" type="checkbox" aria-describedby="addCancellationHelp">취소 일정으로 표시</label><small class="field-hint" id="addCancellationHelp">취소된 공동구매는 오픈 일정·공동구매 건수·매출 집계에서 제외됩니다.</small></div><label>시작일<input type="date" name="start" required></label><label>종료일<input type="date" name="end" required></label><label>상품<input type="text" name="product" maxlength="60" placeholder="예: 멀티보드" list="scheduleProductNames"></label><label>거래처<input type="text" name="partner" maxlength="60" placeholder="거래처명"></label><label class="full notes-field">특이사항<textarea name="specialNotes" id="addNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideAdd"></textarea><small class="field-hint" id="notesGuideAdd">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="addNotesOnCalendar" name="showNotesOnCalendar">일정 바에 특이사항 표시</label><fieldset class="sales-fields"><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" name="salesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" name="salesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset><div class="full color-add-section"><span class="color-field-label">일정 색상</span><div class="color-presets" id="addPalette" aria-label="새 일정 색상 팔레트"></div><div class="color-control"><label for="addColor">직접 선택</label><input type="color" id="addColor" name="color" value="#1859b8"><output id="addColorValue" for="addColor">#1859B8</output><span class="color-kind" id="addColorKind">사용자 지정</span></div></div><div class="color-preview full" id="addColorPreview" aria-live="polite"><span class="generated-title-label">등록될 일정명</span><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></div><p class="form-note">선택한 색상에 맞춰 글자색이 자동 조정됩니다. 등록한 일정은 테스트 저장됩니다.</p><p class="error" id="formError" role="alert"></p></div><div class="dialog-foot"><button type="button" class="close-add">취소</button><button class="primary" type="submit">등록</button></div></form></dialog>
 <dialog id="catalogDialog" aria-labelledby="catalogDialogTitle">
  <div class="dialog-head"><h2 id="catalogDialogTitle">담당자 · 업무유형 관리</h2><button class="close-catalog" aria-label="관리 창 닫기">×</button></div>
  <div class="catalog-body">
   <div class="catalog-tabs" role="tablist" aria-label="관리 항목"><button id="catalogOwnerTab" role="tab" aria-controls="catalogOwners" aria-selected="true">담당자</button><button id="catalogTypeTab" role="tab" aria-controls="catalogTypes" aria-selected="false" tabindex="-1">업무유형</button></div>
   <section id="catalogOwners" role="tabpanel" aria-labelledby="catalogOwnerTab"><div class="catalog-intro"><p>이름과 기본 색상을 수정하거나 담당자를 추가하세요.</p><button id="addCatalogOwner" type="button">+ 담당자 추가</button></div><div id="catalogOwnerRows" class="catalog-rows"></div><p class="catalog-hint">기본 색상은 새 일정과 ‘담당자 기본색’ 선택에 사용됩니다.</p></section>
   <section id="catalogTypes" role="tabpanel" aria-labelledby="catalogTypeTab" hidden><div class="catalog-intro"><p>업무유형 이름을 수정하거나 새 유형을 추가하세요.</p><button id="addCatalogType" type="button">+ 업무유형 추가</button></div><div id="catalogTypeRows" class="catalog-rows"></div><p class="catalog-hint">공동구매 유형은 이름을 바꿔도 공구·매출 집계에 포함됩니다. 새 유형은 일반 일정으로 사용됩니다.</p></section>
-  <p class="catalog-hint">설정은 같은 PC·브라우저에 저장됩니다.</p><p id="catalogError" class="error" role="alert"></p><p id="catalogStorageNote" class="catalog-hint" role="status"></p>
+  <p class="catalog-hint">설정은 서버에 테스트 저장되어 다른 직원에게도 반영됩니다.</p><p id="catalogError" class="error" role="alert"></p><p id="catalogStorageNote" class="catalog-hint" role="status"></p>
  </div>
  <div class="dialog-foot"><button class="close-catalog" type="button">취소</button><button class="primary" id="saveCatalog" type="button">변경 저장</button></div>
 </dialog>
@@ -627,7 +839,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
   <div id="scheduleCsvEmpty" class="schedule-csv-empty">선택한 CSV의 파일명·행 수·열 이름·원본 내용을 여기에 표시합니다.</div>
   <p class="schedule-csv-note">sourceId가 같은 일정은 중복 추가하지 않습니다. 직접 수정한 일정 항목과 입력한 매출은 유지합니다. 파일에 없는 기존 일정은 삭제하지 않습니다.</p>
  </div>
- <div class="dialog-foot schedule-csv-foot"><span>추가로 불러온 CSV의 반영·편집은 현재 화면에서 유지됩니다. 서버 저장 연결은 별도입니다.</span><button id="finishScheduleCsv" type="button">닫기</button></div>
+ <div class="dialog-foot schedule-csv-foot"><span>반영한 CSV와 편집 내용은 테스트 저장됩니다. 새로고침하면 저장된 일정을 다시 불러옵니다.</span><button id="finishScheduleCsv" type="button">닫기</button></div>
 </dialog>
 
 <div id="scheduleToastAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -636,6 +848,8 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
  <div class="schedule-toast-copy"><strong id="scheduleToastTitle"></strong><p id="scheduleToastMessage"></p></div>
  <button type="button" id="dismissScheduleToast" aria-label="완료 알림 닫기">×</button>
 </div>
+
+<div id="sharedStoreBlocker"><div><strong>테스트 일정 불러오는 중</strong><p id="sharedStoreLoadError">이 탭의 테스트 일정을 불러옵니다.</p><button type="button" id="sharedStoreRetry">다시 불러오기</button></div></div>
 
 <script>
 'use strict';
@@ -672,7 +886,7 @@ const holidaysByYear={
 const holidayByDate=new Map(Object.entries(holidaysByYear).flatMap(([y,items])=>items.map(([md,...names])=>[y+'-'+md,names])));
 const holidayNames=day=>holidayByDate.get(day)||[];
 const colors={A:['#3fa9f5','#3fa9f5'],B:['#b980d0','#b980d0'],C:['#ff9e18','#ff9e18'],S:['#00b392','#00b392'],U:['#7ba0c4','#7ba0c4']};
-const ownerNames={A:'김태수',B:'박정',C:'손안나',S:'사이트 행사',U:'담당자 미지정'};
+const ownerNames={A:'A',B:'B',C:'C',S:'사이트 행사',U:'담당자 미지정'};
 const ownerOrder=['A','B','C','S','U'];
 const ownerCaption=owner=>!['S','U'].includes(owner)?ownerNames[owner]+'의 일정':ownerNames[owner];
 const calendarMonths=Array.from({length:96},(_,i)=>(2023+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0'));
@@ -842,22 +1056,40 @@ function getOpeningGroups(items,y,m){
  const groups=new Map();for(const s of eligible){const index=Math.floor((date(s.start)-gridStart)/dayMs/7);if(!groups.has(index))groups.set(index,{index,start:new Date(Math.max(first,shift(gridStart,index*7))),end:new Date(Math.min(last,shift(gridStart,index*7+6))),items:[]});groups.get(index).items.push(s);}
  return [...groups.values()];
 }
+function isCanceledGroupbuy(schedule){
+ return schedule.type==='공동구매'&&schedule.status==='취소';
+}
+function appendCanceledLabel(target){
+ target.append(node('span','취소','schedule-canceled-badge'));
+}
 function openingButton(s,full=false){
  const button=node('button',undefined,'opening-item');button.type='button';button.dataset.scheduleId=String(s.id);button.style.setProperty('--opening-color',scheduleColor(s));
  const accent=node('span',undefined,'opening-color');accent.setAttribute('aria-hidden','true');
  const d=node('time',openingDate(s.start),'opening-date'+(holidayNames(s.start).length?' holiday':''));d.dateTime=s.start;
  const line=node('span',undefined,'opening-line');
- if(full){line.textContent=displayScheduleTitle(s)+' - '+scheduleOwnerName(s);}else{const fields=openingFields(s);line.append(node('span','@'+(fields.displayName||fields.nickname||'닉네임 확인 필요'),'opening-handle'),document.createTextNode(' : '),node('span',fields.product,'opening-product'),node('span',notesSuffix(visibleScheduleNotes(s)),'opening-notes'),document.createTextNode(' - '),node('span',scheduleOwnerName(s),'opening-owner'));}
- button.append(accent,d,line);button.title=displayScheduleTitle(s)+' | '+s.start+' ~ '+s.end;button.setAttribute('aria-label',openingDate(s.start)+' '+(full?displayScheduleTitle(s)+' - '+scheduleOwnerName(s):openingLine(s)));button.addEventListener('click',()=>openDetail(s));return button;
+ if(isCanceledGroupbuy(s)){
+  appendCanceledLabel(line);
+  line.append(document.createTextNode(calendarTitle(s).slice('[취소] '.length)+' - '+scheduleOwnerName(s)));
+  button.classList.add('is-canceled-groupbuy');
+ }else if(full){line.textContent=(s.status==='취소'?'[취소] ':'')+displayScheduleTitle(s)+' - '+scheduleOwnerName(s);}else{const fields=openingFields(s);line.append(node('span','@'+(fields.displayName||fields.nickname||'닉네임 확인 필요'),'opening-handle'),document.createTextNode(' : '),node('span',fields.product,'opening-product'),node('span',notesSuffix(visibleScheduleNotes(s)),'opening-notes'),document.createTextNode(' - '),node('span',scheduleOwnerName(s),'opening-owner'));}
+ button.append(accent,d,line);const fullLabel=s.status==='취소'?(isCanceledGroupbuy(s)?calendarTitle(s):'[취소] '+displayScheduleTitle(s)):displayScheduleTitle(s);button.title=fullLabel+' | '+s.start+' ~ '+s.end;button.setAttribute('aria-label',openingDate(s.start)+' '+(full?fullLabel+' - '+scheduleOwnerName(s):openingLine(s)));button.addEventListener('click',()=>openDetail(s));return button;
 }
 function renderOpeningList(shown){
  const first=new Date(Date.UTC(year,month,1)),last=new Date(Date.UTC(year,month+1,0));
  const monthItems=shown.filter(s=>date(s.start)>=first&&date(s.start)<=last),groups=getOpeningGroups(monthItems,year,month),total=groups.reduce((n,g)=>n+g.items.length,0);
- $('listTitle').textContent=(month+1)+'월 공동구매 오픈 일정';$('listCount').textContent=total+'건 표시';$('rows').replaceChildren();$('otherRows').replaceChildren();
+ $('listTitle').textContent=(month+1)+'월 공동구매 오픈 일정';$('listCount').textContent=total+'건 표시';$('rows').replaceChildren();$('otherRows').replaceChildren();$('canceledOpeningRows').replaceChildren();
  for(const group of groups){const section=node('section',undefined,'opening-week');section.dataset.week=String(group.index+1);const head=node('div',undefined,'opening-week-head');const h=node('h2',"'마케팅팀' "+(month+1)+'월 '+(group.index+1)+'주차 공동구매 - '+group.items.length+'건 오픈 예정');head.append(h,node('span',openingDate(iso(group.start))+' ~ '+openingDate(iso(group.end)),'opening-range'));const list=node('ul',undefined,'opening-items');for(const s of group.items){const li=node('li');li.append(openingButton(s));list.append(li);}section.append(head,list);$('rows').append(section);}
  if(!total)$('rows').append(node('p','선택한 조건에 해당하는 공동구매 오픈 일정이 없습니다.','empty'));
- const others=monthItems.filter(s=>s.type!=='공동구매'||s.status==='취소').sort((a,b)=>a.start.localeCompare(b.start)||a.id-b.id);
- $('otherSchedules').hidden=!others.length;$('otherSummary').textContent='그 외 일정 · 행사 / 발송 / 취소 '+others.length+'건';for(const s of others){const li=node('li');li.append(openingButton(s,true));$('otherRows').append(li);}
+ const canceled=monthItems.filter(isCanceledGroupbuy).sort((a,b)=>a.start.localeCompare(b.start)||a.id-b.id);
+ $('canceledOpenings').hidden=!canceled.length;
+ $('canceledOpeningsTitle').textContent='취소된 공동구매 · '+canceled.length+'건';
+ for(const s of canceled){
+  const li=node('li');
+  li.append(openingButton(s,true));
+  $('canceledOpeningRows').append(li);
+ }
+ const others=monthItems.filter(s=>s.type!=='공동구매').sort((a,b)=>a.start.localeCompare(b.start)||a.id-b.id);
+ $('otherSchedules').hidden=!others.length;$('otherSummary').textContent='그 외 일정 · 행사 / 발송 등 '+others.length+'건';for(const s of others){const li=node('li');li.append(openingButton(s,true));$('otherRows').append(li);}
  return {total,count:monthItems.length};
 }
 
@@ -943,7 +1175,7 @@ function refreshSelected(){
 function openDetail(s){selectedScheduleId=s.id;refreshSelected();activateSide('filter');pulseScheduleSelection(s.id);openEdit();}
 let editInitial=null;
 function editTitleValue(s){if(s.influencer)return s.influencer;if(s.type!=='공동구매')return scheduleTitleBase(s);const f=openingFields(s);if(f.displayName&&f.displayName!==f.nickname)return f.displayName;const handle=f.nickname;const match=s.title.match(/([A-Za-z0-9_.]+)\s*([（(][^）)]*[）)])/);return match&&(match[1]===handle||s.listVerifiedAt)?handle+match[2]:handle||scheduleTitleBase(s);}
-function openEdit(){const s=schedules.find(s=>s.id===selectedScheduleId);if(!s)return;const f=openingFields(s);$('detailTitle').textContent=calendarTitle(s);$('details').replaceChildren();$('editTitle').value=editTitleValue(s);$('editProduct').value=s.type==='공동구매'?f.product==='상품 확인 필요'?'':f.product:s.product||'';$('editType').value=s.type;$('editStart').value=s.start;$('editEnd').value=s.end;$('editCanceled').checked=s.status==='취소';$('editNotes').value=s.specialNotes||'';$('editNotesOnCalendar').checked=s.showNotesOnCalendar===true;const v=salesOf(s);$('editSalesCount').value=v.count===null?'':v.count.toLocaleString('ko-KR');$('editSalesAmount').value=v.amount===null?'':v.amount.toLocaleString('ko-KR');$('detailOwner').value=s.owner;$('detailColor').value=scheduleColor(s);$('editError').textContent='';editInitial={id:s.id,title:$('editTitle').value,product:$('editProduct').value,type:s.type,notes:$('editNotes').value};updateColorPreview('detail',$('detailColor').value,composeScheduleTitle($('editTitle').value,$('editProduct').value,$('editNotesOnCalendar').checked?$('editNotes').value:''),$('detailOwner').value);if(!$('detailDialog').open)$('detailDialog').showModal();$('detailDialog').querySelector('.dialog-body').scrollTop=0;$('editTitle').focus({preventScroll:true});}
+function openEdit(){const s=schedules.find(s=>s.id===selectedScheduleId);if(!s)return;const f=openingFields(s);$('detailTitle').textContent=calendarTitle(s);$('details').replaceChildren();$('editTitle').value=editTitleValue(s);refreshInstagramDetail(s);$('editProduct').value=s.type==='공동구매'?f.product==='상품 확인 필요'?'':f.product:s.product||'';$('editType').value=s.type;$('editStart').value=s.start;$('editEnd').value=s.end;$('editCanceled').checked=s.status==='취소';$('editNotes').value=s.specialNotes||'';$('editNotesOnCalendar').checked=s.showNotesOnCalendar===true;const v=salesOf(s);$('editSalesCount').value=v.count===null?'':v.count.toLocaleString('ko-KR');$('editSalesAmount').value=v.amount===null?'':v.amount.toLocaleString('ko-KR');$('detailOwner').value=s.owner;$('detailColor').value=scheduleColor(s);$('editError').textContent='';editInitial={id:s.id,title:$('editTitle').value,product:$('editProduct').value,type:s.type,notes:$('editNotes').value};updateColorPreview('detail',$('detailColor').value,composeScheduleTitle($('editTitle').value,$('editProduct').value,$('editNotesOnCalendar').checked?$('editNotes').value:''),$('detailOwner').value);if(!$('detailDialog').open)$('detailDialog').showModal();$('detailDialog').querySelector('.dialog-body').scrollTop=0;$('editTitle').focus({preventScroll:true});}
 
 let pendingScheduleDeletion=null;
 function requestScheduleDelete(){
@@ -1041,6 +1273,7 @@ function sizeCalendarHeaders(){
 const calendarResize=new ResizeObserver(sizeCalendarHeaders);calendarResize.observe(document.querySelector('.calendar'));
 function render(){
  $('developerCsvEmptyState').hidden=schedules.length>0;
+ if(workView==='notices'){applyWorkView();return;}
  if(workView==='search'){renderScheduleSearch();applyWorkView();return;}
  if(workView==='week')ensureWeeklyAnchor();
  const first=new Date(Date.UTC(year,month,1)),last=new Date(Date.UTC(year,month+1,0)),gridStart=shift(first,-first.getUTCDay());
@@ -1067,7 +1300,11 @@ function render(){
   const lanes=[];
   for(const s of shown.filter(s=>date(s.start)<=we&&date(s.end)>=ws)){
    const start=Math.max(0,Math.round((date(s.start)-ws)/dayMs)),end=Math.min(6,Math.round((date(s.end)-ws)/dayMs));let lane=0;while(lanes[lane]&&lanes[lane].some(v=>start<=v[1]&&end>=v[0]))lane++;(lanes[lane]??=[]).push([start,end]);
-   const e=node('button',undefined,'event'+(s.status==='취소'?' cancelled':s.status==='완료'?' done':''));const outsideOnly=date(s.end)<first||date(s.start)>last;const sourceColor=scheduleColor(s),eventColor=workView!=='week'&&outsideOnly?'#'+sourceColor.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*.4+255*.6).toString(16).padStart(2,'0')).join(''):sourceColor;if(workView!=='week'&&outsideOnly)e.classList.add('outside-event');e.dataset.sourceColor=sourceColor;e.dataset.scheduleId=String(s.id);e.style.gridColumn=(start+1)+' / '+(end+2);e.style.gridRow=String(lane+1);e.style.setProperty('--owner',eventColor);e.style.setProperty('--event-text',colorText(eventColor));e.append(node('span',calendarTitle(s),'event-title'));e.title=scheduleOwnerName(s)+' | '+calendarTitle(s)+' | '+s.start+' ~ '+s.end+' | '+s.status;e.setAttribute('aria-label',e.title);e.addEventListener('click',()=>openDetail(s));events.append(e);
+   const e=node('button',undefined,'event'+(s.status==='취소'?' cancelled':s.status==='완료'?' done':''));const outsideOnly=date(s.end)<first||date(s.start)>last;const sourceColor=scheduleColor(s),eventColor=workView!=='week'&&outsideOnly?'#'+sourceColor.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*.4+255*.6).toString(16).padStart(2,'0')).join(''):sourceColor;if(workView!=='week'&&outsideOnly)e.classList.add('outside-event');e.dataset.sourceColor=sourceColor;e.dataset.scheduleId=String(s.id);e.style.gridColumn=(start+1)+' / '+(end+2);e.style.gridRow=String(lane+1);e.style.setProperty('--owner',eventColor);e.style.setProperty('--event-text',colorText(eventColor));const title=calendarTitle(s);if(isCanceledGroupbuy(s)){
+    e.classList.add('is-canceled-groupbuy');
+    appendCanceledLabel(e);
+    e.append(node('span',title.slice('[취소] '.length),'event-title'));
+   }else{e.append(node('span',title,'event-title'));}e.title=scheduleOwnerName(s)+' | '+calendarTitle(s)+' | '+s.start+' ~ '+s.end+' | '+s.status;e.setAttribute('aria-label',e.title);e.addEventListener('click',()=>openDetail(s));events.append(e);
   }
   week.dataset.start=iso(ws);week.dataset.lanes=String(lanes.length);week.style.minHeight=Math.max(144,84+lanes.length*40)+'px';week.append(days,events);$('weeks').append(week);
  }
@@ -1079,15 +1316,37 @@ for(const e of document.querySelectorAll('.owner-filter,.type-filter'))e.addEven
 function setView(list){$('calendarView').hidden=list;$('listView').hidden=!list;for(const [id,active]of [['calendarTab',!list],['listTab',list]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}render();}
 $('calendarTab').onclick=()=>setView(false);$('listTab').onclick=()=>setView(true);
 for(const e of document.querySelectorAll('.close-detail'))e.onclick=()=>$('detailDialog').close();for(const e of document.querySelectorAll('.close-add'))e.onclick=()=>$('addDialog').close();
+const siteEventPaletteColor='#00b392';
+let addStateBeforeEvent=null;
+
+function applyAddEventDefaults(){
+ const {type,owner}= $('addForm').elements;
+ const color=$('addColor');
+ if(type.value==='행사'){
+  if(!addStateBeforeEvent){
+   addStateBeforeEvent={owner:owner.value,color:color.value,manual:addColorIsManual};
+   owner.value='S';
+   color.value=siteEventPaletteColor;
+   addColorIsManual=false;
+  }
+ }else if(addStateBeforeEvent){
+  owner.value=addStateBeforeEvent.owner;
+  color.value=addStateBeforeEvent.color;
+  addColorIsManual=addStateBeforeEvent.manual;
+  addStateBeforeEvent=null;
+ }
+ updateAddPreview();
+}
+
 let addDialogOrigin=null;
 function openAddForDate(selectedDate,origin){
  const d=selectedDate??(workView==='week'?weekSuggestedDate():iso(new Date(Date.UTC(year,month,12))));
  if(!validPeriod(d,d))return;
  addDialogOrigin=origin||document.activeElement;
- $('addForm').reset();addColorIsManual=false;
+ $('addForm').reset();addColorIsManual=false;addStateBeforeEvent=null;
  $('addColor').value=colors[$('addForm').elements.owner.value][0];
  $('addForm').elements.start.value=d;$('addForm').elements.end.value=d;
- $('formError').textContent='';updateAddPreview();
+ $('formError').textContent='';applyAddEventDefaults();
  if(!$('addDialog').open)$('addDialog').showModal();
  $('addDialog').querySelector('.dialog-body').scrollTop=0;
  $('addForm').elements.title.focus({preventScroll:true});
@@ -1104,7 +1363,15 @@ $('saveDetailColor').onclick=()=>{const s=schedules.find(s=>s.id===selectedSched
 buildColorChips('detail');buildColorChips('add');
 for(const button of document.querySelectorAll('[data-color-for]'))button.addEventListener('click',()=>{const prefix=button.dataset.colorFor;$(prefix+'Color').value=button.dataset.color;if(prefix==='add'){addColorIsManual=true;updateAddPreview();}else{const s=schedules.find(s=>s.id===selectedScheduleId);if(s)updateColorPreview('detail',$('detailColor').value,composeScheduleTitle($('editTitle').value,$('editProduct').value,$('editNotesOnCalendar').checked?$('editNotes').value:''),$('detailOwner').value);}});
 $('addColor').addEventListener('input',()=>{addColorIsManual=true;updateAddPreview();});
-$('addForm').elements.owner.addEventListener('change',()=>{if(!addColorIsManual)$('addColor').value=colors[$('addForm').elements.owner.value][0];updateAddPreview();});
+const scheduleAddFields=$('addForm').elements;
+scheduleAddFields.type.addEventListener('change',applyAddEventDefaults);
+scheduleAddFields.owner.addEventListener('change',()=>{
+ if(!addColorIsManual){
+  const siteEvent=scheduleAddFields.type.value==='행사'&&scheduleAddFields.owner.value==='S';
+  $('addColor').value=siteEvent?siteEventPaletteColor:colors[scheduleAddFields.owner.value][0];
+ }
+ updateAddPreview();
+});
 $('addForm').elements.title.addEventListener('input',updateAddPreview);
 $('addForm').elements.product.addEventListener('input',updateAddPreview);
 $('addForm').elements.specialNotes.addEventListener('input',updateAddPreview);
@@ -1142,8 +1409,8 @@ for(const input of document.querySelectorAll('[data-sales-number]')){
 }
 
 /* Remember the last calendar month; schedule/sales edits remain session-only. */
-const monthHistoryKey='company-schedule.preview-v59.last-month.v1';
-const salesScopeHistoryKey='company-schedule.preview-v59.sales-scope.v1';
+const monthHistoryKey='company-schedule.pages.v59.3.5.last-month.v1';
+const salesScopeHistoryKey='company-schedule.pages.v59.3.5.sales-scope.v1';
 let lastRememberedMonth=null;
 function validViewMonth(value){return typeof value==='string'&&/^(20\d{2}|2100)-(0[1-9]|1[0-2])$/.test(value);}
 function seoulMonthKey(now=new Date()){
@@ -1170,8 +1437,8 @@ $('salesScope').addEventListener('change',()=>{rememberSalesScope();render();});
 /* Catalog keys stay stable when display names are edited. */
 const workTypeOrder=['공동구매','행사','발송','페이백','기타','미분류'];
 const workTypeNames={'공동구매':'공동구매','행사':'행사','발송':'상품 발송','페이백':'페이백','기타':'기타 / 연락','미분류':'미분류'};
-const catalogStorageKey='company-schedule.preview-v59.catalog.v1';
-const salesExpandedKey='company-schedule.preview-v59.sales-expanded.v1';
+const catalogStorageKey='company-schedule.pages.v59.3.5.catalog.v1';
+const salesExpandedKey='company-schedule.pages.v59.3.5.sales-expanded.v1';
 let catalogDraft=null;
 function workTypeLabel(key){return workTypeNames[key]||key;}
 function catalogSettings(){return {version:1,owners:ownerOrder.map(id=>({id,name:ownerNames[id],color:colors[id][0]})),types:workTypeOrder.map(id=>({id,name:workTypeNames[id]}))};}
@@ -1193,9 +1460,9 @@ function validateCatalog(settings){
  };
  validate(settings.owners,'담당자',['A','B','C','S','U']);validate(settings.types,'업무유형',['공동구매','행사','발송','페이백','기타','미분류']);return settings;
 }
-const legacyOwnerLabels={A:['김태수 부장(레몬트리)','김태수 차장'],B:['박정 주임'],C:['손안나 알바']};
+const legacyOwnerLabels={A:['A 부장(레몬트리)','A 차장'],B:['B 주임'],C:['C 알바']};
 function ownerDisplayName(id,name){
- const names={A:'김태수',B:'박정',C:'손안나'};
+ const names={A:'A',B:'B',C:'C'};
  return legacyOwnerLabels[id]?.includes(name)?names[id]:name;
 }
 function applyCatalogSettings(settings){
@@ -1321,15 +1588,16 @@ function moveCalendarWeek(direction){
 }
 function applyWorkView(shown=navigationShown){
  navigationShown=shown;
- const settlement=workView==='settlement',weekly=workView==='week',searching=workView==='search';
+ const settlement=workView==='settlement',weekly=workView==='week',searching=workView==='search',notices=workView==='notices';
  $('scheduleSearchWorkspace').hidden=!searching;$('scheduleSearchForm').classList.toggle('is-active',searching);
- $('scheduleWorkspace').hidden=settlement||searching;$('settlementWorkspace').hidden=!settlement;$('scheduleSideContent').hidden=settlement||searching;
- document.querySelector('.layout').classList.toggle('has-selection',!settlement&&$('selectedTab').getAttribute('aria-selected')==='true');
+ $('noticeWorkspace').hidden=!notices;$('sharedStoreBar').hidden=notices;$('scheduleSearchForm').hidden=notices;
+ $('scheduleWorkspace').hidden=settlement||searching||notices;$('settlementWorkspace').hidden=!settlement;$('scheduleSideContent').hidden=settlement||searching||notices;
+ document.querySelector('.layout').classList.toggle('has-selection',!settlement&&!notices&&$('selectedTab').getAttribute('aria-selected')==='true');
  for(const button of document.querySelectorAll('[data-work-view]')){
   const active=button.dataset.workView===workView;button.classList.toggle('active',active);
   if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  }
- if(settlement||searching)return;
+ if(settlement||searching||notices)return;
  $('schedulePageTitle').textContent=workViewLabels[workView];
  $('schedulePageSubtitle').textContent=weekly?'일요일부터 토요일까지 한 주의 일정과 담당자를 확인합니다.':'담당자별 공동구매 일정과 주차·월별 매출을 관리합니다.';
  $('weekFocusHeader').hidden=!weekly;document.querySelector('.view-switch').hidden=weekly;
@@ -1343,7 +1611,8 @@ function applyWorkView(shown=navigationShown){
   const openings=displayed.filter(s=>s.type==='공동구매'&&s.status!=='취소'&&date(s.start)>=range.start&&date(s.start)<=range.end);
   $('weekFocusTitle').textContent=(month+1)+'월 '+index+'주차';
   $('weekFocusRange').textContent=range.start.getUTCFullYear()+'.'+openingDate(iso(range.start))+' ~ '+(range.end.getUTCFullYear()!==range.start.getUTCFullYear()?range.end.getUTCFullYear()+'.':'')+openingDate(iso(range.end));
-  $('weekFocusCount').textContent='표시 일정 '+displayed.length+'건 · 공동구매 '+openings.length+'건 오픈';
+  const canceledGroupbuyCount=displayed.filter(isCanceledGroupbuy).length;
+  $('weekFocusCount').textContent='표시 일정 '+displayed.length+'건 · 공동구매 '+openings.length+'건 오픈'+(canceledGroupbuyCount?' · 취소 공구 '+canceledGroupbuyCount+'건':'');
   $('result').textContent='선택 주 일정 '+displayed.length+'건 · 현재 검색·필터 결과';
   for(const owner of ownerOrder)$('count'+owner).textContent=schedules.filter(s=>s.owner===owner&&date(s.start)<=range.end&&date(s.end)>=range.start).length;
  }
@@ -1352,17 +1621,19 @@ function applyWorkView(shown=navigationShown){
 }
 function switchWorkView(view){
  if(view==='month')view='all';
- if(!['all','week','settlement','search'].includes(view))return;
+ if(!['all','week','settlement','search','notices'].includes(view))return;
  if(view==='search'){
   if(workView==='all')mainListView=!$('listView').hidden;
-  if(workView!=='search'&&workView!=='settlement')lastScheduleView=workView;
+  if(workView==='all'||workView==='week')lastScheduleView=workView;
   workView='search';render();return;
  }
  if(workView==='search'){$('search').value='';scheduleSearchPage=0;}
  if(workView==='all'&&view!=='all')mainListView=!$('listView').hidden;
- if(view==='settlement'){
-  if(workView!=='settlement'&&workView!=='search'){lastScheduleView=workView;}
-  workView=view;applyWorkView();return;
+ if(view==='settlement'||view==='notices'){
+  if(workView==='all'||workView==='week')lastScheduleView=workView;
+  workView=view;applyWorkView();
+  if(view==='notices')$('noticeTitle').focus({preventScroll:true});
+  return;
  }
  workView=view;lastScheduleView=view;
  if(view==='week')ensureWeeklyAnchor();
@@ -1730,7 +2001,7 @@ function settlementStatus(value){
  // Keep the original status in the source sheet; classify each complete status in a compound label.
  const states=String(value??'').normalize('NFKC').replace(/\s/g,'').split(/[-\u2010-\u2015\u2212]/);
  const included=['발송완료','배송완료','배송중','배송준비중','배송준비','배송대기','상품준비중','결제완료','배송전','교환완료'];
- const excluded=['취소','취소관련','취소완료','환불완료','반품완료','반품처리완료','입금대기','결제대기','미입금'];
+ const excluded=['취소','취소관련','취소완료','환불완료','반품관련','반품완료','반품처리완료','입금대기','결제대기','미입금'];
  if(states.every(status=>included.includes(status)||excluded.includes(status)))return states.some(status=>excluded.includes(status))?'excluded':'included';
  throw new Error('처리현황 "'+value+'"는 정산 포함 여부를 확인해야 합니다. 부분 취소·환불은 차감 수량·금액이 있는 자료로 확인해주세요.');
 }
@@ -1990,7 +2261,7 @@ function settlementCalendarCompleted(){
  if(!settlementState.book||settlementState.busy)return null;
  const v=settlementCalendarValues();
  // Keep every applied source key even if later settlements or manual edits change the total.
- return schedules.find(s=>settlementCalendarLinks(s).some(link=>link.key===v.key))||null;
+ return schedules.find(s=>settlementCalendarLinks(s).some(link=>settlementLinkMatches(link,v.key)))||null;
 }
 function settlementCalendarTotals(before,v){
  const count=(before.count??0)+v.count,amount=(before.amount??0)+v.amount;
@@ -2002,9 +2273,10 @@ function settlementRenderCalendarLink(){
  let linked=null;try{linked=settlementCalendarCompleted();}catch{}
  button.disabled=!b||settlementState.busy||!!linked;button.classList.toggle('is-applied',!!linked);
  if(!linked)button.classList.remove('just-applied');
- $('settleCalendarApplyLabel').textContent=linked?'✓ 일정표에 반영완료':'일정표 매출 반영하기';
- $('settleCalendarView').hidden=!linked;settlementCalendarState.linkedId=linked?.id??null;
- $('settleCalendarStatus').textContent=linked?calendarTitle(linked)+' · '+linked.start+' ~ '+linked.end+' · '+salesText(linked.salesCount,'건')+' / '+salesText(linked.salesAmount,'원')+' 누적 반영 완료':'판매건수와 주문금액을 선택한 일정에 반영합니다. 판매건수는 유효 주문번호 기준이며 매출액은 취소·반품 차감 전 주문금액입니다.';
+ const linkedEntry=linked?settlementCalendarLinks(linked).find(row=>settlementLinkMatches(row,settlementCalendarKey(b))):null,superseded=!!linkedEntry&&linkedEntry.key!==settlementCalendarKey(b);
+ $('settleCalendarApplyLabel').textContent=linked?(superseded?'✓ 이전 자료 · 정정됨':'✓ 일정표에 반영완료'):'일정표 매출 반영하기';
+ $('settleCalendarView').hidden=!linked;$('settleCorrectionForCurrent').hidden=false;$('settleCorrectionForCurrent').disabled=!b||settlementState.busy;settlementCalendarState.linkedId=linked?.id??null;
+ $('settleCalendarStatus').textContent=linked?(superseded?'이 파일은 정정 이전 자료입니다. 현재 정산 이력을 확인해주세요. · ':'')+calendarTitle(linked)+' · '+linked.start+' ~ '+linked.end+' · '+salesText(linked.salesCount,'건')+' / '+salesText(linked.salesAmount,'원')+' 누적 반영 완료':'판매건수와 주문금액을 선택한 일정에 반영합니다. 판매건수는 유효 주문번호 기준이며 매출액은 취소·반품 차감 전 주문금액입니다.';
 }
 function settlementCalendarNicknameMatch(s){
  const nickname=String(openingFields(s).nickname||'').replace(/^@+/,'').toLowerCase();if(!nickname)return false;
@@ -2064,7 +2336,7 @@ function settlementConfirmCalendar(id){
   if(settlementCalendarCompleted())throw new Error('이미 일정표에 반영한 정산 자료입니다. 같은 내역은 다시 합산할 수 없습니다.');
   const before=salesOf(s),after=settlementCalendarTotals(before,v),hasExisting=before.count!==null||before.amount!==null;
   const recipientSnapshot=settlementRecipientSnapshot(),businessDifferences=settlementPrepareRecipientConfirmation(s,recipientSnapshot);
-  settlementCalendarState.pending={id,...v,before,after,recipientSnapshot,businessDifferences,history:JSON.stringify(settlementCalendarLinks(s))};
+  settlementCalendarState.pending={id,storeVersion:s._storeVersion,...v,before,after,recipientSnapshot,businessDifferences,history:JSON.stringify(settlementCalendarLinks(s))};
   $('settleConfirmTitle').textContent=hasExisting?'기존 매출액과 판매건수가 있습니다. 내역을 합산할까요?':'정말 일정표에 해당 매출을 반영하시겠습니까?';
   $('settleConfirmSchedule').textContent=calendarTitle(s);$('settleConfirmPeriod').textContent=s.start+' ~ '+s.end;$('settleConfirmOwner').textContent='담당자: '+scheduleOwnerName(s);
   $('settleConfirmSource').textContent='이번 정산 주문기간: '+v.book.start+' ~ '+v.book.end;
@@ -2210,7 +2482,7 @@ restoreCalendarHistory();
 render();if(location.hash==='#list')setView(true);
 const requestedSchedule=Number(new URLSearchParams(location.search).get('schedule'));const previewSchedule=schedules.find(s=>s.id===requestedSchedule);if(previewSchedule)openDetail(previewSchedule);
 
-/* v59 preview: recipient metadata is separate from sales and order hashes. */
+/* v59.2 preview: recipient metadata is separate from sales and order hashes. */
 let settlementRecipientEdit=null;
 function normalizeSettlementBusinessName(value,required=false){
  const name=String(value??'').normalize('NFC').trim().replace(/\s+/gu,' ');
@@ -2240,7 +2512,7 @@ function settlementRenderBusinessName(){
  let linked=null,snapshot=null,error='';
  try{if(settlementState.book)linked=settlementCalendarCompleted();if(business)snapshot=settlementRecipientSnapshot();}catch(e){error=e.message;}
  $('settleBusinessNameError').textContent=error;
- const link=linked?settlementCalendarLinks(linked).find(row=>row.key===settlementCalendarKey(settlementState.book)):null;
+ const link=linked?settlementCalendarLinks(linked).find(row=>settlementLinkMatches(row,settlementCalendarKey(settlementState.book))):null;
  const same=!!snapshot&&link?.recipient?.type===snapshot.type&&normalizeSettlementBusinessName(link.recipient.businessName)===snapshot.businessName;
  $('settleBusinessNameSave').hidden=!linked||!business;
  $('settleBusinessNameSave').disabled=settlementState.busy||!!error||same;
@@ -2266,9 +2538,9 @@ function settlementOpenBusinessNameEdit(){
  try{
   const recipient=settlementRecipientSnapshot();if(recipient.type!=='business')return;
   const schedule=settlementCalendarCompleted();if(!schedule)throw Error('먼저 정산 자료를 일정표에 반영해주세요.');
-  const key=settlementCalendarKey(settlementState.book),link=settlementCalendarLinks(schedule).find(row=>row.key===key);
+  const key=settlementCalendarKey(settlementState.book),link=settlementCalendarLinks(schedule).find(row=>settlementLinkMatches(row,key));
   if(!link)throw Error('반영한 정산 이력을 확인해주세요.');
-  settlementRecipientEdit={id:schedule.id,key,before:JSON.stringify(link),recipient,history:JSON.stringify(settlementCalendarLinks(schedule)),sales:salesOf(schedule)};
+  settlementRecipientEdit={id:schedule.id,storeVersion:schedule._storeVersion,key:link.key,before:JSON.stringify(link),recipient,history:JSON.stringify(settlementCalendarLinks(schedule)),sales:salesOf(schedule)};
   $('settleBusinessEditSchedule').textContent=calendarTitle(schedule);
   $('settleBusinessEditBefore').textContent=link.recipient?.businessName||'미등록';$('settleBusinessEditAfter').textContent=recipient.businessName;
   $('settleBusinessEditError').textContent='';$('settleBusinessEditDialog').showModal();$('settleBusinessEditCancel').focus();
@@ -2348,7 +2620,8 @@ function renderSalesRecords(){
   if(link?.start&&link?.end)period.append(node('small',link.start+' ~ '+link.end));
   campaign.append(node('small',rowSchedule.start+' ~ '+rowSchedule.end+(rowSchedule.status==='취소'?' · 취소 일정':'')));
   if(link?.recipient?.type==='business'&&link.recipient.businessName)campaign.append(node('small',link.recipient.businessName));
-  row.append(period,campaign,node('td',salesText(values.count,'건')),node('td',salesRecordMoney(values.amount)),node('td',salesRecordMoney(link?.financial?.commission)),node('td',salesRecordMoney(link?.financial?.payment)));
+  const manage=node('td');if(link?.key){const edit=node('button','이력 수정');edit.type='button';edit.dataset.correctionSchedule=String(rowSchedule.id);edit.dataset.correctionKey=link.key;edit.onclick=()=>openSettlementCorrection(rowSchedule,link);manage.append(edit);}else manage.textContent='—';
+  row.append(period,campaign,node('td',salesText(values.count,'건')),node('td',salesRecordMoney(values.amount)),node('td',salesRecordMoney(link?.financial?.commission)),node('td',salesRecordMoney(link?.financial?.payment)),manage);
   $('salesRecordRows').append(row);
  }
 }
@@ -2372,6 +2645,266 @@ $('salesRecordDialog').addEventListener('close',()=>queueMicrotask(()=>{
  if($('detailDialog').open&&selectedScheduleId===salesRecordState.scheduleId){$('detailDialog').querySelector('.dialog-body').scrollTop=salesRecordState.parentScroll;$('openSalesRecords').focus({preventScroll:true});}
 }));
 $('detailDialog').addEventListener('close',closeSalesRecords);
+
+
+/* All shared writes are acknowledged by PHP/Firestore before changing the UI. */
+const sharedStore={ready:false,busy:false,revision:'',catalogVersion:'',pendingCreate:null};
+const sharedSaveIds=['saveDetailColor','confirmScheduleDelete','saveCatalog','applyScheduleCsv','settleCalendarYes','settleBusinessEditConfirm','settleBusinessNameSave','settleCorrectionForCurrent'];
+function sharedStatus(message,error=false){$('sharedStoreStatus').textContent=message;$('sharedStoreBar').classList.toggle('has-error',error);}
+function sharedBusy(value,message){
+ sharedStore.busy=value;document.body.classList.toggle('shared-is-saving',value);
+ for(const id of sharedSaveIds)$(id).disabled=value||!sharedStore.ready;
+ const submit=$('addForm').querySelector('[type=submit]');if(submit)submit.disabled=value||!sharedStore.ready;
+ for(const control of document.querySelectorAll('#scheduleCsvDialog input,#scheduleCsvDialog select,#chooseScheduleCsv,#clearScheduleCsv'))control.disabled=value;
+ $('sharedStoreRefresh').disabled=value;$('sharedStoreBackup').disabled=value||!sharedStore.ready;
+ if(message)sharedStatus(message);else if(!value&&sharedStore.ready&&!$('sharedStoreBar').classList.contains('has-error'))sharedStatus('GitHub 테스트 · 입력은 이 탭에서만 유지됩니다.');
+ if(!value){scheduleCsvRenderPlan();if(!sharedStore.ready)$('applyScheduleCsv').disabled=true;settlementRenderCalendarLink();settlementRenderBusinessName();}
+ if(value||!sharedStore.ready)for(const id of ['settleCalendarYes','settleBusinessEditConfirm','settleBusinessNameSave'])$(id).disabled=true;
+ else if(settlementCalendarState.pending?.businessDifferences?.length)$('settleCalendarYes').disabled=!$('settleBusinessDifferenceCheck').checked;
+}
+function sharedReady(errorId){if(sharedStore.ready&&!sharedStore.busy)return true;const text=sharedStore.busy?'저장이 진행 중입니다. 잠시 기다려주세요.':'테스트 일정을 먼저 불러와주세요.';if(errorId)$(errorId).textContent=text;return false;}
+// The public preview starts empty and keeps its test records in this tab only.
+const previewSchedules = new Map();
+const previewClaims = new Map();
+let previewId = 0;
+let previewRevision = 0;
+let previewCatalog = catalogSettings();
+let previewCatalogVersion = '0';
+
+function previewResult(records) {
+ return {records: structuredClone(records), revision: String(previewRevision)};
+}
+
+function previewCurrent(body) {
+ const record = previewSchedules.get(body.key);
+ if (!record || record._storeVersion !== body.version) throw Error('일정이 변경되었습니다. 최신 일정을 확인해주세요.');
+ return record;
+}
+
+function previewSave(records) {
+ const version = String(++previewRevision);
+ for (const record of records) {
+  record._storeVersion = version;
+  previewSchedules.set(record._storeKey, record);
+ }
+ return previewResult(records);
+}
+
+function previewNew(record, key) {
+ return {...record, id: ++previewId, _storeKey: key};
+}
+
+function previewSaveSettlement(record, links, entry) {
+ for (const key of [entry.key, ...(entry.previousKeys || [])]) {
+  previewClaims.set(key, {scheduleKey: record._storeKey, entry});
+ }
+ return previewSave([{...record, settlementSalesLinks: links, settlementSalesLink: entry}]);
+}
+
+async function sharedRequest(action, input) {
+ const body = structuredClone(input);
+ switch (action) {
+  case 'load':
+   return {...previewResult([]), schedules: structuredClone([...previewSchedules.values()]), catalog: structuredClone(previewCatalog), catalogVersion: previewCatalogVersion};
+  case 'backup':
+   return {schemaVersion: 1, storage: 'browser-preview', catalog: structuredClone(previewCatalog), schedules: structuredClone([...previewSchedules.values()])};
+  case 'create': {
+   const key = `test:${body.requestId}`;
+   const existing = previewSchedules.get(key);
+   return existing ? previewResult([existing]) : previewSave([previewNew(body.record, key)]);
+  }
+  case 'save': {
+   const record = previewCurrent(body);
+   return previewSave([{...record, ...body.record, id: record.id, _storeKey: record._storeKey}]);
+  }
+  case 'delete': {
+   const record = previewCurrent(body);
+   previewSchedules.delete(record._storeKey);
+   previewRevision++;
+   return previewResult([{_storeKey: record._storeKey, deleted: true}]);
+  }
+  case 'catalog':
+   if (body.version !== previewCatalogVersion) throw Error('담당자 설정이 변경되었습니다. 최신 설정을 확인해주세요.');
+   previewCatalog = body.catalog;
+   previewCatalogVersion = String(++previewRevision);
+   return {...previewResult([]), catalog: structuredClone(previewCatalog), catalogVersion: previewCatalogVersion};
+  case 'import': {
+   const records = body.changes.map(({record, key, version}) => {
+    if (key) return {...previewCurrent({key, version}), ...record, _storeKey: key};
+    const sourceKey = `test:csv:${record.sourceId}`;
+    if (previewSchedules.has(sourceKey)) throw Error('이미 반영한 원본 ID입니다.');
+    return previewNew(record, sourceKey);
+   });
+   return previewSave(records);
+  }
+  case 'sales': {
+   const record = previewCurrent(body);
+   const entry = body.entry;
+   if (previewClaims.has(entry.key)) throw Error('이미 반영한 정산 자료입니다.');
+   const totals = settlementCalendarTotals(salesOf(record), entry);
+   return previewSaveSettlement({...record, salesCount: totals.count, salesAmount: totals.amount}, [...settlementCalendarLinks(record), entry], entry);
+  }
+  case 'recipient':
+  case 'settlementCorrection': {
+   const record = previewCurrent(body);
+   const links = [...settlementCalendarLinks(record)];
+   const index = links.findIndex(link => link.key === body.settlementKey);
+   if (index < 0) throw Error('수정할 정산 이력을 찾을 수 없습니다.');
+   const original = links[index];
+   if (action === 'settlementCorrection' && previewClaims.has(body.entry.key) && !settlementLinkMatches(original, body.entry.key)) throw Error('이미 반영한 정산 자료입니다.');
+   const entry = action === 'recipient' ? {...original, recipient: body.recipient} : {
+    ...original, ...body.entry,
+    previousKeys: [...new Set([original.key, ...(original.previousKeys || [])])].filter(key => key !== body.entry.key)
+   };
+   links[index] = entry;
+   if (action === 'settlementCorrection' && body.totalsMode !== 'preserve') {
+    const totals = correctionLinkTotals(links);
+    if (!totals) throw Error('정산 합계를 확인해주세요.');
+    return previewSaveSettlement({...record, salesCount: totals.count, salesAmount: totals.amount}, links, entry);
+   }
+   return previewSaveSettlement(record, links, entry);
+  }
+  case 'settlementRecoveryPreview':
+  case 'settlementRecovery': {
+   const record = previewCurrent(body);
+   const previous = previewClaims.get(body.previousKey);
+   if (!previous || previewSchedules.has(previous.scheduleKey)) throw Error('이전 정산을 찾을 수 없습니다. 이 탭에서 등록한 테스트 자료를 확인해주세요.');
+   const fingerprint = `${body.previousKey}:${record._storeVersion}`;
+   if (action === 'settlementRecoveryPreview') return {previous: structuredClone(previous.entry), fingerprint};
+   if (!body.confirmed || body.fingerprint !== fingerprint) throw Error('이전 정산을 다시 확인해주세요.');
+   const currentClaim = previewClaims.get(body.entry.key);
+   if (currentClaim && currentClaim.scheduleKey !== previous.scheduleKey) throw Error('이미 반영한 정산 자료입니다.');
+   const entry = {...body.entry, previousKeys: [...new Set([body.previousKey, ...(previous.entry.previousKeys || [])])].filter(key => key !== body.entry.key)};
+   const totals = settlementCalendarTotals(salesOf(record), entry);
+   return previewSaveSettlement({...record, salesCount: totals.count, salesAmount: totals.amount}, [...settlementCalendarLinks(record), entry], entry);
+  }
+  default:
+   throw Error('이 작업은 테스트 화면에서 사용할 수 없습니다.');
+ }
+}
+
+function sharedMerge(result){
+ if(Array.isArray(result.schedules))schedules=result.schedules;
+ if(Array.isArray(result.records))for(const row of result.records){const i=schedules.findIndex(s=>s._storeKey===row._storeKey);if(row.deleted){if(i>=0)schedules.splice(i,1);}else if(i>=0)schedules[i]=row;else schedules.push(row);}
+ if(result.catalog){applyCatalogSettings(validateCatalog(structuredClone(result.catalog)));renderCatalogControls();}
+ if(typeof result.catalogVersion==='string')sharedStore.catalogVersion=result.catalogVersion;
+ if(typeof result.revision==='string')sharedStore.revision=result.revision;
+}
+async function sharedRefresh({fresh=false,initial=false,allowDialog=false,quietAuth=false}={}){
+ if(sharedStore.busy||!allowDialog&&document.querySelector('dialog[open]'))return false;
+ try{
+  sharedStatus('테스트 일정 불러오는 중…');const result=await sharedRequest('load',null,{fresh,quietAuth});
+  if(!result.unchanged){sharedMerge(result);render();settlementRenderCalendarLink();}
+  sharedStore.ready=true;$('sharedStoreBlocker').hidden=true;sharedBusy(false);
+  if(initial){const id=Number(new URLSearchParams(location.search).get('schedule'));const row=schedules.find(s=>s.id===id);if(row)openDetail(row);}
+  return true;
+ }catch(err){sharedStatus(err.message,true);if(!sharedStore.ready){$('sharedStoreBlocker').hidden=false;$('sharedStoreLoadError').textContent=err.message;}return false;}
+}
+async function sharedAdd(event){
+ event.preventDefault();if(!sharedReady('formError'))return;
+ try{
+  const form=event.target,f=Object.fromEntries(new FormData(form));
+  if(!f.title.trim())throw Error('일정명을 입력해주세요.');if(!validPeriod(f.start,f.end))throw Error('시작일과 종료일을 확인해주세요.');
+  if(!ownerOrder.includes(f.owner)||!workTypeOrder.includes(f.type))throw Error('담당자와 업무유형을 확인해주세요.');
+  const sales=readSalesInputs(f.salesCount,f.salesAmount),record={...f,...sales,influencer:f.title.trim(),product:f.product.trim(),specialNotes:(f.specialNotes||'').trim(),showNotesOnCalendar:form.elements.showNotesOnCalendar.checked,title:composeScheduleTitle(f.title,f.product,f.specialNotes),status:form.elements.cancelled.checked?'취소':'미표기',autoComposed:true};
+  const fingerprint=JSON.stringify(record);if(sharedStore.pendingCreate?.fingerprint!==fingerprint)sharedStore.pendingCreate={fingerprint,requestId:crypto.randomUUID()};
+  sharedBusy(true,'일정 저장 중…');$('formError').textContent='';
+  const result=await sharedRequest('create',{record,requestId:sharedStore.pendingCreate.requestId});sharedMerge(result);sharedStore.pendingCreate=null;
+  const added=result.records[0],d=date(added.start);year=d.getUTCFullYear();month=d.getUTCMonth();weeklyAnchor=sundayOf(added.start);
+  $('addDialog').close();render();pulseScheduleSelection(added.id);showScheduleToast('일정 등록 완료',calendarTitle(added)+' 일정이 등록 완료되었습니다.');
+ }catch(err){$('formError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
+}
+const sharedOriginalOpenEdit=openEdit;
+openEdit=function(...args){const value=sharedOriginalOpenEdit.apply(this,args),record=schedules.find(s=>s.id===selectedScheduleId);if(editInitial&&record)editInitial._storeVersion=record._storeVersion;return value;};
+$('editSelected').onclick=openEdit;
+const sharedOriginalOpenCatalog=openCatalog;
+openCatalog=function(...args){sharedStore.catalogEditVersion=sharedStore.catalogVersion;return sharedOriginalOpenCatalog.apply(this,args);};
+async function sharedSaveEdit(){
+ if(!sharedReady('editError'))return;const original=schedules.find(s=>s.id===selectedScheduleId);if(!original||editInitial?.id!==original.id)return;
+ try{
+  if(editInitial._storeVersion!==original._storeVersion)throw Error('일정이 변경되었습니다. 입력 내용을 확인한 뒤 창을 닫고 다시 선택해주세요.');
+  const s=structuredClone(original),title=$('editTitle').value.trim(),product=$('editProduct').value.trim(),notes=$('editNotes').value.trim(),start=$('editStart').value,end=$('editEnd').value;
+  if(!title)throw Error('일정명을 입력해주세요.');if(!validPeriod(start,end))throw Error('시작일과 종료일을 확인해주세요.');if(!ownerOrder.includes($('detailOwner').value)||!workTypeOrder.includes($('editType').value))throw Error('담당자와 업무유형을 확인해주세요.');
+  const sales=readSalesInputs($('editSalesCount').value,$('editSalesAmount').value);
+  if(title!==editInitial.title||product!==editInitial.product||$('editType').value!==editInitial.type){if(s.imported&&!s.originalTitle)s.originalTitle=s.title;s.influencer=title;s.product=product;s.title=composeScheduleTitle(title,product,notes);s.autoComposed=true;s.listNickname=title.replace(/^@+/,'').split(/[（(]/)[0].trim();s.listProduct=product;}
+  else if(notes!==editInitial.notes){if(s.imported&&!s.originalTitle)s.originalTitle=s.title;s.title=appendScheduleNotes(scheduleTitleBase(s),notes);}
+  Object.assign(s,sales,{specialNotes:notes,showNotesOnCalendar:$('editNotesOnCalendar').checked,owner:$('detailOwner').value,color:$('detailColor').value,type:$('editType').value,start,end,status:$('editCanceled').checked?'취소':s.status==='취소'?'미표기':s.status});
+  sharedBusy(true,'변경 저장 중…');$('editError').textContent='';const result=await sharedRequest('save',{key:original._storeKey,version:original._storeVersion,record:s});sharedMerge(result);
+  $('detailDialog').close();render();activateSide('filter');pulseScheduleSelection(s.id);showScheduleToast('일정 수정 완료',calendarTitle(result.records[0])+' 일정이 수정 완료되었습니다.');
+ }catch(err){$('editError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
+}
+async function sharedDelete(){
+ if(!sharedReady('deleteScheduleError'))return;const pending=pendingScheduleDeletion;if(!pending||!$('deleteScheduleDialog').open)return;
+ const record=schedules.find(s=>s.id===pending.id);if(record!==pending.record||selectedScheduleId!==pending.id){$('deleteScheduleError').textContent='일정을 다시 선택해주세요.';return;}
+ try{
+  sharedBusy(true,'일정 삭제 중…');const title=calendarTitle(record),result=await sharedRequest('delete',{key:record._storeKey,version:record._storeVersion});sharedMerge(result);
+  pendingScheduleDeletion=null;selectedScheduleId=null;editInitial=null;
+  if(settlementCalendarState.pending?.id===record.id)settlementCalendarState.pending=null;if(settlementCalendarState.linkedId===record.id)settlementCalendarState.linkedId=null;
+  $('deleteScheduleDialog').close();$('detailDialog').close();render();settlementRenderCalendarLink();activateSide('filter');showScheduleToast('삭제 완료',title+' 일정이 삭제되었습니다.');
+ }catch(err){$('deleteScheduleError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
+}
+async function sharedSaveCatalog(){
+ if(!sharedReady('catalogError'))return;
+ try{
+  syncCatalogDraft();const settings=validateCatalog(structuredClone(catalogDraft));sharedBusy(true,'담당자·업무유형 저장 중…');
+  const result=await sharedRequest('catalog',{catalog:settings,version:sharedStore.catalogEditVersion});sharedMerge(result);render();$('catalogDialog').close();catalogDraft=null;showScheduleToast('설정 저장 완료','담당자·업무유형 설정이 테스트 저장되었습니다.');
+ }catch(err){$('catalogError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
+}
+async function sharedImportCsv(){
+ if(!sharedReady('scheduleCsvError')||scheduleCsvState.busy)return;let done=0;
+ try{
+  const parsed=scheduleCsvState.parsed,source=scheduleCsvState.source;
+  sharedBusy(true,'최신 일정 확인 중…');scheduleCsvState.busy=true;
+  const latest=await sharedRequest('load');if(!latest.unchanged)sharedMerge(latest);
+  if(scheduleCsvState.parsed!==parsed||scheduleCsvState.source!==source)throw Error('선택한 파일이 변경되었습니다. 다시 반영해주세요.');
+  const plan=scheduleCsvPlan(parsed,source.file.name),before=new Map(schedules.map(s=>[s.id,s]));
+  const changed=plan.rows.filter(s=>before.get(s.id)!==s);if(!changed.length){scheduleCsvRenderPlan();return;}
+  sharedBusy(true,'CSV 저장 준비 중…');scheduleCsvState.busy=true;$('scheduleCsvError').textContent='';
+  for(let i=0;i<changed.length;i+=30){
+   const chunk=changed.slice(i,i+30);sharedStatus('CSV 저장 중 '+done.toLocaleString('ko-KR')+' / '+changed.length.toLocaleString('ko-KR')+'건');
+   const result=await sharedRequest('import',{changes:chunk.map(record=>({record,key:record._storeKey||null,version:record._storeVersion||null}))});sharedMerge(result);done+=chunk.length;
+  }
+  render();$('scheduleCsvMessage').textContent='테스트 저장이 완료되었습니다. 신규 '+plan.stats.added+'건 · 갱신 '+plan.stats.updated+'건. 입력은 이 탭을 새로고침할 때 초기화됩니다.';
+  showScheduleToast('CSV 저장 완료',done.toLocaleString('ko-KR')+'건의 일정을 테스트 저장했습니다.');
+ }catch(err){$('scheduleCsvError').textContent=(done?done.toLocaleString('ko-KR')+'건은 이미 저장됐습니다. 다시 반영하면 원본 ID로 이어서 처리합니다. ':'')+err.message;sharedStatus(err.message,true);}
+ finally{scheduleCsvState.busy=false;sharedBusy(false);render();scheduleCsvRenderPlan();}
+}
+async function sharedApplySales(){
+ if(!sharedReady('settleLinkError'))return;const pending=settlementCalendarState.pending;if(!pending||!$('settleCalendarDialog').open||$('settleCalendarConfirm').hidden)return;
+ try{
+  const v=settlementCalendarValues(),s=schedules.find(row=>row.id===pending.id),before=s?salesOf(s):null;
+  if(settlementCalendarCompleted())throw Error('이미 반영한 정산 자료입니다.');
+  if(!settlementCalendarEligible(s)||s._storeVersion!==pending.storeVersion||v.book!==pending.book||v.key!==pending.key||v.count!==pending.count||v.amount!==pending.amount||before.count!==pending.before.count||before.amount!==pending.before.amount||JSON.stringify(settlementCalendarLinks(s))!==pending.history)throw Error('일정 매출이 변경되었습니다. 일정을 다시 선택해주세요.');
+  const recipient=settlementCheckRecipientConfirmation(pending);
+  const entry={key:v.key,source:pending.book.filename,start:pending.book.start,end:pending.book.end,count:v.count,amount:v.amount,recipient,financial:salesRecordFinancialSnapshot(),paymentStatus:'pending'};
+  sharedBusy(true,'일정 매출 저장 중…');const result=await sharedRequest('sales',{key:s._storeKey,version:s._storeVersion,entry});sharedMerge(result);
+  settlementCalendarState.pending=null;$('settleCalendarDialog').close();render();settlementRenderCalendarLink();settlementRenderBusinessName();
+  const button=$('settleCalendarApply');button.classList.remove('just-applied');void button.offsetWidth;button.classList.add('just-applied');
+  const saved=result.records[0];settlementNotice('반영이 완료되었습니다. '+calendarTitle(saved)+' · 누적 '+salesText(saved.salesCount,'건')+' / '+salesText(saved.salesAmount,'원'));
+ }catch(err){$('settleLinkError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
+}
+async function sharedSaveBusinessName(){
+ if(!sharedReady('settleBusinessEditError'))return;
+ const pending=settlementRecipientEdit;if(!pending||!$('settleBusinessEditDialog').open)return;
+ try{
+  const recipient=settlementRecipientSnapshot(),schedule=schedules.find(row=>row.id===pending.id),links=schedule?settlementCalendarLinks(schedule):[],sales=schedule?salesOf(schedule):null;
+  if(!schedule||schedule._storeVersion!==pending.storeVersion||JSON.stringify(recipient)!==JSON.stringify(pending.recipient)||JSON.stringify(links)!==pending.history||sales.count!==pending.sales.count||sales.amount!==pending.sales.amount)throw Error('일정이나 입력값이 변경되었습니다. 취소한 뒤 다시 확인해주세요.');
+  sharedBusy(true,'사업자명 저장 중…');$('settleBusinessEditError').textContent='';
+  const result=await sharedRequest('recipient',{key:schedule._storeKey,version:pending.storeVersion,settlementKey:pending.key,recipient});sharedMerge(result);
+  settlementRecipientEdit=null;$('settleBusinessEditDialog').close();render();settlementRenderCalendarLink();settlementRenderBusinessName();
+  settlementNotice('사업자명만 테스트 저장했습니다. 판매건수와 매출액은 변경하지 않았습니다.');
+ }catch(err){$('settleBusinessEditError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
+}
+async function sharedBackup(){
+ if(!sharedReady())return;try{const result=await sharedRequest('backup'),url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='테스트일정_백업_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(err){sharedStatus(err.message,true);}
+}
+$('scheduleCsvDialog').addEventListener('drop',event=>{if(sharedStore.busy){event.preventDefault();event.stopImmediatePropagation();}},{capture:true});
+$('addForm').onsubmit=sharedAdd;$('saveDetailColor').onclick=sharedSaveEdit;$('confirmScheduleDelete').onclick=sharedDelete;
+$('saveCatalog').onclick=sharedSaveCatalog;$('applyScheduleCsv').onclick=sharedImportCsv;$('settleCalendarYes').onclick=sharedApplySales;
+$('settleBusinessEditConfirm').onclick=sharedSaveBusinessName;
+$('sharedStoreRefresh').onclick=()=>sharedRefresh({fresh:true});$('sharedStoreRetry').onclick=()=>sharedRefresh({fresh:true,initial:true});$('sharedStoreBackup').onclick=sharedBackup;
+sharedBusy(false);sharedRefresh({initial:true});
+window.addEventListener('beforeunload',event=>{if(sharedStore.busy){event.preventDefault();event.returnValue='';}});
 
 
 /* Read-only totals for the same campaigns as the existing sales view. */
@@ -2425,6 +2958,250 @@ function settlementPayoutHeading(){
  cell.append(node('small','세금 공제 후 · 지급 예정','settlement-payout-coverage'));
  return cell;
 }
+
+
+/* Explicit, single-record settlement correction. No operation writes until confirmed. */
+let settlementCorrection=null;
+function settlementLinkMatches(link,key){return !!link&&(link.key===key||Array.isArray(link.previousKeys)&&link.previousKeys.includes(key));}
+function correctionLinkTotals(links){
+ let count=0,amount=0;const seen=new Set();
+ for(const link of links){
+  if(!link||typeof link.key!=='string'||seen.has(link.key)||salesValue(link.count,countLimit)===null||salesValue(link.amount,amountLimit)===null)return null;
+  seen.add(link.key);count+=link.count;amount+=link.amount;
+  if(salesValue(count,countLimit)===null||salesValue(amount,amountLimit)===null)return null;
+ }
+ return {count,amount};
+}
+function correctionText(value,unit){return typeof value==='number'&&Number.isFinite(value)?value.toLocaleString('ko-KR',{maximumFractionDigits:2})+unit:'미등록';}
+function correctionPeriod(link){return link?.start&&link?.end?link.start+' ~ '+link.end:'미등록';}
+function correctionAddRow(tbody,label,before,after){const row=node('tr');row.append(node('td',label),node('td',before),node('td',after));tbody.append(row);}
+function correctionClose(){if(settlementCorrection?.busy)return;if($('settlementCorrectionDialog').open)$('settlementCorrectionDialog').close();}
+function openSettlementCorrection(schedule,link,book=null,rate=null,recipient=null,businessName=''){
+ if(!sharedReady()||!schedule||!link?.key||$('settlementCorrectionDialog').open)return;
+ const history=settlementCalendarLinks(schedule),target=history.find(row=>row.key===link.key);if(!target)return;
+ settlementCorrection={id:schedule.id,key:target.key,storeKey:schedule._storeKey,version:schedule._storeVersion,history:JSON.stringify(history),before:salesOf(schedule),link:structuredClone(target),book,busy:false,loadId:0,focus:document.activeElement,mode:null,entry:null};
+ $('correctionTarget').textContent=calendarTitle(schedule)+' · '+salesRecordPeriod(target)+' · '+correctionPeriod(target);
+ $('correctionRecipient').value=recipient||target.recipient?.type||'';
+ $('correctionRate').value=String(rate||target.financial?.rate||'');
+ $('correctionBusiness').value=businessName||target.recipient?.businessName||'';
+ $('correctionReason').value='';$('correctionFile').value='';$('correctionFileName').textContent=book?.filename||'엑셀 파일을 선택해주세요.';
+ $('correctionDifferentCheck').checked=false;$('correctionConfirmCheck').checked=false;
+ for(const radio of document.querySelectorAll('input[name="correctionTotalsMode"]'))radio.checked=false;
+ $('correctionError').textContent='';correctionRender();$('settlementCorrectionDialog').showModal();$('correctionFile').focus({preventScroll:true});
+}
+function correctionPreviewMonth(schedule,entry,nextCount,nextAmount){
+ const ym=schedule.start.slice(0,7),[y,m]=ym.split('-').map(Number),first=ym+'-01',last=iso(new Date(Date.UTC(y,m,0))),scope=salesScope();
+ const items=schedules.filter(s=>s.type==='공동구매'&&s.status!=='취소'&&(scope==='start'?s.start>=first&&s.start<=last:s.start<=last&&s.end>=first));
+ const beforeSales=summarizeSales(items),before=summarizeSettlementSales(items);
+ const afterItems=items.map(s=>{
+  if(s.id!==schedule.id)return s;
+  const copy={...s,salesCount:nextCount,salesAmount:nextAmount};
+  copy.settlementSalesLinks=settlementCalendarLinks(s).map(l=>l.key===settlementCorrection.key?{...l,...entry}:l);
+  if(copy.settlementSalesLink?.key===settlementCorrection.key)copy.settlementSalesLink=copy.settlementSalesLinks.find(l=>l.key===entry.key);
+  return copy;
+ });
+ const afterSales=summarizeSales(afterItems),after=summarizeSettlementSales(afterItems);
+ $('correctionMonthTitle').textContent=y+'년 '+m+'월 매출에 반영될 합계';
+ $('correctionMonthNote').textContent='일정 시작월 · '+salesScopeLabel()+' · 선택 공구의 전체 정산 이력 기준입니다.';
+ $('correctionMonthRows').replaceChildren();
+ correctionAddRow($('correctionMonthRows'),'매출액',salesText(beforeSales.amount,'원'),salesText(afterSales.amount,'원'));
+ correctionAddRow($('correctionMonthRows'),'수수료 합계',settlementSummaryMoney(before.commission,before.financialKnown),settlementSummaryMoney(after.commission,after.financialKnown));
+ correctionAddRow($('correctionMonthRows'),'수수료 차감 후 금액',settlementSummaryMoney(before.retained,before.financialKnown),settlementSummaryMoney(after.retained,after.financialKnown));
+}
+function correctionRender(){
+ const state=settlementCorrection;if(!state)return;
+ const recipient=$('correctionRecipient').value,rate=Number($('correctionRate').value),business=recipient==='business';
+ $('correctionBusinessField').hidden=!business;$('correctionSave').disabled=true;state.entry=null;state.mode=null;
+ if(!state.book||!Object.hasOwn(settlementRecipients,recipient)||![10,15,20].includes(rate)){$('correctionPreview').hidden=true;return;}
+ try{
+  const name=business?normalizeSettlementBusinessName($('correctionBusiness').value,true):'',book=state.book,m=settlementCalculate(book,recipient,rate);
+  const entry={key:settlementCalendarKey(book),source:book.filename,start:book.start,end:book.end,count:book.activeOrderCount,amount:book.gross,recipient:{type:recipient,businessName:name},financial:{basis:m.basis,commission:m.commission,incomeTax:m.income,localTax:m.local,payment:m.payment,rate},paymentStatus:'pending'};
+  if(salesValue(entry.count,countLimit)===null||salesValue(entry.amount,amountLimit)===null)throw Error('정산 건수 또는 금액 범위를 확인해주세요.');
+  const schedule=schedules.find(s=>s.id===state.id);if(!schedule)throw Error('수정할 일정을 찾을 수 없습니다.');
+  const links=settlementCalendarLinks(schedule),total=correctionLinkTotals(links),matches=total&&state.before.count===total.count&&state.before.amount===total.amount;
+  const same=state.link.count===entry.count&&state.link.amount===entry.amount;
+  $('correctionPreview').hidden=false;$('correctionRows').replaceChildren();
+  for(const [label,before,after] of [
+   ['주문 기간',correctionPeriod(state.link),correctionPeriod(entry)],
+   ['판매건수',correctionText(state.link.count,'건'),correctionText(entry.count,'건')],
+   ['주문금액',correctionText(state.link.amount,'원'),correctionText(entry.amount,'원')],
+   ['정산 기준 매출',correctionText(state.link.financial?.basis,'원'),correctionText(m.basis,'원')],
+   ['세전 수수료',correctionText(state.link.financial?.commission,'원'),correctionText(m.commission,'원')],
+   ['지급 예정액',correctionText(state.link.financial?.payment,'원'),correctionText(m.payment,'원')]
+  ])correctionAddRow($('correctionRows'),label,before,after);
+  $('correctionPaidNote').hidden=state.link.paymentStatus!=='paid';
+  $('correctionMismatch').hidden=!!matches;
+  let mode=matches?'delta':document.querySelector('input[name="correctionTotalsMode"]:checked')?.value||'';
+  const preserve=$('correctionPreserveLabel'),reconcile=$('correctionReconcileLabel');
+  preserve.hidden=!same;reconcile.hidden=!total;
+  if(mode==='preserve'&&!same||mode==='reconcile'&&!total){mode='';for(const radio of document.querySelectorAll('input[name="correctionTotalsMode"]'))radio.checked=false;}
+  $('correctionMismatchText').textContent='현재 일정: '+salesText(state.before.count,'건')+' / '+salesText(state.before.amount,'원')+' · 연결 정산 합계: '+(total?salesText(total.count,'건')+' / '+salesText(total.amount,'원'):'일부 이력의 건수·금액 확인 필요');
+  let nextCount=state.before.count,nextAmount=state.before.amount;
+  if((mode==='delta'||mode==='reconcile')&&total){nextCount=total.count-state.link.count+entry.count;nextAmount=total.amount-state.link.amount+entry.amount;if(salesValue(nextCount,countLimit)===null||salesValue(nextAmount,amountLimit)===null)throw Error('수정 후 일정 합계의 범위를 확인해주세요.');}
+  $('correctionTotalsRows').replaceChildren();
+  correctionAddRow($('correctionTotalsRows'),'일정 판매건수',salesText(state.before.count,'건'),mode?salesText(nextCount,'건'):'선택 필요');
+  correctionAddRow($('correctionTotalsRows'),'일정 주문금액',salesText(state.before.amount,'원'),mode?salesText(nextAmount,'원'):'선택 필요');
+  $('correctionMonthBlock').hidden=!mode;
+  if(mode)correctionPreviewMonth(schedule,entry,nextCount,nextAmount);
+  const different=state.link.key!==entry.key;$('correctionDifferentLabel').hidden=!different;
+  state.entry=entry;state.mode=mode;
+  $('correctionSave').disabled=state.busy||!mode||!$('correctionConfirmCheck').checked||(different&&!$('correctionDifferentCheck').checked);
+ }catch(error){$('correctionPreview').hidden=true;$('correctionError').textContent=error.message;}
+}
+async function correctionLoadFile(file){
+ const state=settlementCorrection;if(!state||state.busy)return;const token=++state.loadId;state.book=null;$('correctionError').textContent='';correctionRender();
+ try{
+  if(!file||!/\.xlsx$/i.test(file.name)||!file.size||file.size>20000000)throw Error('20MB 이하의 비어 있지 않은 .xlsx 파일을 선택해주세요.');
+  $('correctionFileName').textContent='파일을 확인하고 있습니다…';const book=await settlementReadWorkbook(new Uint8Array(await file.arrayBuffer()));
+  if(settlementCorrection!==state||state.loadId!==token)return;
+  book.filename=file.name;state.book=book;$('correctionFileName').textContent=file.name;$('correctionConfirmCheck').checked=false;$('correctionDifferentCheck').checked=false;correctionRender();
+ }catch(error){if(settlementCorrection===state&&state.loadId===token){$('correctionFileName').textContent='엑셀 파일을 다시 선택해주세요.';$('correctionError').textContent=error.message;}}
+}
+async function correctionSave(){
+ const state=settlementCorrection;if(!state||state.busy||!sharedReady('correctionError'))return;
+ correctionRender();if(!state.entry||!state.mode||$('correctionSave').disabled)return;
+ const schedule=schedules.find(s=>s.id===state.id),entry=state.entry,mode=state.mode;
+ if(!window.confirm('이전 정산 기록을 갱신하시겠습니까?\n정상적으로 등록된 정산건을 변경하지 않도록 다시 확인해주세요.'))return;
+ if(!schedule||schedule._storeKey!==state.storeKey||schedule._storeVersion!==state.version||JSON.stringify(settlementCalendarLinks(schedule))!==state.history){$('correctionError').textContent='일정 또는 정산 이력이 변경되었습니다. 창을 닫고 최신 내용을 다시 확인해주세요.';return;}
+ $('correctionError').textContent='';state.busy=true;sharedBusy(true,'정산 이력 저장 중…');for(const control of $('settlementCorrectionDialog').querySelectorAll('input,select,button'))control.disabled=true;
+ try{
+  const result=await sharedRequest('settlementCorrection',{key:state.storeKey,version:state.version,settlementKey:state.key,entry,totalsMode:mode,acceptReconciliation:mode==='reconcile',acceptDifferent:$('correctionDifferentCheck').checked,reason:$('correctionReason').value.trim()});
+  const saved=result.records[0];let draftPreserved=false;
+  if($('detailDialog').open&&selectedScheduleId===state.id&&editInitial?.id===state.id&&editInitial._storeVersion===state.version){
+   try{const inputs=readSalesInputs($('editSalesCount').value,$('editSalesAmount').value);if(inputs.salesCount===state.before.count&&inputs.salesAmount===state.before.amount){$('editSalesCount').value=saved.salesCount==null?'':saved.salesCount.toLocaleString('ko-KR');$('editSalesAmount').value=saved.salesAmount==null?'':saved.salesAmount.toLocaleString('ko-KR');editInitial._storeVersion=saved._storeVersion;}else draftPreserved=true;}catch{draftPreserved=true;}
+  }
+  sharedMerge(result);render();settlementRenderCalendarLink();settlementRenderBusinessName();renderSalesRecords();
+  if(draftPreserved)$('editError').textContent='정산이 수정됐습니다. 편집 중인 매출 입력은 유지했으며, 최신 합계를 확인한 뒤 다시 편집해주세요.';
+  state.busy=false;$('settlementCorrectionDialog').close();
+  if($('salesRecordDialog').open)$('salesRecordCoverage').textContent+=(draftPreserved?' · 편집 중인 매출 입력은 유지했습니다. 최신 값을 확인해주세요.':' · 정산 수정이 완료되었습니다.');else settlementNotice('정산건 갱신이 완료되었습니다.');
+ }catch(error){$('correctionError').textContent=error.message;sharedStatus(error.message,true);}
+ finally{state.busy=false;for(const control of $('settlementCorrectionDialog').querySelectorAll('input,select,button'))control.disabled=false;sharedBusy(false);if($('settlementCorrectionDialog').open)correctionRender();}
+}
+async function correctionFromSettlement(){
+ const schedule=settlementCalendarCompleted(),book=settlementState.book;if(!schedule||!book||settlementState.busy)return;
+ const link=settlementCalendarLinks(schedule).find(row=>settlementLinkMatches(row,settlementCalendarKey(book)));if(!link)return;
+ settlementViewLinkedCalendar();openSalesRecords();openSettlementCorrection(schedule,link,book,settlementState.rate,settlementState.recipient,settlementState.businessName);
+}
+$('settleCorrectionForCurrent').onclick=correctionFromSettlement;
+$('correctionFile').addEventListener('change',event=>correctionLoadFile(event.target.files[0]));
+for(const id of ['correctionRecipient','correctionRate'])$(id).addEventListener('change',()=>{$('correctionError').textContent='';$('correctionConfirmCheck').checked=false;correctionRender();});
+$('correctionBusiness').addEventListener('input',()=>{$('correctionError').textContent='';$('correctionConfirmCheck').checked=false;correctionRender();});
+for(const id of ['correctionDifferentCheck','correctionConfirmCheck'])$(id).addEventListener('change',()=>{$('correctionError').textContent='';correctionRender();});
+for(const radio of document.querySelectorAll('input[name="correctionTotalsMode"]'))radio.addEventListener('change',()=>{$('correctionError').textContent='';$('correctionConfirmCheck').checked=false;correctionRender();});
+$('correctionSave').onclick=correctionSave;$('correctionCancel').onclick=$('correctionClose').onclick=correctionClose;
+$('settlementCorrectionDialog').addEventListener('cancel',event=>{event.preventDefault();event.stopPropagation();correctionClose();});
+$('settlementCorrectionDialog').addEventListener('click',event=>{const dialog=$('settlementCorrectionDialog'),r=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))correctionClose();});
+$('settlementCorrectionDialog').addEventListener('close',()=>{if($('settlementCorrectionDialog').open)return;const state=settlementCorrection;settlementCorrection=null;queueMicrotask(()=>{if($('salesRecordDialog').open){const focus=state?.focus;if(focus?.isConnected)focus.focus({preventScroll:true});else $('closeSalesRecords').focus({preventScroll:true});}});});
+$('salesRecordDialog').addEventListener('close',()=>{if(!$('salesRecordDialog').open)correctionClose();});
+let settlementUpdateState=null;
+function updateClear(){if(!settlementUpdateState)return;settlementUpdateState.preview=null;settlementUpdateState.seq++;$('settlementUpdatePreview').hidden=true;$('settlementUpdateConfirm').checked=false;$('settlementUpdateSave').disabled=true;$('settlementUpdateError').textContent='';}
+function openSettlementUpdate(){
+ try{
+  if(!sharedReady())return;settlementRecipientSnapshot();const current=settlementCalendarValues().book;
+  settlementUpdateState={current,previous:null,preview:null,seq:0,busy:false};
+  const select=$('settlementUpdateSchedule');select.replaceChildren(node('option','일정을 선택해주세요'));select.firstChild.value='';
+  for(const s of schedules.filter(settlementCalendarEligible).sort((a,b)=>b.start.localeCompare(a.start)||a.id-b.id)){
+   const option=node('option',s.start+' ~ '+s.end+' · '+calendarTitle(s)+' · '+scheduleOwnerName(s));option.value=String(s.id);select.append(option);
+  }
+  const linked=settlementCalendarCompleted();if(linked)select.value=String(linked.id);
+  $('settlementUpdatePrevious').value='';$('settlementUpdatePreviousName').textContent='이전 자료: 현재 공구정산 자료 사용';updateClear();$('settlementUpdateDialog').showModal();select.focus();
+ }catch(e){settlementNotice(e.message,true);}
+}
+async function updatePrevious(file){
+ updateClear();const state=settlementUpdateState;if(!state)return;state.previous=null;
+ if(!file){state.previousInvalid=false;$('settlementUpdatePreviousName').textContent='이전 자료: 현재 공구정산 자료 사용';return;}
+ state.previousInvalid=true;
+ const seq=state.seq;$('settlementUpdatePreviousName').textContent='이전 자료를 확인하고 있습니다…';
+ try{const book=await settlementReadWorkbook(new Uint8Array(await file.arrayBuffer()));if(settlementUpdateState!==state||state.seq!==seq)return;book.filename=file.name;state.previous=book;state.previousInvalid=false;$('settlementUpdatePreviousName').textContent='이전 자료: '+file.name;}
+ catch(e){if(settlementUpdateState===state&&state.seq===seq){$('settlementUpdatePreviousName').textContent='이전 자료를 다시 선택해주세요.';$('settlementUpdateError').textContent=e.message;}}
+}
+async function updateLookup(){
+ const state=settlementUpdateState;if(!state||state.busy||!sharedReady('settlementUpdateError'))return;
+ updateClear();const seq=state.seq;
+ try{
+  if(state.current!==settlementState.book)throw Error('현재 정산 자료가 변경되었습니다. 다시 확인해주세요.');
+  if(state.previousInvalid)throw Error('이전 정산 자료를 읽을 때까지 기다리거나 다시 선택해주세요.');
+  const s=schedules.find(row=>String(row.id)===$('settlementUpdateSchedule').value);if(!settlementCalendarEligible(s))throw Error('현재 일정을 선택해주세요.');
+  const previous=state.previous||state.current,previousKey=settlementCalendarKey(previous),link=settlementCalendarLinks(s).find(row=>settlementLinkMatches(row,previousKey));
+  if(link){$('settlementUpdateDialog').close();openSettlementCorrection(s,link,state.current,settlementState.rate,settlementState.recipient,settlementState.businessName);return;}
+  state.busy=true;$('settlementUpdateLookup').disabled=true;
+  const result=await sharedRequest('settlementRecoveryPreview',{key:s._storeKey,version:s._storeVersion,previousKey});
+  if(settlementUpdateState!==state||state.seq!==seq||!$('settlementUpdateDialog').open)return;
+  const old=result.previous||{},financial=salesRecordFinancialSnapshot(),recipient=settlementRecipientSnapshot(),v=settlementCalendarValues();
+  const entry={key:v.key,source:state.current.filename,start:state.current.start,end:state.current.end,count:v.count,amount:v.amount,recipient,financial,paymentStatus:'pending'};
+  const before=salesOf(s),after=settlementCalendarTotals(before,v),other=settlementCalendarLinks(s);
+  state.preview={key:s._storeKey,version:s._storeVersion,previousKey,fingerprint:result.fingerprint,entry,history:JSON.stringify(other),before};
+  $('settlementUpdateTarget').textContent=calendarTitle(s)+' · '+s.start+' ~ '+s.end+' · 현재 연결 정산 '+other.length+'건';$('settlementUpdateRows').replaceChildren();
+  for(const [label,a,b] of [['정산 자료',old.source||'미등록',entry.source],['주문 기간',correctionPeriod(old),correctionPeriod(entry)],['판매건수',correctionText(old.count,'건'),correctionText(entry.count,'건')],['주문금액',correctionText(old.amount,'원'),correctionText(entry.amount,'원')],['세전 수수료',correctionText(old.financial?.commission,'원'),correctionText(financial.commission,'원')],['지급 예정액',correctionText(old.financial?.payment,'원'),correctionText(financial.payment,'원')]])correctionAddRow($('settlementUpdateRows'),label,a,b);
+  $('settlementUpdateTotals').textContent='현재 일정 합계: '+salesText(before.count,'건')+' / '+salesText(before.amount,'원')+' → '+salesText(after.count,'건')+' / '+salesText(after.amount,'원');
+  $('settlementUpdatePreview').hidden=false;
+ }catch(e){if(settlementUpdateState===state)$('settlementUpdateError').textContent=e.message;}
+ finally{state.busy=false;$('settlementUpdateLookup').disabled=false;}
+}
+async function updateSave(){
+ const state=settlementUpdateState,p=state?.preview;if(!p||state.busy||!$('settlementUpdateConfirm').checked||!sharedReady('settlementUpdateError'))return;
+ const s=schedules.find(row=>row._storeKey===p.key),before=s?salesOf(s):null;
+ if(!s||s._storeVersion!==p.version||state.current!==settlementState.book||JSON.stringify(settlementCalendarLinks(s))!==p.history||before.count!==p.before.count||before.amount!==p.before.amount){$('settlementUpdateError').textContent='일정이나 정산이 변경되었습니다. 다시 확인해주세요.';return;}
+ if(!window.confirm('이전 정산 기록을 갱신하시겠습니까?\n정상적으로 등록된 정산건을 변경하지 않도록 다시 확인해주세요.'))return;
+ try{state.busy=true;sharedBusy(true,'정산건 갱신 중…');$('settlementUpdateSave').disabled=true;
+  const result=await sharedRequest('settlementRecovery',{key:p.key,version:p.version,previousKey:p.previousKey,fingerprint:p.fingerprint,entry:p.entry,confirmed:true});
+  sharedMerge(result);$('settlementUpdateDialog').close();render();settlementRenderCalendarLink();settlementRenderBusinessName();settlementNotice('정산건을 갱신했습니다. 이전 지급 완료 여부는 별도로 확인해주세요.');
+ }catch(e){$('settlementUpdateError').textContent=e.message;sharedStatus(e.message,true);}
+ finally{state.busy=false;sharedBusy(false);if($('settlementUpdateDialog').open)$('settlementUpdateSave').disabled=!$('settlementUpdateConfirm').checked;}
+}
+$('settleCorrectionForCurrent').onclick=openSettlementUpdate;
+$('settlementUpdateSchedule').onchange=updateClear;$('settlementUpdatePrevious').onchange=e=>updatePrevious(e.target.files[0]);
+$('settlementUpdateLookup').onclick=updateLookup;$('settlementUpdateSave').onclick=updateSave;
+$('settlementUpdateConfirm').onchange=()=>{$('settlementUpdateSave').disabled=!$('settlementUpdateConfirm').checked||!settlementUpdateState?.preview;};
+$('settlementUpdateClose').onclick=$('settlementUpdateCancel').onclick=()=>{if(!settlementUpdateState?.busy)$('settlementUpdateDialog').close();};
+$('settlementUpdateDialog').addEventListener('cancel',e=>{if(settlementUpdateState?.busy)e.preventDefault();});
+$('settlementUpdateDialog').addEventListener('close',()=>{settlementUpdateState=null;});
+
+
+function instagramHandle(value) {
+ const text=String(value??'').normalize('NFKC').trim();
+ const match=text.match(/^@?([A-Za-z0-9_.]{1,30})(?:\s*\([^()\r\n]+\))?$/u);
+ const handle=match?.[1];
+ return handle&&!handle.startsWith('.')&&!handle.endsWith('.')&&!handle.includes('..')?handle:null;
+}
+
+function storedInstagramHandle(schedule) {
+ const source=schedule.influencer||schedule.listNickname;
+ if(source)return instagramHandle(source);
+ if(schedule.type!=='공동구매')return null;
+ const title=scheduleTitleBase(schedule).replace(/^(?:[＊*]?전달완료\s*|\[(?:전달완료|취소)\]\s*|\(취소\)\s*)+/,'');
+ return instagramHandle(title.split(/\s+(?:[-:]\s*|\/\s+)/u)[0].trim());
+}
+
+function setInstagramLink(link,missing,handle) {
+ const url=handle?'https://instagram.com/'+handle:null;
+ if(url){
+  link.href=url;
+  link.textContent=url;
+  link.setAttribute('aria-label',url+' (새 탭)');
+ }else{
+  link.removeAttribute('href');
+  link.removeAttribute('aria-label');
+  link.textContent='';
+ }
+ link.hidden=!url;
+ missing.hidden=Boolean(url);
+}
+
+function refreshInstagramDetail(schedule,useDraft=false) {
+ const type=useDraft?$('editType').value:schedule.type;
+ const input=$('editTitle').value;
+ const handle=useDraft&&input!==editInitial?.title?instagramHandle(input):storedInstagramHandle(schedule);
+ $('instagramDetail').hidden=type!=='공동구매'&&!handle;
+ setInstagramLink($('instagramDetailLink'),$('instagramDetailMissing'),handle);
+}
+
+function refreshInstagramDraft() {
+ const schedule=schedules.find(row=>row.id===selectedScheduleId);
+ if(schedule)refreshInstagramDetail(schedule,true);
+}
+$('editTitle').addEventListener('input',refreshInstagramDraft);
+$('editType').addEventListener('change',refreshInstagramDraft);
 
 </script>
 <datalist id="scheduleProductNames"><option value="플레이돌"></option><option value="플레이돌 맥스"></option><option value="와우펜"></option><option value="멀티보드"></option><option value="그리고지우고북"></option><option value="무한워크북"></option><option value="듀얼USB"></option><option value="키즈탭프로"></option><option value="세탁볼"></option><option value="무선마이크"></option></datalist>
