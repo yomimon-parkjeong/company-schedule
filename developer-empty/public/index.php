@@ -643,7 +643,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 <div class="calendar-scroll" id="calendarView"><div class="calendar"><div class="weekdays"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div id="weeks"></div></div></div>
 <div class="list-wrap weekly-list-view" id="listView" hidden><div class="list-intro"><div><h2 id="listTitle">공동구매 오픈 일정</h2><p>시작일 기준 · 주차는 일요일~토요일 · 취소 제외 · 현재 검색·필터 결과</p></div><span class="list-count" id="listCount" role="status"></span></div><div class="weekly-openings" id="rows"></div><section class="other-list canceled-openings" id="canceledOpenings" aria-labelledby="canceledOpeningsTitle" hidden><h2 id="canceledOpeningsTitle">취소된 공동구매</h2><ul class="opening-items" id="canceledOpeningRows"></ul></section><details class="other-list" id="otherSchedules"><summary id="otherSummary">그 외 일정</summary><ul class="opening-items" id="otherRows"></ul></details></div>
 <div class="calendar-bottom"><div class="legend"><span><i class="dot" style="background:var(--a)"></i>A</span><span><i class="dot" style="background:var(--b)"></i>B</span><span><i class="dot" style="background:var(--c)"></i>C</span></div><span id="result" role="status"></span></div>
-<footer>일정을 클릭하면 팝업에서 상세 내용과 매출을 확인하고 바로 편집할 수 있습니다. 등록·수정한 일정과 매출, 담당자·업무유형 설정은 테스트 저장됩니다. 새로고침하면 서버의 최신 일정을 불러옵니다. 마지막으로 본 월은 같은 PC·브라우저에서 기억합니다.</footer>
+<footer>일정을 클릭하면 팝업에서 상세 내용과 매출을 확인하고 바로 편집할 수 있습니다. 일정과 매출 입력은 이 탭에서 유지되며 새로고침하면 초기화됩니다. 마지막으로 본 월은 같은 PC·브라우저에서 기억합니다.</footer>
 </section><section id="settlementWorkspace" class="settlement-workspace" aria-labelledby="settlementTitle" hidden>
  <div class="page-head"><div><h1 id="settlementTitle">공구정산</h1><p class="subtitle">주문 엑셀을 불러와 수수료와 지급액을 계산합니다.</p></div><button id="backToSchedule" type="button">일정표로 돌아가기</button></div>
  <div class="settlement-setup">
@@ -803,7 +803,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
   <div class="catalog-tabs" role="tablist" aria-label="관리 항목"><button id="catalogOwnerTab" role="tab" aria-controls="catalogOwners" aria-selected="true">담당자</button><button id="catalogTypeTab" role="tab" aria-controls="catalogTypes" aria-selected="false" tabindex="-1">업무유형</button></div>
   <section id="catalogOwners" role="tabpanel" aria-labelledby="catalogOwnerTab"><div class="catalog-intro"><p>이름과 기본 색상을 수정하거나 담당자를 추가하세요.</p><button id="addCatalogOwner" type="button">+ 담당자 추가</button></div><div id="catalogOwnerRows" class="catalog-rows"></div><p class="catalog-hint">기본 색상은 새 일정과 ‘담당자 기본색’ 선택에 사용됩니다.</p></section>
   <section id="catalogTypes" role="tabpanel" aria-labelledby="catalogTypeTab" hidden><div class="catalog-intro"><p>업무유형 이름을 수정하거나 새 유형을 추가하세요.</p><button id="addCatalogType" type="button">+ 업무유형 추가</button></div><div id="catalogTypeRows" class="catalog-rows"></div><p class="catalog-hint">공동구매 유형은 이름을 바꿔도 공구·매출 집계에 포함됩니다. 새 유형은 일반 일정으로 사용됩니다.</p></section>
-  <p class="catalog-hint">설정은 서버에 테스트 저장되어 다른 직원에게도 반영됩니다.</p><p id="catalogError" class="error" role="alert"></p><p id="catalogStorageNote" class="catalog-hint" role="status"></p>
+  <p class="catalog-hint">설정 변경은 이 테스트 탭에서 확인할 수 있습니다.</p><p id="catalogError" class="error" role="alert"></p><p id="catalogStorageNote" class="catalog-hint" role="status"></p>
  </div>
  <div class="dialog-foot"><button class="close-catalog" type="button">취소</button><button class="primary" id="saveCatalog" type="button">변경 저장</button></div>
 </dialog>
@@ -839,7 +839,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
   <div id="scheduleCsvEmpty" class="schedule-csv-empty">선택한 CSV의 파일명·행 수·열 이름·원본 내용을 여기에 표시합니다.</div>
   <p class="schedule-csv-note">sourceId가 같은 일정은 중복 추가하지 않습니다. 직접 수정한 일정 항목과 입력한 매출은 유지합니다. 파일에 없는 기존 일정은 삭제하지 않습니다.</p>
  </div>
- <div class="dialog-foot schedule-csv-foot"><span>반영한 CSV와 편집 내용은 테스트 저장됩니다. 새로고침하면 저장된 일정을 다시 불러옵니다.</span><button id="finishScheduleCsv" type="button">닫기</button></div>
+ <div class="dialog-foot schedule-csv-foot"><span>반영한 CSV와 편집 내용은 이 탭에서 확인할 수 있습니다. 새로고침하면 초기화됩니다.</span><button id="finishScheduleCsv" type="button">닫기</button></div>
 </dialog>
 
 <div id="scheduleToastAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
