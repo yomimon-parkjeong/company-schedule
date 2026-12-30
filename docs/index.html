@@ -357,6 +357,46 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 #settleBusinessEditDialog .dialog-foot{flex-wrap:wrap}
 .preview-storage-note{margin:0 0 16px;padding:10px 13px;background:#edf3ff;border:1px solid #cbd9f1;border-radius:5px;font-size:12px;color:#344d70;line-height:1.7}
 
+.influencer-history-panel{grid-column:1/-1;min-width:0;display:grid;gap:10px}
+.influencer-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.influencer-history-toolbar small,.influencer-history-caption{font-size:12px;color:#51657d}
+.influencer-history-panel .history-disclosure{font-size:12px;line-height:1.4;color:#405671;background:#fff;border:1px solid #d2dce8;border-radius:5px;padding:5px 9px;white-space:nowrap}
+.influencer-history-panel .history-disclosure:hover{background:#f2f6fb}
+.influencer-history-panel [hidden]{display:none!important}
+.influencer-history-table-wrap{overflow:auto;border:1px solid #d4dfea;border-radius:6px}
+.influencer-history-table{width:100%;min-width:365px;border-collapse:collapse;table-layout:fixed;background:white}
+.influencer-history-table caption{text-align:left;font-size:13px;font-weight:700;background:#f5f8fc;padding:9px 10px;color:#274565}
+.influencer-history-table :is(th,td){border-top:1px solid #e1e8f1;padding:7px 8px;font-size:12px;vertical-align:middle;overflow-wrap:anywhere}
+.influencer-history-table th{background:#f8faff;color:#415871;font-weight:600;text-align:left}
+.influencer-history-table :is(th,td):nth-child(n+3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.influencer-history-table th:nth-child(1){width:25%}.influencer-history-table th:nth-child(2){width:34%}
+.influencer-history-table th:nth-child(3){width:15%}.influencer-history-table th:nth-child(4){width:26%}
+.influencer-history-table :is(th,td):first-child{white-space:nowrap}
+.influencer-history-empty{padding:9px 10px;color:#536881;font-size:12px}
+.influencer-history-more{display:flex;justify-content:flex-end;border-top:1px solid #e1e8f1;background:#fafcff;padding:6px 8px}
+.influencer-history-total{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 11px;background:#f4f8fe;border:1px solid #d4dfea;border-radius:6px}
+.influencer-history-total span{display:block;font-size:13px;font-weight:700;color:#244668}
+.influencer-history-total strong{font-size:16px;color:#183d69;font-variant-numeric:tabular-nums}
+.influencer-history-caption{display:block}
+.sample-shipment-fields{grid-column:1/-1;min-width:0;margin:0;padding:10px 12px;border:1px solid #d1deec;border-radius:6px;background:#f9fbfe}
+.sample-shipment-fields legend{padding:0 5px;color:#28445f;font-size:13px;font-weight:700}
+.sample-shipment-fields .sample-entry{display:flex;align-items:center;gap:9px}
+.sample-shipment-fields .sample-needed{display:flex;flex-direction:row;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.sample-shipment-fields .sample-needed input{width:auto;margin:0}
+.sample-shipment-fields .sample-note{flex:1;min-width:0;width:auto}
+.sample-shipment-fields .sample-note[hidden]{display:none}
+.sample-shipment-fields[disabled]{background:#f1f3f6;border-color:#d7dce4}
+.sample-shipment-fields[disabled] :is(input,textarea){background:#e8ecf1;color:#46566a;border-color:#d3dbe5;opacity:1}
+.sample-shipment-fields .sample-tip{margin:7px 0 0;color:#50637e;font-size:11px}
+.sample-calendar-bar{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-width:0;margin:0 2px;padding-right:5px;border:1px solid color-mix(in srgb,var(--sample-bar-color) 76%,#000);border-radius:5px;background:var(--sample-bar-color);container-type:inline-size}
+.sample-calendar-bar .event{margin:0;border:0;background:transparent;height:100%;min-width:0;box-shadow:none;border-radius:4px}
+.sample-calendar-bar:has(.event.selected){outline:2px solid #173e67;outline-offset:1px}
+.sample-calendar-bar.is-canceled-sample{background:#f1f3f6;border-color:#aeb9c8}
+.sample-calendar-check{display:inline-flex;align-items:center;gap:4px;min-height:23px;padding:2px 5px;border:1px solid #20375833;border-radius:4px;background:#ffffffed;font-size:10px;font-weight:650;color:#263f5b;white-space:nowrap;cursor:pointer}
+.sample-calendar-check input{width:13px;height:13px;margin:0;accent-color:#315d85;cursor:pointer}
+.sample-calendar-caption{max-width:min(32cqw,170px);overflow:hidden;text-overflow:ellipsis}
+@container (max-width:175px){.sample-calendar-caption{display:none}}
+
 .sales-record-entry{grid-column:1/-1;padding:0 0 12px}
 .sales-record-entry button{display:inline-flex;align-items:center;gap:8px;border-color:#9db6db;background:#edf3ff;color:#214e86;font-weight:700;padding:10px 15px}
 .sales-record-entry button:hover{background:#e1ebfb}
@@ -526,10 +566,59 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 #calendarReauthDialog .dialog-body{padding:16px 20px}
 #calendarReauthHint{margin:0 0 14px;color:#4d637e}
 #calendarReauthPassword{display:block;width:100%;margin-top:4px}
+#payoutWorkspace .payout-filters,#payoutWorkspace .payout-heading,#payoutWorkspace summary,#payoutDialog .payout-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#payoutWorkspace .payout-filters{margin:18px 0 14px}
+#payoutWorkspace :is(select,input){font:inherit;color:#344963;border:1px solid #cbd7e7;background:#fff;border-radius:5px;padding:8px}
+#payoutWorkspace .payout-control>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#payoutWorkspace .payout-search{margin-left:auto}
+#payoutWorkspace .payout-search input{width:215px}
+#payoutWorkspace .payout-totals,#payoutDialog .payout-payment{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #cedae9;background:#fff;border-radius:7px;padding:16px 0}
+#payoutWorkspace .payout-totals>div,#payoutDialog .payout-payment>div{padding:0 15px;border-left:1px solid #dde5ef}
+#payoutWorkspace .payout-totals>div:first-child,#payoutDialog .payout-payment>div:first-child{border:0}
+#payoutWorkspace .payout-totals strong,#payoutDialog .payout-payment strong{display:block;font-size:19px;margin:4px 0;color:#183956}
+#payoutWorkspace small,#payoutWorkspace .payout-note,#payoutDialog small{color:#526780;font-size:12px}
+#payoutWorkspace .payout-heading{justify-content:space-between;margin:21px 0 10px}
+#payoutWorkspace h2{font-size:17px;margin:0}
+#payoutWorkspace .payout-heading small{margin-left:5px;font-weight:400}
+#payoutWorkspace details{border:1px solid #cedae9;background:#fff;border-radius:7px;margin:0 0 12px;overflow:hidden}
+#payoutWorkspace summary{padding:13px 16px;cursor:pointer;list-style:none}
+#payoutWorkspace summary:before{content:'▸';color:#245fc5;margin-right:4px}
+#payoutWorkspace details[open] summary:before{content:'▾'}
+#payoutWorkspace summary>span:last-child{margin-left:auto}
+#payoutWorkspace .payout-scroll{overflow:auto}
+#payoutWorkspace table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+#payoutWorkspace :is(th,td){padding:11px 9px;border-top:1px solid #dce5ef;text-align:right}
+#payoutWorkspace th{background:#eff4fa;color:#3b5576;font-size:12px}
+#payoutWorkspace :is(th,td):nth-child(-n+3){text-align:left}
+#payoutWorkspace :is(th,td):nth-child(n+10){text-align:center}
+#payoutWorkspace table small{display:block;margin-top:3px}
+#payoutWorkspace table button{padding:4px 9px;font-size:12px;color:#285496}
+.payout-badge{display:inline-block;padding:3px 8px;border-radius:5px;background:#eaf2ff;color:#2358ac;font-weight:700;font-size:12px}
+.payout-badge.business{background:#e1f5ef;color:#076657}
+#payoutWorkspace td.payout-changed,#payoutWorkspace td.payout-reason{background:#fff5ee;color:#963b1e}
+#payoutWorkspace :is(td,strong).payout-delta,#payoutDialog .payout-delta.is-different{color:#a73519;font-weight:700}
+#payoutWorkspace td.payout-reason{padding:9px 16px;font-size:12px}
+#payoutWorkspace .payout-subtotal{display:flex;justify-content:flex-end;gap:14px;flex-wrap:wrap;background:#f7faff;padding:12px 16px;border-top:1px solid #dce5ef;font-size:12px}
+#payoutWorkspace .payout-empty{padding:32px;text-align:center;background:#fff;border:1px solid #cedae9;border-radius:7px}
+#payoutDialog{width:min(580px,calc(100% - 26px))}
+#payoutDialog h2{font-size:18px;margin:0}
+#payoutDialog .dialog-body{padding:16px 20px}
+#payoutDialog .payout-payment{grid-template-columns:repeat(3,minmax(0,1fr));background:#f4f8fd;margin:12px 0 15px}
+#payoutDialog .payout-payment strong{font-size:16px}
+#payoutDialog .payout-pair{align-items:start;margin-bottom:10px}
+#payoutDialog .payout-pair label{flex:1 1 170px}
+#payoutDialog label{display:block;font-weight:700;font-size:13px}
+#payoutDialog [hidden]{display:none}
+#payoutDialog input{display:block;width:100%;margin:4px 0 8px;font:inherit;font-weight:400;color:#203d60;border:1px solid #cbd7e7;border-radius:5px;padding:8px}
+#payoutDialog #payoutAmount{text-align:right;font-size:18px;font-weight:700}
+#payoutDialog .payout-delta{text-align:right}
+#payoutDialog #payoutRestore{margin-right:auto;font-size:12px;color:#245fc5}
+#payoutDialog #payoutSave:disabled{opacity:.58;cursor:default}
+@media(max-width:780px){#payoutWorkspace .payout-totals{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}#payoutWorkspace .payout-search{margin-left:0}#payoutDialog .payout-payment strong{font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">▦</span>사내 일정 관리</div><div class="topmeta"><span class="badge">마케팅팀</span><span>공통 업무 캘린더</span><span class="app-version" aria-label="v59.3.5 GitHub 테스트">v59.3.5 · 테스트</span></div></header>
+<header><div class="brand"><span class="mark" aria-hidden="true">▦</span>사내 일정 관리</div><div class="topmeta"><span class="badge">마케팅팀</span><span>공통 업무 캘린더</span><span class="app-version" aria-label="12월 29일 GitHub 통합 테스트">12/29 · 통합 테스트</span></div></header>
 <div class="layout">
 <aside aria-label="업무 관리와 일정 정보" class="schedule-sidebar"><nav class="notice-navigation" aria-label="공지사항 및 관리자 바로가기"><button id="navNotice" type="button" class="work-nav-button" data-work-view="notices" aria-controls="noticeWorkspace"><span class="work-nav-icon work-nav-icon-shortcut" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><path class="nav-icon-surface" d="M8 4.5h8.3L21.5 10v11.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z"/><path class="nav-icon-stroke" d="M16 5v5h5M9.5 13h8.5m-8.5 3.4H18m-8.5 3.4H15"/></svg></span>공지사항</button>
  <a class="work-nav-button admin-link" href="https://www.yomimon.net/program/Admin/" target="_blank" rel="noopener noreferrer" aria-label="요미몬 관리자 (새 탭)">
@@ -541,6 +630,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
  <div class="work-nav-children">
   <button id="navWeek" type="button" class="work-nav-button" data-work-view="week" title="주차 일정: 한 주의 일정과 공동구매 오픈 일정을 확인합니다."><span class="work-nav-icon work-nav-icon-week" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="20" height="18.5" rx="3" class="nav-icon-surface"/><path d="M4.5 10.5h19M9 3.5v4M19 3.5v4" class="nav-icon-stroke"/><path d="M10.5 14h7l-5 7" class="nav-icon-number"/></svg></span><span class="work-nav-label">주차 일정</span></button>
   <button id="navSettlement" type="button" class="work-nav-button" data-work-view="settlement" title="공구정산: 공동구매 정산을 별도로 관리하는 공간입니다."><span class="work-nav-icon work-nav-icon-settlement" aria-hidden="true"><svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><rect x="6" y="3.5" width="16" height="21" rx="3" class="nav-icon-surface"/><rect x="9" y="7" width="10" height="4" rx="1" class="nav-icon-display"/><path d="M9.5 15h3M11 13.5v3M16 15h3M9.5 20h3M16 19h3M16 21h3" class="nav-icon-stroke"/></svg></span><span class="work-nav-label">공구정산</span></button>
+  <button id="navPayout" type="button" class="work-nav-button" data-work-view="payout" aria-controls="payoutWorkspace"><span class="work-nav-icon work-nav-icon-all" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><rect class="nav-icon-surface" x="4" y="4" width="20" height="20" rx="3"/><path class="nav-icon-stroke" d="M8 10h1m3 0h8M8 14h1m3 0h8M8 18h1m3 0h8"/></svg></span><span class="work-nav-label">공구 지급리스트</span></button>
  </div>
 </nav>
 <nav class="inventory-navigation" aria-label="외부 업무 도구">
@@ -656,7 +746,7 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
    <div id="settleDropZone" class="settlement-drop-zone" role="region" aria-labelledby="settleDropTitle" aria-describedby="settleDropHelp" aria-busy="false">
     <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true"><path d="M28 5H13a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h23a3 3 0 0 0 3-3V16L28 5Z" stroke="currentColor" stroke-width="2"/><path d="M28 5v11h11M24 35V22m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h3 id="settleDropTitle">엑셀 파일을 여기에 끌어 놓으세요</h3><p id="settleDropHelp">파일을 넣으면 화면 중앙에서 정산 대상과 수수료율을 선택합니다.</p>
-    <button id="settleImport" type="button" class="primary">또는 엑셀 파일 선택</button><input id="settleFile" type="file" accept=".xlsx" hidden>
+    <button id="settleImport" type="button" class="primary">또는 엑셀 파일 선택</button> <button id="settleSampleOrder" type="button">가상 주문 불러오기</button><input id="settleFile" type="file" accept=".xlsx" hidden>
     <span class="settlement-drop-format">.xlsx · 파일 1개 · 최대 20 MB</span>
     <p id="settleDropStatus" class="settlement-drop-status" role="status" aria-live="polite">엑셀을 여기에 끌어 놓거나 파일을 선택해주세요.</p>
    </div><p id="settleFileName" class="settlement-file-name">불러온 파일 없음</p>
@@ -719,6 +809,25 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
    <div class="settlement-link-confirm-actions"><button id="settleCalendarNo" type="button">아니요</button><button id="settleCalendarYes" type="button" class="primary">예, 반영하기</button></div>
   </div>
  </dialog>
+</section>
+<section id="payoutWorkspace" hidden aria-labelledby="payoutTitle">
+ <div class="page-head">
+  <div><h1 id="payoutTitle" tabindex="-1">공구 지급리스트</h1><p class="subtitle">최종 정산액을 실제 입금액에 자동 반영합니다. 송금액이 다를 때만 수정하세요.</p></div>
+  <button type="button" id="payoutDownload">목록 다운로드</button>
+ </div>
+ <div class="payout-filters">
+  <label>정산월 <select id="payoutMonth"></select></label>
+  <label class="payout-control"><span>차수</span><select id="payoutRound"><option value="">전체 차수</option><option value="1">1차</option><option value="2">2차</option><option value="mixed">구간 걸침</option></select></label>
+  <label class="payout-control"><span>정산 대상</span><select id="payoutType"><option value="">전체 구분</option><option value="individual">개인</option><option value="business">사업자</option></select></label>
+  <label class="payout-control"><span>담당자</span><select id="payoutOwner"></select></label>
+  <label class="payout-control"><span>입금 내역</span><select id="payoutFilter"><option value="">전체 내역</option><option value="difference">차액 있음</option><option value="automatic">자동 반영</option></select></label>
+  <label class="payout-control payout-search"><span>검색</span><input id="payoutQuery" type="search" placeholder="인플루언서 · 예금주 · 상품"></label>
+  <button type="button" id="payoutReset">초기화</button>
+ </div>
+ <div class="payout-totals" id="payoutTotals" aria-label="지급 금액 요약"></div>
+ <div class="payout-heading"><h2>차수별 지급 내역 <small id="payoutCount"></small></h2><button type="button" id="payoutExpand">모두 펼치기</button></div>
+ <div id="payoutGroups"></div>
+ <p class="payout-note">자동 반영액은 은행 이체 내역과 연동되지 않습니다. 시안의 집계 기준은 2026년 12월 29일 이후 처음 완료한 정산입니다.</p>
 </section>
 </main></div>
 <dialog id="salesRecordDialog" aria-labelledby="salesRecordTitle" aria-describedby="salesRecordDescription">
@@ -785,14 +894,68 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
   <span>인플루언서 주소</span>
   <a id="instagramDetailLink" target="_blank" rel="noopener noreferrer" hidden></a>
   <span id="instagramDetailMissing" hidden>Instagram 계정명을 확인해 주세요.</span>
-</div></div><label>상품<input id="editProduct" type="text" maxlength="120" list="scheduleProductNames"></label><label>업무 유형<select id="editType"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><div class="full schedule-cancellation"><label class="cancel-field"><input id="editCanceled" type="checkbox" aria-describedby="editCancellationHelp">취소 일정으로 표시</label><small class="field-hint" id="editCancellationHelp">취소된 공동구매는 오픈 일정·공동구매 건수·매출 집계에서 제외됩니다.</small></div><label>시작일<input id="editStart" type="date" required></label><label>종료일<input id="editEnd" type="date" required></label><label class="full notes-field">특이사항<textarea id="editNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideEdit"></textarea><small class="field-hint" id="notesGuideEdit">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="editNotesOnCalendar">일정 바에 특이사항 표시</label><fieldset class="sales-fields"><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" id="editSalesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" id="editSalesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset><section class="sales-record-entry"><button id="openSalesRecords" type="button" aria-haspopup="dialog" aria-controls="salesRecordDialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>상세 매출 기록</button></section></div><p class="edit-note">변경사항은 테스트 저장되며 엑셀로 내보낼 수 있습니다.</p><p class="error" id="editError" role="alert"></p><label class="detail-owner-label">담당자 / 구분<select id="detailOwner"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><fieldset class="color-settings"><legend>일정 색상</legend><div class="color-control"><label for="detailColor">직접 선택</label><input type="color" id="detailColor" value="#1859b8"><output id="detailColorValue" for="detailColor">#1859B8</output><span class="color-kind" id="detailColorKind">사용자 지정</span><button type="button" id="resetDetailColor">담당자 기본색</button></div><div class="color-presets" id="detailPalette" aria-label="일정 색상 팔레트"></div><div class="color-preview" id="detailColorPreview"><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></fieldset><section class="delete-schedule-section"><button id="deleteSchedule" class="delete-schedule-button" type="button" aria-haspopup="dialog" aria-controls="deleteScheduleDialog">일정 삭제</button></section></div><div class="dialog-foot"><button class="close-detail">닫기</button><button class="primary" id="saveDetailColor">변경 저장</button></div></dialog>
+</div></div><fieldset id="editSampleShipment" class="sample-shipment-fields">
+ <legend>샘플 발송</legend>
+ <div class="sample-entry">
+  <label class="sample-needed"><input type="checkbox" id="editSampleNeeded" aria-controls="editSampleNote">샘플 발송 필요</label>
+  <input type="text" id="editSampleNote" class="sample-note" aria-label="샘플 발송 메모" maxlength="150" placeholder="예: 3/6 출고 · 오후 수령" hidden>
+ </div>
+ <p class="sample-tip" id="editSampleLocked" hidden>샘플 발송 완료 · 일정 바에서 완료를 해제하면 수정할 수 있습니다.</p>
+</fieldset><label>상품<input id="editProduct" type="text" maxlength="120" list="scheduleProductNames"></label><label>업무 유형<select id="editType"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><div class="full schedule-cancellation"><label class="cancel-field"><input id="editCanceled" type="checkbox" aria-describedby="editCancellationHelp">취소 일정으로 표시</label><small class="field-hint" id="editCancellationHelp">취소된 공동구매는 오픈 일정·공동구매 건수·매출 집계에서 제외됩니다.</small></div><label>시작일<input id="editStart" type="date" required></label><label>종료일<input id="editEnd" type="date" required></label><label class="full notes-field">특이사항<textarea id="editNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideEdit"></textarea><small class="field-hint" id="notesGuideEdit">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="editNotesOnCalendar">일정 바에 특이사항 표시</label><section class="influencer-history-panel" id="editInfluencerHistoryPanel">
+ <div class="influencer-history-toolbar">
+  <small id="editManualSalesNote" hidden>정산 반영 내역은 상세 매출 기록에서 확인할 수 있습니다.</small>
+  <button class="history-disclosure" type="button" id="editManualSalesButton" aria-controls="editManualSales" aria-expanded="false">수동 입력</button>
+ </div>
+ <fieldset class="sales-fields" id="editManualSales" hidden disabled><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" id="editSalesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" id="editSalesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset>
+ <div class="influencer-history-table-wrap" id="editInfluencerHistory">
+  <table class="influencer-history-table">
+   <caption>과거 일정 요약</caption>
+   <thead id="editInfluencerHistoryHeader" hidden><tr><th scope="col">공구 시작일</th><th scope="col">상품</th><th scope="col">판매건수</th><th scope="col">매출액</th></tr></thead>
+   <tbody id="editInfluencerHistoryRows"></tbody>
+   <tbody id="editInfluencerHistoryMoreRows" hidden></tbody>
+  </table>
+  <div class="influencer-history-empty" id="editInfluencerHistoryEmpty"></div>
+  <div class="influencer-history-more" id="editInfluencerHistoryMore" hidden><button class="history-disclosure" type="button" id="editInfluencerHistoryButton" aria-expanded="false" aria-controls="editInfluencerHistoryMoreRows">이전 내역 더 보기</button></div>
+ </div>
+ <div class="influencer-history-total" id="editInfluencerHistoryTotal">
+  <div><span>인플루언서 총 매출액</span><small class="influencer-history-caption" id="editInfluencerHistoryCaption"></small></div>
+  <strong id="editInfluencerHistoryAmount" aria-live="polite">—</strong>
+ </div>
+</section><section class="sales-record-entry"><button id="openSalesRecords" type="button" aria-haspopup="dialog" aria-controls="salesRecordDialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>상세 매출 기록</button></section></div><p class="edit-note">변경사항은 테스트 저장되며 엑셀로 내보낼 수 있습니다.</p><p class="error" id="editError" role="alert"></p><label class="detail-owner-label">담당자 / 구분<select id="detailOwner"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><fieldset class="color-settings"><legend>일정 색상</legend><div class="color-control"><label for="detailColor">직접 선택</label><input type="color" id="detailColor" value="#1859b8"><output id="detailColorValue" for="detailColor">#1859B8</output><span class="color-kind" id="detailColorKind">사용자 지정</span><button type="button" id="resetDetailColor">담당자 기본색</button></div><div class="color-presets" id="detailPalette" aria-label="일정 색상 팔레트"></div><div class="color-preview" id="detailColorPreview"><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></fieldset><section class="delete-schedule-section"><button id="deleteSchedule" class="delete-schedule-button" type="button" aria-haspopup="dialog" aria-controls="deleteScheduleDialog">일정 삭제</button></section></div><div class="dialog-foot"><button class="close-detail">닫기</button><button class="primary" id="saveDetailColor">변경 저장</button></div></dialog>
 
 <dialog id="deleteScheduleDialog" role="alertdialog" aria-labelledby="deleteScheduleHeading" aria-describedby="deleteScheduleWarning">
  <div class="dialog-head"><h2 id="deleteScheduleHeading">일정 삭제</h2></div>
  <div class="dialog-body"><p id="deleteScheduleName"></p><p id="deleteSchedulePeriod"></p><p class="delete-warning-text" id="deleteScheduleWarning">이 일정을 삭제하면 다시 복원 못합니다.</p><p class="error" id="deleteScheduleError" role="alert"></p></div>
  <div class="dialog-foot"><button id="cancelScheduleDelete" type="button" autofocus>취소</button><button id="confirmScheduleDelete" class="delete-confirm-button" type="button">삭제</button></div>
 </dialog>
-<dialog id="addDialog" aria-labelledby="scheduleAddHeading"><form id="addForm"><div class="dialog-head"><h2 id="scheduleAddHeading">일정 등록</h2><button type="button" class="close-add" aria-label="등록 창 닫기">×</button></div><div class="dialog-body"><div class="form-grid"><label class="full">일정명<input type="text" name="title" maxlength="80" required placeholder="인플루언서 ex. 닉네임(이름)" aria-describedby="titleGuide"><small class="field-hint" id="titleGuide">상품을 입력하면 닉네임(이름) - 상품 형식으로 등록됩니다.</small></label><label>담당자 / 구분<select name="owner"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><label>업무 유형<select name="type"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><div class="full schedule-cancellation"><label class="cancel-field"><input name="cancelled" type="checkbox" aria-describedby="addCancellationHelp">취소 일정으로 표시</label><small class="field-hint" id="addCancellationHelp">취소된 공동구매는 오픈 일정·공동구매 건수·매출 집계에서 제외됩니다.</small></div><label>시작일<input type="date" name="start" required></label><label>종료일<input type="date" name="end" required></label><label>상품<input type="text" name="product" maxlength="60" placeholder="예: 멀티보드" list="scheduleProductNames"></label><label>거래처<input type="text" name="partner" maxlength="60" placeholder="거래처명"></label><label class="full notes-field">특이사항<textarea name="specialNotes" id="addNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideAdd"></textarea><small class="field-hint" id="notesGuideAdd">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="addNotesOnCalendar" name="showNotesOnCalendar">일정 바에 특이사항 표시</label><fieldset class="sales-fields"><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" name="salesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" name="salesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset><div class="full color-add-section"><span class="color-field-label">일정 색상</span><div class="color-presets" id="addPalette" aria-label="새 일정 색상 팔레트"></div><div class="color-control"><label for="addColor">직접 선택</label><input type="color" id="addColor" name="color" value="#1859b8"><output id="addColorValue" for="addColor">#1859B8</output><span class="color-kind" id="addColorKind">사용자 지정</span></div></div><div class="color-preview full" id="addColorPreview" aria-live="polite"><span class="generated-title-label">등록될 일정명</span><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></div><p class="form-note">선택한 색상에 맞춰 글자색이 자동 조정됩니다. 등록한 일정은 테스트 저장됩니다.</p><p class="error" id="formError" role="alert"></p></div><div class="dialog-foot"><button type="button" class="close-add">취소</button><button class="primary" type="submit">등록</button></div></form></dialog>
+<dialog id="addDialog" aria-labelledby="scheduleAddHeading"><form id="addForm"><div class="dialog-head"><h2 id="scheduleAddHeading">일정 등록</h2><button type="button" class="close-add" aria-label="등록 창 닫기">×</button></div><div class="dialog-body"><div class="form-grid"><label class="full">일정명<input type="text" name="title" maxlength="80" required placeholder="인플루언서 ex. 닉네임(이름)" aria-describedby="titleGuide"><small class="field-hint" id="titleGuide">상품을 입력하면 닉네임(이름) - 상품 형식으로 등록됩니다.</small></label><fieldset id="addSampleShipment" class="sample-shipment-fields">
+ <legend>샘플 발송</legend>
+ <div class="sample-entry">
+  <label class="sample-needed"><input type="checkbox" id="addSampleNeeded" aria-controls="addSampleNote">샘플 발송 필요</label>
+  <input type="text" id="addSampleNote" class="sample-note" aria-label="샘플 발송 메모" maxlength="150" placeholder="예: 3/6 출고 · 오후 수령" hidden>
+ </div>
+ <p class="sample-tip" id="addSampleLocked" hidden>샘플 발송 완료 · 일정 바에서 완료를 해제하면 수정할 수 있습니다.</p>
+</fieldset><label>담당자 / 구분<select name="owner"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="S">사이트 행사</option><option value="U">담당자 미지정</option></select></label><label>업무 유형<select name="type"><option>공동구매</option><option>행사</option><option>발송</option><option>페이백</option><option>기타</option></select></label><div class="full schedule-cancellation"><label class="cancel-field"><input name="cancelled" type="checkbox" aria-describedby="addCancellationHelp">취소 일정으로 표시</label><small class="field-hint" id="addCancellationHelp">취소된 공동구매는 오픈 일정·공동구매 건수·매출 집계에서 제외됩니다.</small></div><label>시작일<input type="date" name="start" required></label><label>종료일<input type="date" name="end" required></label><label>상품<input type="text" name="product" maxlength="60" placeholder="예: 멀티보드" list="scheduleProductNames"></label><label>거래처<input type="text" name="partner" maxlength="60" placeholder="거래처명"></label><label class="full notes-field">특이사항<textarea name="specialNotes" id="addNotes" rows="2" maxlength="200" placeholder="예: 수수료 협의" aria-describedby="notesGuideAdd"></textarea><small class="field-hint" id="notesGuideAdd">체크한 경우에만 일정 바와 요약에 표시됩니다. 개인정보가 포함되어 있는지 확인해주세요.</small></label><label class="full notes-visibility"><input type="checkbox" id="addNotesOnCalendar" name="showNotesOnCalendar">일정 바에 특이사항 표시</label><section class="influencer-history-panel" id="addInfluencerHistoryPanel">
+ <div class="influencer-history-toolbar">
+  <small id="addManualSalesNote" hidden>정산 반영 내역은 상세 매출 기록에서 확인할 수 있습니다.</small>
+  <button class="history-disclosure" type="button" id="addManualSalesButton" aria-controls="addManualSales" aria-expanded="false">수동 입력</button>
+ </div>
+ <fieldset class="sales-fields" id="addManualSales" hidden disabled><legend>매출</legend><label>판매건수 (건)<span class="number-entry"><input type="text" name="salesCount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">건</span></span></label><label>매출액 (원)<span class="number-entry"><input type="text" name="salesAmount" data-sales-number inputmode="numeric" autocomplete="off" maxlength="20" pattern="[0-9]+|[0-9]{1,3}(,[0-9]{3})+" placeholder="미입력"><span class="number-unit" aria-hidden="true">원</span></span></label><p class="field-hint">천 단위 쉼표가 자동으로 표시됩니다. 빈칸은 미입력이며, 실적이 0이면 0을 입력하세요.</p></fieldset>
+ <div class="influencer-history-table-wrap" id="addInfluencerHistory">
+  <table class="influencer-history-table">
+   <caption>과거 일정 요약</caption>
+   <thead id="addInfluencerHistoryHeader" hidden><tr><th scope="col">공구 시작일</th><th scope="col">상품</th><th scope="col">판매건수</th><th scope="col">매출액</th></tr></thead>
+   <tbody id="addInfluencerHistoryRows"></tbody>
+   <tbody id="addInfluencerHistoryMoreRows" hidden></tbody>
+  </table>
+  <div class="influencer-history-empty" id="addInfluencerHistoryEmpty"></div>
+  <div class="influencer-history-more" id="addInfluencerHistoryMore" hidden><button class="history-disclosure" type="button" id="addInfluencerHistoryButton" aria-expanded="false" aria-controls="addInfluencerHistoryMoreRows">이전 내역 더 보기</button></div>
+ </div>
+ <div class="influencer-history-total" id="addInfluencerHistoryTotal">
+  <div><span>인플루언서 총 매출액</span><small class="influencer-history-caption" id="addInfluencerHistoryCaption"></small></div>
+  <strong id="addInfluencerHistoryAmount" aria-live="polite">—</strong>
+ </div>
+</section><div class="full color-add-section"><span class="color-field-label">일정 색상</span><div class="color-presets" id="addPalette" aria-label="새 일정 색상 팔레트"></div><div class="color-control"><label for="addColor">직접 선택</label><input type="color" id="addColor" name="color" value="#1859b8"><output id="addColorValue" for="addColor">#1859B8</output><span class="color-kind" id="addColorKind">사용자 지정</span></div></div><div class="color-preview full" id="addColorPreview" aria-live="polite"><span class="generated-title-label">등록될 일정명</span><span class="color-preview-title"></span><span class="color-preview-owner"></span></div></div><p class="form-note">선택한 색상에 맞춰 글자색이 자동 조정됩니다. 등록한 일정은 테스트 저장됩니다.</p><p class="error" id="formError" role="alert"></p></div><div class="dialog-foot"><button type="button" class="close-add">취소</button><button class="primary" type="submit">등록</button></div></form></dialog>
 <dialog id="catalogDialog" aria-labelledby="catalogDialogTitle">
  <div class="dialog-head"><h2 id="catalogDialogTitle">담당자 · 업무유형 관리</h2><button class="close-catalog" aria-label="관리 창 닫기">×</button></div>
  <div class="catalog-body">
@@ -847,6 +1010,21 @@ button.delete-schedule-button:focus-visible,button.delete-confirm-button:focus-v
 
 <div id="sharedStoreBlocker"><div><strong>테스트 일정 불러오는 중</strong><p id="sharedStoreLoadError">이 탭의 테스트 일정을 불러옵니다.</p><button type="button" id="sharedStoreRetry">다시 불러오기</button></div></div>
 
+<dialog id="payoutDialog" aria-labelledby="payoutDialogTitle">
+ <form id="payoutForm">
+  <div class="dialog-head"><h2 id="payoutDialogTitle">실제 입금액 수정</h2><button type="button" id="payoutClose" aria-label="닫기">×</button></div>
+  <div class="dialog-body">
+   <p id="payoutIdentity"></p>
+   <div class="payout-payment" id="payoutAmounts"></div>
+   <div class="payout-pair"><label>예금주 <input id="payoutPayee" maxlength="80"></label><label>실제 입금일 (선택) <input id="payoutDate" type="date"></label></div>
+   <label>실제 입금액 (원) <input id="payoutAmount" inputmode="decimal" maxlength="21" required></label>
+   <p class="payout-delta" id="payoutDifference" aria-live="polite"></p>
+   <label id="payoutReasonField">차액 사유 <input id="payoutReason" maxlength="120" autocomplete="off" placeholder="예: 선지급분 차감"></label>
+   <p class="error" id="payoutError" role="alert"></p>
+  </div>
+  <div class="dialog-actions"><button type="button" id="payoutRestore" hidden>자동 금액으로 되돌리기</button><button type="button" id="payoutCancel">취소</button><button type="submit" class="primary" id="payoutSave">변경 저장</button></div>
+ </form>
+</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), dayMs=86400000;
@@ -1171,7 +1349,7 @@ function refreshSelected(){
 function openDetail(s){selectedScheduleId=s.id;refreshSelected();activateSide('filter');pulseScheduleSelection(s.id);openEdit();}
 let editInitial=null;
 function editTitleValue(s){if(s.influencer)return s.influencer;if(s.type!=='공동구매')return scheduleTitleBase(s);const f=openingFields(s);if(f.displayName&&f.displayName!==f.nickname)return f.displayName;const handle=f.nickname;const match=s.title.match(/([A-Za-z0-9_.]+)\s*([（(][^）)]*[）)])/);return match&&(match[1]===handle||s.listVerifiedAt)?handle+match[2]:handle||scheduleTitleBase(s);}
-function openEdit(){const s=schedules.find(s=>s.id===selectedScheduleId);if(!s)return;const f=openingFields(s);$('detailTitle').textContent=calendarTitle(s);$('details').replaceChildren();$('editTitle').value=editTitleValue(s);refreshInstagramDetail(s);$('editProduct').value=s.type==='공동구매'?f.product==='상품 확인 필요'?'':f.product:s.product||'';$('editType').value=s.type;$('editStart').value=s.start;$('editEnd').value=s.end;$('editCanceled').checked=s.status==='취소';$('editNotes').value=s.specialNotes||'';$('editNotesOnCalendar').checked=s.showNotesOnCalendar===true;const v=salesOf(s);$('editSalesCount').value=v.count===null?'':v.count.toLocaleString('ko-KR');$('editSalesAmount').value=v.amount===null?'':v.amount.toLocaleString('ko-KR');$('detailOwner').value=s.owner;$('detailColor').value=scheduleColor(s);$('editError').textContent='';editInitial={id:s.id,title:$('editTitle').value,product:$('editProduct').value,type:s.type,notes:$('editNotes').value};updateColorPreview('detail',$('detailColor').value,composeScheduleTitle($('editTitle').value,$('editProduct').value,$('editNotesOnCalendar').checked?$('editNotes').value:''),$('detailOwner').value);if(!$('detailDialog').open)$('detailDialog').showModal();$('detailDialog').querySelector('.dialog-body').scrollTop=0;$('editTitle').focus({preventScroll:true});}
+function openEdit(){const s=schedules.find(s=>s.id===selectedScheduleId);if(!s)return;const f=openingFields(s);$('detailTitle').textContent=calendarTitle(s);$('details').replaceChildren();$('editTitle').value=editTitleValue(s);refreshInstagramDetail(s);$('editProduct').value=s.type==='공동구매'?f.product==='상품 확인 필요'?'':f.product:s.product||'';$('editType').value=s.type;$('editStart').value=s.start;$('editEnd').value=s.end;$('editCanceled').checked=s.status==='취소';$('editNotes').value=s.specialNotes||'';$('editNotesOnCalendar').checked=s.showNotesOnCalendar===true;const v=salesOf(s);$('editSalesCount').value=v.count===null?'':v.count.toLocaleString('ko-KR');$('editSalesAmount').value=v.amount===null?'':v.amount.toLocaleString('ko-KR');$('detailOwner').value=s.owner;$('detailColor').value=scheduleColor(s);$('editError').textContent='';editInitial={id:s.id,title:$('editTitle').value,product:$('editProduct').value,type:s.type,notes:$('editNotes').value};updateColorPreview('detail',$('detailColor').value,composeScheduleTitle($('editTitle').value,$('editProduct').value,$('editNotesOnCalendar').checked?$('editNotes').value:''),$('detailOwner').value);if(!$('detailDialog').open)$('detailDialog').showModal();$('detailDialog').querySelector('.dialog-body').scrollTop=0;$('editTitle').focus({preventScroll:true});resetInfluencerHistory('edit');sampleOpenForm('edit',s.sampleShipment);}
 
 let pendingScheduleDeletion=null;
 function requestScheduleDelete(){
@@ -1269,7 +1447,7 @@ function sizeCalendarHeaders(){
 const calendarResize=new ResizeObserver(sizeCalendarHeaders);calendarResize.observe(document.querySelector('.calendar'));
 function render(){
  $('developerCsvEmptyState').hidden=schedules.length>0;
- if(workView==='notices'){applyWorkView();return;}
+ if(workView==='notices'||workView==='payout'){applyWorkView();return;}
  if(workView==='search'){renderScheduleSearch();applyWorkView();return;}
  if(workView==='week')ensureWeeklyAnchor();
  const first=new Date(Date.UTC(year,month,1)),last=new Date(Date.UTC(year,month+1,0)),gridStart=shift(first,-first.getUTCDay());
@@ -1300,7 +1478,7 @@ function render(){
     e.classList.add('is-canceled-groupbuy');
     appendCanceledLabel(e);
     e.append(node('span',title.slice('[취소] '.length),'event-title'));
-   }else{e.append(node('span',title,'event-title'));}e.title=scheduleOwnerName(s)+' | '+calendarTitle(s)+' | '+s.start+' ~ '+s.end+' | '+s.status;e.setAttribute('aria-label',e.title);e.addEventListener('click',()=>openDetail(s));events.append(e);
+   }else{e.append(node('span',title,'event-title'));}e.title=scheduleOwnerName(s)+' | '+calendarTitle(s)+' | '+s.start+' ~ '+s.end+' | '+s.status;e.setAttribute('aria-label',e.title);e.addEventListener('click',()=>openDetail(s));events.append(sampleWrapCalendarBar(e,s,eventColor));
   }
   week.dataset.start=iso(ws);week.dataset.lanes=String(lanes.length);week.style.minHeight=Math.max(144,84+lanes.length*40)+'px';week.append(days,events);$('weeks').append(week);
  }
@@ -1346,6 +1524,7 @@ function openAddForDate(selectedDate,origin){
  if(!$('addDialog').open)$('addDialog').showModal();
  $('addDialog').querySelector('.dialog-body').scrollTop=0;
  $('addForm').elements.title.focus({preventScroll:true});
+ resetInfluencerHistory('add');sampleOpenForm('add');
 }
 $('add').onclick=()=>openAddForDate();
 $('addDialog').addEventListener('close',()=>queueMicrotask(()=>{
@@ -1405,8 +1584,8 @@ for(const input of document.querySelectorAll('[data-sales-number]')){
 }
 
 /* Remember the last calendar month; schedule/sales edits remain session-only. */
-const monthHistoryKey='company-schedule.pages.v59.3.5.last-month.v1';
-const salesScopeHistoryKey='company-schedule.pages.v59.3.5.sales-scope.v1';
+const monthHistoryKey='company-schedule.dec29-preview.last-month.v1';
+const salesScopeHistoryKey='company-schedule.dec29-preview.sales-scope.v1';
 let lastRememberedMonth=null;
 function validViewMonth(value){return typeof value==='string'&&/^(20\d{2}|2100)-(0[1-9]|1[0-2])$/.test(value);}
 function seoulMonthKey(now=new Date()){
@@ -1416,7 +1595,7 @@ function seoulMonthKey(now=new Date()){
 function readMonthHistory(){try{const value=localStorage.getItem(monthHistoryKey);return validViewMonth(value)?value:null;}catch{return null;}}
 function initialCalendarMonth(search,saved,now=new Date()){
  const requested=new URLSearchParams(search).get('month');
- return validViewMonth(requested)?requested:validViewMonth(saved)?saved:seoulMonthKey(now);
+ return validViewMonth(requested)?requested:validViewMonth(saved)?saved:'2026-12';
 }
 function restoreCalendarHistory(){
  const value=initialCalendarMonth(location.search,readMonthHistory());const [y,m]=value.split('-').map(Number);year=y;month=m-1;
@@ -1433,8 +1612,8 @@ $('salesScope').addEventListener('change',()=>{rememberSalesScope();render();});
 /* Catalog keys stay stable when display names are edited. */
 const workTypeOrder=['공동구매','행사','발송','페이백','기타','미분류'];
 const workTypeNames={'공동구매':'공동구매','행사':'행사','발송':'상품 발송','페이백':'페이백','기타':'기타 / 연락','미분류':'미분류'};
-const catalogStorageKey='company-schedule.pages.v59.3.5.catalog.v1';
-const salesExpandedKey='company-schedule.pages.v59.3.5.sales-expanded.v1';
+const catalogStorageKey='company-schedule.dec29-preview.catalog.v1';
+const salesExpandedKey='company-schedule.dec29-preview.sales-expanded.v1';
 let catalogDraft=null;
 function workTypeLabel(key){return workTypeNames[key]||key;}
 function catalogSettings(){return {version:1,owners:ownerOrder.map(id=>({id,name:ownerNames[id],color:colors[id][0]})),types:workTypeOrder.map(id=>({id,name:workTypeNames[id]}))};}
@@ -1584,15 +1763,16 @@ function moveCalendarWeek(direction){
 }
 function applyWorkView(shown=navigationShown){
  navigationShown=shown;
- const settlement=workView==='settlement',weekly=workView==='week',searching=workView==='search',notices=workView==='notices';
+ const payout=workView==='payout',settlement=workView==='settlement',weekly=workView==='week',searching=workView==='search',notices=workView==='notices';
  $('scheduleSearchWorkspace').hidden=!searching;$('scheduleSearchForm').classList.toggle('is-active',searching);
  $('noticeWorkspace').hidden=!notices;$('sharedStoreBar').hidden=notices;$('scheduleSearchForm').hidden=notices;
- $('scheduleWorkspace').hidden=settlement||searching||notices;$('settlementWorkspace').hidden=!settlement;$('scheduleSideContent').hidden=settlement||searching||notices;
- document.querySelector('.layout').classList.toggle('has-selection',!settlement&&!notices&&$('selectedTab').getAttribute('aria-selected')==='true');
+ $('scheduleWorkspace').hidden=settlement||searching||notices||payout;$('settlementWorkspace').hidden=!settlement;$('scheduleSideContent').hidden=settlement||searching||notices||payout;$('payoutWorkspace').hidden=!payout;
+ document.querySelector('.layout').classList.toggle('has-selection',!settlement&&!notices&&!payout&&$('selectedTab').getAttribute('aria-selected')==='true');
  for(const button of document.querySelectorAll('[data-work-view]')){
   const active=button.dataset.workView===workView;button.classList.toggle('active',active);
   if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  }
+ if(payout){renderPayoutList();return;}
  if(settlement||searching||notices)return;
  $('schedulePageTitle').textContent=workViewLabels[workView];
  $('schedulePageSubtitle').textContent=weekly?'일요일부터 토요일까지 한 주의 일정과 담당자를 확인합니다.':'담당자별 공동구매 일정과 주차·월별 매출을 관리합니다.';
@@ -1617,7 +1797,7 @@ function applyWorkView(shown=navigationShown){
 }
 function switchWorkView(view){
  if(view==='month')view='all';
- if(!['all','week','settlement','search','notices'].includes(view))return;
+ if(!['all','week','settlement','search','notices','payout'].includes(view))return;
  if(view==='search'){
   if(workView==='all')mainListView=!$('listView').hidden;
   if(workView==='all'||workView==='week')lastScheduleView=workView;
@@ -1625,10 +1805,11 @@ function switchWorkView(view){
  }
  if(workView==='search'){$('search').value='';scheduleSearchPage=0;}
  if(workView==='all'&&view!=='all')mainListView=!$('listView').hidden;
- if(view==='settlement'||view==='notices'){
+ if(view==='settlement'||view==='notices'||view==='payout'){
   if(workView==='all'||workView==='week')lastScheduleView=workView;
   workView=view;applyWorkView();
   if(view==='notices')$('noticeTitle').focus({preventScroll:true});
+  if(view==='payout')$('payoutTitle').focus({preventScroll:true});
   return;
  }
  workView=view;lastScheduleView=view;
@@ -2575,6 +2756,99 @@ function salesRecordSchedules(schedule,scope='all'){
  const key=salesRecordNickname(schedule);
  return scope==='current'||!key?[schedule]:schedules.filter(row=>row.type==='공동구매'&&salesRecordNickname(row)===key);
 }
+const influencerHistoryInitialRows = 3;
+
+function hasLinkedSales(record) {
+ return !!record && (record.settlementSalesLink != null || settlementCalendarLinks(record).length > 0);
+}
+
+function canWriteManualSales(record) {
+ return !hasLinkedSales(record) && !$('editManualSales').disabled;
+}
+
+function setManualSalesOpen(form, open) {
+ const fields = $(form + 'ManualSales');
+ const button = $(form + 'ManualSalesButton');
+ fields.hidden = fields.disabled = !open;
+ button.setAttribute('aria-expanded', String(open));
+ button.textContent = open ? '입력란 접기' : '수동 입력';
+}
+
+function resetInfluencerHistory(form) {
+ setManualSalesOpen(form, false);
+ $(form + 'InfluencerHistoryButton').setAttribute('aria-expanded', 'false');
+ refreshInfluencerHistory(form);
+}
+
+function refreshInfluencerHistory(form) {
+ const editor = form === 'edit';
+ const addFields = $('addForm').elements;
+ const title = (editor ? $('editTitle') : addFields.title).value.trim();
+ const type = (editor ? $('editType') : addFields.type).value;
+ const record = editor ? schedules.find(row => row.id === selectedScheduleId) : null;
+ const locked = hasLinkedSales(record);
+ $(form + 'ManualSalesButton').hidden = locked;
+ $(form + 'ManualSalesNote').hidden = !locked;
+ if (locked) setManualSalesOpen(form, false);
+ $(form + 'InfluencerHistory').hidden = type !== '공동구매';
+ $(form + 'InfluencerHistoryTotal').hidden = type !== '공동구매';
+ if (type !== '공동구매') return;
+
+ const identity = record && title === editInitial?.title.trim() ? record : {influencer: title, title};
+ const nickname = salesRecordNickname(identity);
+ const history = nickname ? salesRecordSchedules(identity, 'all')
+  .filter(row => !isCanceledGroupbuy(row))
+  .map(schedule => ({schedule, ...salesOf(schedule)}))
+  .filter(row => row.amount !== null)
+  .sort((a, b) => b.schedule.start.localeCompare(a.schedule.start) || b.schedule.id - a.schedule.id) : [];
+
+ const more = $(form + 'InfluencerHistoryButton');
+ if (more.dataset.nickname !== nickname) more.setAttribute('aria-expanded', 'false');
+ more.dataset.nickname = nickname;
+ const extra = Math.max(0, history.length - influencerHistoryInitialRows);
+ const expanded = extra > 0 && more.getAttribute('aria-expanded') === 'true';
+ more.textContent = expanded ? '이전 내역 접기' : '이전 내역 ' + extra + '건 더 보기';
+ $(form + 'InfluencerHistoryMore').hidden = !extra;
+ const rows = $(form + 'InfluencerHistoryRows');
+ const moreRows = $(form + 'InfluencerHistoryMoreRows');
+ rows.replaceChildren();
+ moreRows.replaceChildren();
+ moreRows.hidden = !expanded;
+ const visible = expanded ? history : history.slice(0, influencerHistoryInitialRows);
+ visible.forEach(({schedule, count, amount}, index) => {
+  const row = node('tr');
+  row.append(node('td', schedule.start), node('td', openingFields(schedule).product),
+             node('td', salesText(count, '건')), node('td', salesText(amount, '원')));
+  (index < influencerHistoryInitialRows ? rows : moreRows).append(row);
+ });
+ const empty = $(form + 'InfluencerHistoryEmpty');
+ empty.hidden = !!history.length;
+ empty.textContent = nickname ? '등록된 공구 매출이 없습니다.' : '닉네임을 입력하면 공구 내역이 표시됩니다.';
+ $(form + 'InfluencerHistoryHeader').hidden = !history.length;
+ const total = history.reduce((sum, row) => sum + BigInt(row.amount), 0n);
+ $(form + 'InfluencerHistoryAmount').textContent = history.length ? total.toLocaleString('ko-KR') + '원' : '—';
+ $(form + 'InfluencerHistoryCaption').textContent = '전체 ' + history.length + '건 합계 · 취소 공구 제외';
+}
+
+for (const form of ['add', 'edit']) {
+ const addFields = $('addForm').elements;
+ const input = form === 'edit' ? $('editTitle') : addFields.title;
+ const type = form === 'edit' ? $('editType') : addFields.type;
+ input.addEventListener('input', () => refreshInfluencerHistory(form));
+ type.addEventListener('change', () => refreshInfluencerHistory(form));
+ $(form + 'ManualSalesButton').addEventListener('click', () => {
+  const fields = $(form + 'ManualSales');
+  const visible = fields.hidden;
+  setManualSalesOpen(form, visible);
+  if (visible) fields.querySelector('input').focus();
+ });
+ $(form + 'InfluencerHistoryButton').addEventListener('click', event => {
+  const button = event.currentTarget;
+  button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+  refreshInfluencerHistory(form);
+ });
+}
+
 function salesRecordPeriod(link){
  const start=String(link.start||''),end=String(link.end||'');
  if(!scheduleCsvValidDate(start)||!scheduleCsvValidDate(end)||start>end)return '정산 기간 미등록';
@@ -2653,13 +2927,13 @@ function sharedBusy(value,message){
  const submit=$('addForm').querySelector('[type=submit]');if(submit)submit.disabled=value||!sharedStore.ready;
  for(const control of document.querySelectorAll('#scheduleCsvDialog input,#scheduleCsvDialog select,#chooseScheduleCsv,#clearScheduleCsv'))control.disabled=value;
  $('sharedStoreRefresh').disabled=value;$('sharedStoreBackup').disabled=value||!sharedStore.ready;
- if(message)sharedStatus(message);else if(!value&&sharedStore.ready&&!$('sharedStoreBar').classList.contains('has-error'))sharedStatus('GitHub 테스트 · 입력은 이 탭에서만 유지됩니다.');
+ if(message)sharedStatus(message);else if(!value&&sharedStore.ready&&!$('sharedStoreBar').classList.contains('has-error'))sharedStatus('12/29 GitHub 통합 테스트 · 가상 자료 · 새로고침하면 초기화됩니다.');
  if(!value){scheduleCsvRenderPlan();if(!sharedStore.ready)$('applyScheduleCsv').disabled=true;settlementRenderCalendarLink();settlementRenderBusinessName();}
  if(value||!sharedStore.ready)for(const id of ['settleCalendarYes','settleBusinessEditConfirm','settleBusinessNameSave'])$(id).disabled=true;
  else if(settlementCalendarState.pending?.businessDifferences?.length)$('settleCalendarYes').disabled=!$('settleBusinessDifferenceCheck').checked;
 }
 function sharedReady(errorId){if(sharedStore.ready&&!sharedStore.busy)return true;const text=sharedStore.busy?'저장이 진행 중입니다. 잠시 기다려주세요.':'테스트 일정을 먼저 불러와주세요.';if(errorId)$(errorId).textContent=text;return false;}
-// The public preview starts empty and keeps its test records in this tab only.
+// Synthetic schedules and changes are kept in this browser tab only.
 const previewSchedules = new Map();
 const previewClaims = new Map();
 let previewId = 0;
@@ -2711,7 +2985,15 @@ async function sharedRequest(action, input) {
   }
   case 'save': {
    const record = previewCurrent(body);
-   return previewSave([{...record, ...body.record, id: record.id, _storeKey: record._storeKey}]);
+   const update = {...body.record};
+   if (record.sampleShipment?.completed) delete update.sampleShipment;
+   else if (update.sampleShipment) update.sampleShipment.completed = false;
+   return previewSave([{...record, ...update, id: record.id, _storeKey: record._storeKey}]);
+  }
+  case 'sampleShipmentStatus': {
+   const record = previewCurrent(body);
+   if (!record.sampleShipment?.required || typeof body.completed !== 'boolean') throw Error('샘플 발송 상태를 확인해주세요.');
+   return previewSave([{...record, sampleShipment: {...record.sampleShipment, completed: body.completed}}]);
   }
   case 'delete': {
    const record = previewCurrent(body);
@@ -2735,7 +3017,8 @@ async function sharedRequest(action, input) {
   }
   case 'sales': {
    const record = previewCurrent(body);
-   const entry = body.entry;
+   const entry = {...body.entry, previewPayoutId:body.entry.key,
+    previewCompletedAt:new Date(Math.max(Date.now(), payoutCutoff)).toISOString()};
    if (previewClaims.has(entry.key)) throw Error('이미 반영한 정산 자료입니다.');
    const totals = settlementCalendarTotals(salesOf(record), entry);
    return previewSaveSettlement({...record, salesCount: totals.count, salesAmount: totals.amount}, [...settlementCalendarLinks(record), entry], entry);
@@ -2770,7 +3053,9 @@ async function sharedRequest(action, input) {
    if (!body.confirmed || body.fingerprint !== fingerprint) throw Error('이전 정산을 다시 확인해주세요.');
    const currentClaim = previewClaims.get(body.entry.key);
    if (currentClaim && currentClaim.scheduleKey !== previous.scheduleKey) throw Error('이미 반영한 정산 자료입니다.');
-   const entry = {...body.entry, previousKeys: [...new Set([body.previousKey, ...(previous.entry.previousKeys || [])])].filter(key => key !== body.entry.key)};
+   const entry = {...body.entry, previewPayoutId:previous.entry.previewPayoutId,
+    previewCompletedAt:previous.entry.previewCompletedAt, previewPayee:previous.entry.previewPayee,
+    previousKeys: [...new Set([body.previousKey, ...(previous.entry.previousKeys || [])])].filter(key => key !== body.entry.key)};
    const totals = settlementCalendarTotals(salesOf(record), entry);
    return previewSaveSettlement({...record, salesCount: totals.count, salesAmount: totals.amount}, [...settlementCalendarLinks(record), entry], entry);
   }
@@ -2779,12 +3064,94 @@ async function sharedRequest(action, input) {
  }
 }
 
+function sampleReadForm(form) {
+ const fieldset = $(form + 'SampleShipment');
+ if (fieldset.disabled) return undefined;
+ if (!$(form + 'SampleNeeded').checked) return null;
+ return {required: true, note: $(form + 'SampleNote').value.trim(), completed: false};
+}
+
+function sampleRefreshFields(form) {
+ const needed = $(form + 'SampleNeeded').checked;
+ $(form + 'SampleNote').hidden = !needed;
+}
+
+function sampleOpenForm(form, shipment = null) {
+ const completed = shipment?.completed === true;
+ $(form + 'SampleShipment').disabled = completed;
+ $(form + 'SampleNeeded').checked = shipment?.required === true;
+ $(form + 'SampleNote').value = shipment?.note || '';
+ $(form + 'SampleLocked').hidden = !completed;
+ sampleRefreshFields(form);
+}
+
+function sampleCalendarLabel(shipment) {
+ if (shipment.completed) return '샘플 발송 완료';
+ return shipment.note || '샘플 발송 필요';
+}
+
+async function sampleToggleCompleted(schedule, checkbox) {
+ const original = schedule.sampleShipment.completed;
+ if (sharedStore.busy || (original && !window.confirm('샘플 발송 완료를 해제하시겠습니까?'))) {
+  checkbox.checked = original;
+  return;
+ }
+ checkbox.disabled = true;
+ sharedBusy(true, '샘플 발송 상태 저장 중…');
+ try {
+  const result = await sharedRequest('sampleShipmentStatus', {
+   key: schedule._storeKey, version: schedule._storeVersion, completed: checkbox.checked
+  });
+  sharedMerge(result);
+  render();
+  const control = Array.from(document.querySelectorAll('.sample-calendar-check input')).find(input => input.dataset.sampleScheduleId === String(schedule.id));
+  control?.focus({preventScroll: true});
+ } catch (error) {
+  checkbox.checked = original;
+  sharedStatus(error.message, true);
+ } finally {
+  checkbox.disabled = false;
+  sharedBusy(false);
+ }
+}
+
+function sampleWrapCalendarBar(button, schedule, color) {
+ const shipment = schedule.sampleShipment;
+ if (!shipment?.required) return button;
+ const wrapper = node('div', undefined, 'sample-calendar-bar');
+ wrapper.style.gridColumn = button.style.gridColumn;
+ wrapper.style.gridRow = button.style.gridRow;
+ wrapper.style.setProperty('--sample-bar-color', color);
+ wrapper.classList.toggle('is-canceled-sample', isCanceledGroupbuy(schedule));
+ button.style.removeProperty('grid-column');
+ button.style.removeProperty('grid-row');
+
+ const status = sampleCalendarLabel(shipment);
+ const label = node('label', undefined, 'sample-calendar-check');
+ label.title = shipment.completed && shipment.note ? status + ' · ' + shipment.note : status;
+ const checkbox = node('input');
+ checkbox.type = 'checkbox';
+ checkbox.checked = shipment.completed === true;
+ checkbox.dataset.sampleScheduleId = String(schedule.id);
+ checkbox.setAttribute('aria-label', calendarTitle(schedule) + ' 샘플 발송 완료');
+ checkbox.addEventListener('change', () => sampleToggleCompleted(schedule, checkbox));
+ label.append(checkbox, node('span', status, 'sample-calendar-caption'));
+ wrapper.append(button, label);
+ return wrapper;
+}
+
+for (const form of ['add', 'edit']) {
+ $(form + 'SampleNeeded').addEventListener('change', () => sampleRefreshFields(form));
+}
+
 function sharedMerge(result){
  if(Array.isArray(result.schedules))schedules=result.schedules;
  if(Array.isArray(result.records))for(const row of result.records){const i=schedules.findIndex(s=>s._storeKey===row._storeKey);if(row.deleted){if(i>=0)schedules.splice(i,1);}else if(i>=0)schedules[i]=row;else schedules.push(row);}
  if(result.catalog){applyCatalogSettings(validateCatalog(structuredClone(result.catalog)));renderCatalogControls();}
  if(typeof result.catalogVersion==='string')sharedStore.catalogVersion=result.catalogVersion;
  if(typeof result.revision==='string')sharedStore.revision=result.revision;
+ if($('detailDialog').open)refreshInfluencerHistory('edit');
+ if($('addDialog').open)refreshInfluencerHistory('add');
 }
 async function sharedRefresh({fresh=false,initial=false,allowDialog=false,quietAuth=false}={}){
  if(sharedStore.busy||!allowDialog&&document.querySelector('dialog[open]'))return false;
@@ -2802,7 +3169,9 @@ async function sharedAdd(event){
   const form=event.target,f=Object.fromEntries(new FormData(form));
   if(!f.title.trim())throw Error('일정명을 입력해주세요.');if(!validPeriod(f.start,f.end))throw Error('시작일과 종료일을 확인해주세요.');
   if(!ownerOrder.includes(f.owner)||!workTypeOrder.includes(f.type))throw Error('담당자와 업무유형을 확인해주세요.');
-  const sales=readSalesInputs(f.salesCount,f.salesAmount),record={...f,...sales,influencer:f.title.trim(),product:f.product.trim(),specialNotes:(f.specialNotes||'').trim(),showNotesOnCalendar:form.elements.showNotesOnCalendar.checked,title:composeScheduleTitle(f.title,f.product,f.specialNotes),status:form.elements.cancelled.checked?'취소':'미표기',autoComposed:true};
+  const sales=readSalesInputs(f.salesCount??'',f.salesAmount??''),record={...f,...sales,influencer:f.title.trim(),product:f.product.trim(),specialNotes:(f.specialNotes||'').trim(),showNotesOnCalendar:form.elements.showNotesOnCalendar.checked,title:composeScheduleTitle(f.title,f.product,f.specialNotes),status:form.elements.cancelled.checked?'취소':'미표기',autoComposed:true};
+  const shipment=sampleReadForm('add');
+  if(shipment)record.sampleShipment=shipment;
   const fingerprint=JSON.stringify(record);if(sharedStore.pendingCreate?.fingerprint!==fingerprint)sharedStore.pendingCreate={fingerprint,requestId:crypto.randomUUID()};
   sharedBusy(true,'일정 저장 중…');$('formError').textContent='';
   const result=await sharedRequest('create',{record,requestId:sharedStore.pendingCreate.requestId});sharedMerge(result);sharedStore.pendingCreate=null;
@@ -2821,10 +3190,15 @@ async function sharedSaveEdit(){
   if(editInitial._storeVersion!==original._storeVersion)throw Error('일정이 변경되었습니다. 입력 내용을 확인한 뒤 창을 닫고 다시 선택해주세요.');
   const s=structuredClone(original),title=$('editTitle').value.trim(),product=$('editProduct').value.trim(),notes=$('editNotes').value.trim(),start=$('editStart').value,end=$('editEnd').value;
   if(!title)throw Error('일정명을 입력해주세요.');if(!validPeriod(start,end))throw Error('시작일과 종료일을 확인해주세요.');if(!ownerOrder.includes($('detailOwner').value)||!workTypeOrder.includes($('editType').value))throw Error('담당자와 업무유형을 확인해주세요.');
-  const sales=readSalesInputs($('editSalesCount').value,$('editSalesAmount').value);
+  const manualSales=canWriteManualSales(original);
+  const sales=manualSales?readSalesInputs($('editSalesCount').value,$('editSalesAmount').value):{};
   if(title!==editInitial.title||product!==editInitial.product||$('editType').value!==editInitial.type){if(s.imported&&!s.originalTitle)s.originalTitle=s.title;s.influencer=title;s.product=product;s.title=composeScheduleTitle(title,product,notes);s.autoComposed=true;s.listNickname=title.replace(/^@+/,'').split(/[（(]/)[0].trim();s.listProduct=product;}
   else if(notes!==editInitial.notes){if(s.imported&&!s.originalTitle)s.originalTitle=s.title;s.title=appendScheduleNotes(scheduleTitleBase(s),notes);}
   Object.assign(s,sales,{specialNotes:notes,showNotesOnCalendar:$('editNotesOnCalendar').checked,owner:$('detailOwner').value,color:$('detailColor').value,type:$('editType').value,start,end,status:$('editCanceled').checked?'취소':s.status==='취소'?'미표기':s.status});
+  if(!manualSales){delete s.salesCount;delete s.salesAmount;}
+  const shipment=sampleReadForm('edit');
+  if(shipment===undefined)delete s.sampleShipment;
+  else s.sampleShipment=shipment;
   sharedBusy(true,'변경 저장 중…');$('editError').textContent='';const result=await sharedRequest('save',{key:original._storeKey,version:original._storeVersion,record:s});sharedMerge(result);
   $('detailDialog').close();render();activateSide('filter');pulseScheduleSelection(s.id);showScheduleToast('일정 수정 완료',calendarTitle(result.records[0])+' 일정이 수정 완료되었습니다.');
  }catch(err){$('editError').textContent=err.message;sharedStatus(err.message,true);}finally{sharedBusy(false);}
@@ -2899,6 +3273,328 @@ $('addForm').onsubmit=sharedAdd;$('saveDetailColor').onclick=sharedSaveEdit;$('c
 $('saveCatalog').onclick=sharedSaveCatalog;$('applyScheduleCsv').onclick=sharedImportCsv;$('settleCalendarYes').onclick=sharedApplySales;
 $('settleBusinessEditConfirm').onclick=sharedSaveBusinessName;
 $('sharedStoreRefresh').onclick=()=>sharedRefresh({fresh:true});$('sharedStoreRetry').onclick=()=>sharedRefresh({fresh:true,initial:true});$('sharedStoreBackup').onclick=sharedBackup;
+// The payout records and manual adjustments in this preview live only in this tab.
+const payoutCutoff = Date.parse('2026-12-29T00:00:00+09:00');
+const payoutAdjustments = new Map();
+let payoutDraft = null;
+let payoutVisibleRows = [];
+let payoutMonthsInitialized = false;
+
+function payoutRows() {
+ const rows = [];
+ for (const schedule of previewSchedules.values()) {
+  for (const link of settlementCalendarLinks(schedule)) {
+   const financial = link.financial;
+   const net = settlementSummaryCents(financial?.payment);
+   const basis = settlementSummaryCents(financial?.basis);
+   const fee = settlementSummaryCents(financial?.commission);
+   if (!link.previewPayoutId || !(Date.parse(link.previewCompletedAt) >= payoutCutoff) ||
+       [net, basis, fee].some(value => value === null) || !link.start || !link.end) continue;
+   const month = link.start.slice(0, 7);
+   const firstRound = Number(link.start.slice(8, 10)) <= 15 ? '1' : '2';
+   const lastRound = Number(link.end.slice(8, 10)) <= 15 ? '1' : '2';
+   const round = month === link.end.slice(0, 7) && firstRound === lastRound ? firstRound : 'mixed';
+   const {nickname, product} = openingFields(schedule);
+   const adjustment = payoutAdjustments.get(link.previewPayoutId);
+   const payee = adjustment?.payee ?? link.previewPayee ?? '';
+   const paid = adjustment?.amount ?? net;
+   rows.push({id: link.previewPayoutId, version: schedule._storeVersion, month, round, start: link.start,
+    end: link.end, nickname, product, type: link.recipient?.type, business: link.recipient?.businessName,
+    owner: schedule.owner, ownerName: scheduleOwnerName(schedule), rate: financial.rate, net, basis, fee,
+    paid, payee, adjustment, difference: paid - net});
+  }
+ }
+ return rows.sort((a,b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+}
+
+function payoutMoney(cents) {
+ if (cents < 0n) return '-' + settlementSummaryMoney(-cents, 1);
+ return settlementSummaryMoney(cents, 1);
+}
+function payoutDifference(cents) {
+ return (cents > 0n ? '+' : '') + payoutMoney(cents);
+}
+const payoutColumnSum = (rows, key) => rows.reduce((total, row) => total + row[key], 0n);
+const payoutType = row => row.type === 'business' ? '사업자' : row.type === 'individual' ? '개인' : '미등록';
+const payoutRoundText = period => period === 'mixed' ? '구간 걸침' : period + '차';
+function payoutBadge(row) {
+ return node('span', payoutType(row), 'payout-badge' + (row.type === 'business' ? ' business' : ''));
+}
+
+function payoutOptions(select, choices, firstValue) {
+ const previous = select.value;
+ select.replaceChildren(...choices.map(([value, label]) => new Option(label, value)));
+ select.value = choices.some(([value]) => value === previous) ? previous : firstValue;
+}
+
+function renderPayoutList() {
+ const all = payoutRows();
+ const months = [...new Set(['2026-12', ...all.map(row => row.month)])].sort().reverse();
+ const owners = [...new Map(all.map(row => [row.owner, row.ownerName])).entries()];
+ payoutOptions($('payoutMonth'), months.map(m => [m, m.slice(0,4)+'년 '+Number(m.slice(5))+'월']), '2026-12');
+ if (!payoutMonthsInitialized) {
+  const requested = urlParamsForPayout.get('month');
+  if (months.includes(requested)) $('payoutMonth').value = requested;
+  payoutMonthsInitialized = true;
+ }
+ payoutOptions($('payoutOwner'), [['','전체 담당자'], ...owners], '');
+ const month = $('payoutMonth').value;
+ const round = $('payoutRound').value;
+ const type = $('payoutType').value;
+ const owner = $('payoutOwner').value;
+ const flag = $('payoutFilter').value;
+ const query = $('payoutQuery').value.trim().normalize('NFKC').toLowerCase();
+ const rows = all.filter(row => row.month === month && (!round || row.round === round)
+  && (!type || row.type === type) && (!owner || row.owner === owner)
+  && (flag !== 'difference' || row.difference !== 0n) && (flag !== 'automatic' || !row.adjustment)
+  && (!query || [row.nickname, row.payee, row.product, row.business].some(value =>
+      String(value ?? '').normalize('NFKC').toLowerCase().includes(query))));
+ payoutVisibleRows = rows;
+ const adjustments = rows.filter(row => row.adjustment).length;
+ const differences = rows.filter(row => row.difference !== 0n).length;
+ const personal = rows.filter(row => row.type === 'individual').length;
+ const business = rows.filter(row => row.type === 'business').length;
+ const gap = payoutColumnSum(rows, 'difference');
+ const totals = [
+  ['정산 기준 매출', payoutMoney(payoutColumnSum(rows, 'basis')), '개인 '+personal+'건 · 사업자 '+business+'건'],
+  ['세전 수수료', payoutMoney(payoutColumnSum(rows, 'fee')), '공제액 '+payoutMoney(payoutColumnSum(rows, 'fee') - payoutColumnSum(rows, 'net'))],
+  ['최종 정산액', payoutMoney(payoutColumnSum(rows, 'net')), '전체 '+rows.length+'건'],
+  ['실제 입금액', payoutMoney(payoutColumnSum(rows, 'paid')), '자동 반영 '+(rows.length-adjustments)+'건 · 수정 '+adjustments+'건'],
+  ['입금 차액', payoutDifference(gap), '차액 발생 '+differences+'건']
+ ];
+ $('payoutTotals').replaceChildren(...totals.map(([title, amount, note], index) => {
+  const metric = node('div');
+  metric.append(node('span', title), node('strong', amount, index === 4 && gap ? 'payout-delta' : ''), node('small', note));
+  return metric;
+ }));
+ $('payoutCount').textContent = rows.length+'건';
+ $('payoutDownload').disabled = !rows.length;
+ $('payoutExpand').hidden = !rows.length;
+ const groups = $('payoutGroups');
+ const openState = new Map([...groups.querySelectorAll('details')].map(item => [item.dataset.period,item.open]));
+ const periods = ['1','2','mixed'].filter(period => rows.some(row => row.round === period));
+ groups.replaceChildren(...periods.map((period,index) =>
+  payoutGroup(period, month, rows.filter(row => row.round === period), !!query || !!flag || (openState.get(period) ?? (index === 0)))));
+ if (!rows.length) groups.append(node('p', '해당 조건에 맞는 지급 내역이 없습니다.', 'payout-empty'));
+ payoutExpandLabel();
+}
+
+function payoutGroup(period, month, rows, open) {
+ const group = node('details');
+ group.dataset.period = period;
+ group.open = open;
+ group.ontoggle = payoutExpandLabel;
+ const heading = node('summary');
+ const monthLabel = Number(month.slice(5))+'월 ';
+ const periodLabel = period === 'mixed' ? '차수 또는 월이 걸친 정산의 원래 주문기간을 표시합니다.' :
+  period === '1' ? '주문일 01일 ~ 15일' : '주문일 16일 ~ 말일';
+ heading.append(node('strong', monthLabel+payoutRoundText(period)), node('small', periodLabel+' · '+rows.length+'건'),
+  node('span', '최종 정산액 '+payoutMoney(payoutColumnSum(rows,'net'))));
+ const scroll = node('div', '', 'payout-scroll');
+ const table = node('table');
+ table.setAttribute('aria-label', monthLabel+payoutRoundText(period)+' 지급 내역');
+ const headings = node('tr');
+ for (const title of ['인플루언서 / 상품','구분','예금주','정산 기준 매출','수수료율','세전 수수료','최종 정산액','실제 입금액','차액','담당자','관리']) {
+  const cell = node('th', title);
+  cell.scope = 'col';
+  headings.append(cell);
+ }
+ table.createTHead().append(headings);
+ const body = table.createTBody();
+ for (const row of rows) {
+  const tr = node('tr');
+  const campaign = node('td');
+  campaign.append(node('strong', row.nickname || '—'), node('small', row.product || '—'), node('small', row.start+' ~ '+row.end));
+  const type = node('td');
+  type.append(payoutBadge(row));
+  if (row.business) type.append(node('small', row.business));
+  const net = node('td');
+  net.append(node('strong', payoutMoney(row.net)), node('small', row.fee === row.net ? '공제 없음' : '공제 '+payoutMoney(row.fee - row.net)));
+  const actual = node('td', '', row.difference !== 0n ? 'payout-changed' : '');
+  const day = row.adjustment?.day;
+  actual.append(node('strong', payoutMoney(row.paid)), node('small', (row.adjustment ? '직접 수정' : '자동 반영') + (day ? ' · '+day : '')));
+  const manage = node('td');
+  const button = node('button','수정');
+  button.type = 'button';
+  button.dataset.payoutId = row.id;
+  button.setAttribute('aria-label', row.nickname+' '+payoutRoundText(row.round)+' 입금액 수정');
+  button.onclick = () => openPayoutAdjustment(row);
+  manage.append(button);
+  tr.append(campaign, type, node('td', row.payee || '—'), node('td', payoutMoney(row.basis)), node('td', row.rate == null ? '—' : row.rate+'%'),
+   node('td', payoutMoney(row.fee)), net, actual, node('td', payoutDifference(row.difference), row.difference !== 0n ? 'payout-delta' : ''), node('td', row.ownerName), manage);
+  body.append(tr);
+  if (row.adjustment?.reason) {
+   const reason = node('td', '차액 사유  '+row.adjustment.reason, 'payout-reason');
+   reason.colSpan = headings.childElementCount;
+   body.append(node('tr'));
+   body.lastElementChild.append(reason);
+  }
+ }
+ scroll.append(table);
+ const subtotal = node('div', '', 'payout-subtotal');
+ subtotal.append(node('strong', '차수 합계'), node('span','세전 수수료 '+payoutMoney(payoutColumnSum(rows,'fee'))),
+  node('span','최종 정산액 '+payoutMoney(payoutColumnSum(rows,'net'))), node('span','실제 입금액 '+payoutMoney(payoutColumnSum(rows,'paid'))),
+  node('span','차액 '+payoutDifference(payoutColumnSum(rows,'difference'))));
+ group.append(heading, scroll, subtotal);
+ return group;
+}
+
+function payoutExpandLabel() {
+ $('payoutExpand').textContent = $('payoutGroups').querySelector('details:not([open])') ? '모두 펼치기' : '모두 접기';
+}
+
+function openPayoutAdjustment(row) {
+ payoutDraft = row;
+ $('payoutIdentity').replaceChildren(payoutBadge(row), document.createTextNode(' '+row.nickname+' · '+row.product+' · '+payoutRoundText(row.round)));
+ $('payoutAmounts').replaceChildren(...[['세전 수수료 ('+row.rate+'%)', row.fee],['공제액', row.fee-row.net],['최종 정산액', row.net]].map(([label, amount]) => {
+  const div = node('div');
+  div.append(node('small', label), node('strong', payoutMoney(amount)));
+  return div;
+ }));
+ $('payoutPayee').value = row.payee;
+ $('payoutDate').value = row.adjustment?.day || '';
+ $('payoutAmount').value = payoutMoney(row.paid).slice(0,-1);
+ $('payoutReason').value = row.adjustment?.reason || '';
+ $('payoutError').textContent = '';
+ refreshPayoutAdjustment();
+ $('payoutDialog').showModal();
+ $('payoutAmount').select();
+}
+
+function parsePayoutAmount() {
+ const text = $('payoutAmount').value.replaceAll(',', '').trim();
+ if (!/^\d{1,12}(\.\d{1,2})?$/.test(text)) return null;
+ const [whole, fraction = ''] = text.split('.');
+ return BigInt(whole)*100n + BigInt(fraction.padEnd(2, '0'));
+}
+
+function refreshPayoutAdjustment() {
+ const amount = parsePayoutAmount();
+ const difference = amount === null ? 0n : amount - payoutDraft.net;
+ const reset = !!payoutDraft.adjustment && amount === payoutDraft.net;
+ $('payoutDifference').textContent = '차액 '+(amount === null ? '—' : payoutDifference(difference));
+ $('payoutDifference').classList.toggle('is-different', difference !== 0n);
+ $('payoutReasonField').hidden = difference === 0n;
+ $('payoutReason').required = difference !== 0n;
+ $('payoutRestore').hidden = !payoutDraft.adjustment || reset;
+ $('payoutSave').textContent = reset ? '자동 반영으로 복원' : '변경 저장';
+ $('payoutSave').disabled = amount === null || (!reset && amount === payoutDraft.paid);
+}
+
+function initPayoutList() {
+ for (const id of ['payoutMonth','payoutRound','payoutType','payoutOwner','payoutFilter','payoutQuery']) $(id).oninput = renderPayoutList;
+ $('payoutReset').onclick = () => {
+  for (const id of ['payoutRound','payoutType','payoutOwner','payoutFilter','payoutQuery']) $(id).value = '';
+  renderPayoutList();
+ };
+ $('payoutExpand').onclick = () => {
+  const open = !!$('payoutGroups').querySelector('details:not([open])');
+  $('payoutGroups').querySelectorAll('details').forEach(item => {item.open = open;});
+  payoutExpandLabel();
+ };
+ $('payoutClose').onclick = $('payoutCancel').onclick = () => $('payoutDialog').close();
+ $('payoutRestore').onclick = () => {
+  $('payoutAmount').value = payoutMoney(payoutDraft.net).slice(0,-1);
+  refreshPayoutAdjustment();
+ };
+ $('payoutAmount').oninput = refreshPayoutAdjustment;
+ $('payoutForm').onsubmit = event => {
+  event.preventDefault();
+  const current = payoutRows().find(row => row.id === payoutDraft.id);
+  if (!current || current.version !== payoutDraft.version || current.paid !== payoutDraft.paid) {
+   $('payoutError').textContent = '내역이 변경되었습니다. 창을 닫고 다시 열어주세요.';
+   return;
+  }
+  const amount = parsePayoutAmount();
+  const reason = $('payoutReason').value.trim();
+  if (amount === null || $('payoutSave').disabled) return;
+  if (amount !== current.net && !reason) {
+   $('payoutError').textContent = '차액 사유를 입력해주세요.';
+   return;
+  }
+  if (amount === current.net) payoutAdjustments.delete(current.id);
+  else payoutAdjustments.set(current.id, {amount, reason, payee:$('payoutPayee').value.trim(), day:$('payoutDate').value});
+  $('payoutDialog').close();
+  renderPayoutList();
+  const target = [...$('payoutGroups').querySelectorAll('button')].find(button => button.dataset.payoutId === current.id);
+  (target || $('payoutFilter')).focus();
+ };
+ $('payoutDownload').onclick = downloadPayoutList;
+}
+
+function downloadPayoutList() {
+ const headings = ['정산월','차수','주문 시작일','주문 종료일','인플루언서','상품','구분','사업자명','예금주','정산 기준 매출','수수료율','세전 수수료','공제액','최종 정산액','실제 입금액','차액','반영 방식','실제 입금일','담당자','차액 사유'];
+ const decimal = value => payoutMoney(value).slice(0,-1).replaceAll(',', '');
+ const quote = value => '"' + String(value ?? '').replace(/^\s*[=@+\-\t\r\n]/u, match => "'"+match).replaceAll('"','""') + '"';
+ const lines = payoutVisibleRows.map(row => [
+  ...[row.month,payoutRoundText(row.round),row.start,row.end,row.nickname,row.product,payoutType(row),row.business,row.payee].map(quote),
+  decimal(row.basis),row.rate ?? '',decimal(row.fee),decimal(row.fee-row.net),decimal(row.net),decimal(row.paid),decimal(row.difference),
+  ...[row.adjustment?'직접 수정':'자동 반영',row.adjustment?.day,row.ownerName,row.adjustment?.reason].map(quote)
+ ].join(','));
+ const url = URL.createObjectURL(new Blob(['\ufeff'+[headings.join(','),...lines].join('\r\n')], {type:'text/csv;charset=utf-8'}));
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = '가상_공구_지급리스트_'+$('payoutMonth').value+'.csv';
+ link.click();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const urlParamsForPayout = new URLSearchParams(location.search);
+initPayoutList();
+
+// The names, order numbers, dates and amounts below are synthetic.
+const testGroupbuy = {type:'공동구매', status:'미표기', autoComposed:true};
+function testSettlement(key, start, end, count, amount, rate, type, payee, completedAt) {
+ const totals = settlementCalculate({gross:amount, excludedSales:0, grossQuantity:count, excludedQuantity:0}, type, rate);
+ return {key, source:key+'.xlsx', start, end, count, amount, recipient:{type, businessName:type==='business'?'가상상사 B':''},
+  financial:{basis:totals.basis, commission:totals.commission, incomeTax:totals.income, localTax:totals.local, payment:totals.payment, rate},
+  previewPayoutId:key, previewPayee:payee, previewCompletedAt:completedAt};
+}
+function testSchedule(key, influencer, product, owner, color, start, end, links = [], sampleShipment) {
+ const record = previewNew({...testGroupbuy, title:influencer+' - '+product, influencer, product, owner, color, start, end,
+  ...(links.length ? {settlementSalesLinks:links, settlementSalesLink:links.at(-1),
+   salesCount:links.reduce((sum,link)=>sum+link.count,0), salesAmount:links.reduce((sum,link)=>sum+link.amount,0)} : {}),
+  ...(sampleShipment ? {sampleShipment} : {})}, 'dec29:'+key);
+ for (const link of links) previewClaims.set(link.key, {scheduleKey:record._storeKey, entry:link});
+ return record;
+}
+const seededCompletion = '2026-12-29T09:30:00+09:00';
+previewSave([
+ testSchedule('a-aug', 'sample_a','멀티보드','A','#87b3e9','2026-08-03','2026-08-06',
+  [testSettlement('sample-a-aug','2026-08-03','2026-08-06',8,132000,15,'individual','개인 A','2026-08-10T10:00:00+09:00')]),
+ testSchedule('a-oct', 'sample_a','플레이돌','A','#87b3e9','2026-10-19','2026-10-22',
+  [testSettlement('sample-a-oct','2026-10-19','2026-10-22',12,325000,15,'individual','개인 A','2026-10-22T10:00:00+09:00')]),
+ testSchedule('a-nov', 'sample_a','와우펜','A','#87b3e9','2026-11-10','2026-11-12',
+  [testSettlement('sample-a-nov','2026-11-10','2026-11-12',18,600000,15,'individual','개인 A','2026-11-12T10:00:00+09:00')]),
+ testSchedule('a-dec', 'sample_a','와우펜','A','#87b3e9','2026-12-13','2026-12-18',[
+  testSettlement('sample-a-dec-one','2026-12-13','2026-12-15',40,1800000,15,'individual','개인 A',seededCompletion),
+  testSettlement('sample-a-dec-two','2026-12-16','2026-12-18',16,760000,15,'individual','개인 A',seededCompletion)],
+  {required:true,note:'12/10 출고 · 오후 수령',completed:false}),
+ testSchedule('b-dec', 'sample_b','멀티보드','B','#ff9e18','2026-12-10','2026-12-13',
+  [testSettlement('sample-b-dec','2026-12-10','2026-12-13',30,1600000,20,'business','가상상사 B',seededCompletion)]),
+ testSchedule('c-dec', 'sample_c','키즈탭프로','C','#b980d0','2026-12-29','2026-12-31')
+]);
+
+function loadDec29SampleOrder() {
+ const order = [
+  settlementHeaders,
+  [1,'2026-12-29','키즈탭프로',1,200000,'가상 고객 A','SAMPLE-DEC29-001','배송완료',''],
+  [2,'2026-12-30','키즈탭프로',1,150000,'가상 고객 B','SAMPLE-DEC29-002','배송완료',''],
+  [3,'2026-12-30','키즈탭프로',1,50000,'가상 고객 C','SAMPLE-DEC29-003','반품관련','']
+ ];
+ const worksheet = '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+order.map((row,index) =>
+  '<row r="'+(index+1)+'">'+row.map((value,column) =>
+   '<c r="'+String.fromCharCode(65+column)+(index+1)+'" t="inlineStr"><is><t>'+xmlText(value)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>';
+ const book = zipWorkbook({
+  'xl/workbook.xml':'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="주문목록" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>',
+  'xl/worksheets/sheet1.xml':worksheet
+ });
+ const file = new File([book],'sample_c_키즈탭프로_가상주문.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ settlementStageFiles([file]);
+}
+$('settleSampleOrder').onclick = loadDec29SampleOrder;
+
 sharedBusy(false);sharedRefresh({initial:true});
 window.addEventListener('beforeunload',event=>{if(sharedStore.busy){event.preventDefault();event.returnValue='';}});
 
@@ -3199,6 +3895,7 @@ function refreshInstagramDraft() {
 $('editTitle').addEventListener('input',refreshInstagramDraft);
 $('editType').addEventListener('change',refreshInstagramDraft);
 
+if(urlParamsForPayout.get('view')==='payout')switchWorkView('payout');
 </script>
 <datalist id="scheduleProductNames"><option value="플레이돌"></option><option value="플레이돌 맥스"></option><option value="와우펜"></option><option value="멀티보드"></option><option value="그리고지우고북"></option><option value="무한워크북"></option><option value="듀얼USB"></option><option value="키즈탭프로"></option><option value="세탁볼"></option><option value="무선마이크"></option></datalist>
 </body>
